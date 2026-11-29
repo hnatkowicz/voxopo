@@ -6,7 +6,6 @@ import { listPhotoPairs, doubleTakeReadyCount } from './doubleTake.js';
 import { loadPinDropPlaces, pinDropReadyCount, PIN_DROP_MIN_PLACES } from './pinDrop.js';
 import { milesBetween } from './pinMap.js';
 import { pinDropMap, PIN_DROP_MAPS } from './localMaps.js';
-import { avatarNames } from './avatarList.js';
 
 export const activeRooms = {};
 
@@ -999,13 +998,17 @@ function buildHouseTriviaBank(room, shuffledRows) {
 // brain on it. Topics are the Thinking Pants categories (the venue's house
 // set first), so it grows whenever a category does. The phones vote from a
 // list; the TV shows only the topics someone picked, then the winner big.
-// 12 questions, three from each tier, easy to hard; no finale (Randy: a
+// 16 questions, four from each tier, easy to hard; no finale (Randy: a
 // quick round -- Thinking Pants owns the big finish).
 const TRIVIA_SURPRISE_KEY = 'SURPRISE';
 const TRIVIA_TOPIC_PICK_SECONDS = 40; // was 20 (Randy, Nov 28 2026: "We need more time"); it still closes 2s after everyone has picked
 const TRIVIA_ALL_PICKED_MS = 2000; // a beat once everyone has picked, to change their mind
 const TRIVIA_TOPIC_SPLASH_MS = 3000; // "Up next: Science & Nature"
-const TRIVIA_PER_TIER = 3; // x 4 tiers = 12 questions (Randy, Nov 2026: "Twelve, please")
+// x 4 tiers = 16 questions. Was 3 (12 questions, Randy, Nov 2026: "Twelve,
+// please"); 16 since Nov 29 2026, the one round count for every quick quiz
+// mode (Randy: four at each difficulty, enough to build a wagerable score,
+// short enough to try other modes; Play Again is there for more).
+const TRIVIA_PER_TIER = 4;
 
 export function isHouseTopic(room) {
     const houseSet = room && room.venue && room.venue.houseSet;
@@ -1100,9 +1103,14 @@ function buildTopicTriviaBank(room, shuffledRows) {
 // landmark photos (Randy, Oct 2026: "20 questions with a similar ratio"):
 // maps stay the backbone, a second landmark slot, a third flag and water.
 // The game's length is simply the sum of this mix.
-const COUNTRY_MONKEY_MIX = { FLAG: 3, LANDMARK: 2, WATER: 3, COUNTRY: 12 };
+// Back to maps only, 16 a game (Randy, Nov 29 2026: "Family wanted a
+// certain thing, and I messed it up with 'upgrades'"; 16 is the one round
+// count for the quick quiz modes). Flags, water and landmarks still live in
+// Thinking Pants; the Final Wager is a map or a body of water.
+const COUNTRY_MONKEY_MIX = { COUNTRY: 16 };
+const COUNTRY_MONKEY_FINAL_WAGER_TYPES = ['COUNTRY', 'WATER'];
 const COUNTRY_MONKEY_TYPE_LABELS = { COUNTRY: 'Maps', FLAG: 'Flags', LANDMARK: 'Landmarks', WATER: 'Water' };
-const countryMonkeyType = row => (row.subcategory && COUNTRY_MONKEY_MIX[row.subcategory] !== undefined) ? row.subcategory : 'COUNTRY';
+const countryMonkeyType = row => ['FLAG', 'LANDMARK', 'WATER'].includes(row.subcategory) ? row.subcategory : 'COUNTRY';
 
 // Fills the mix from already-shuffled rows. Several maps have more than one
 // framing (albania.webp, albania-2.webp) and a country has both a map and a
@@ -1128,7 +1136,8 @@ function buildCountryMonkeyBank(shuffledRows) {
         missing += takeFrom(shuffledRows.filter(row => countryMonkeyType(row) === type), count);
     });
     missing = takeFrom(shuffledRows.filter(row => countryMonkeyType(row) === 'COUNTRY'), COUNTRY_MONKEY_MIX.COUNTRY + missing);
-    // Still short (a thin region)? Take whatever's left, any type.
+    // Still short (a thin region)? Water next, then whatever's left.
+    if (missing > 0) missing = takeFrom(shuffledRows.filter(row => countryMonkeyType(row) === 'WATER'), missing);
     if (missing > 0) takeFrom(shuffledRows, missing);
     return shuffleArray(picked);
 }
@@ -3038,7 +3047,8 @@ async function startCountryMonkeyFinalWager(roomCode) {
     const asked = new Set(room.questionBank.map(row => row.correct_answer));
     const regionRows = allRows.filter(row => row.visual_asset && (!region || row.category === region) && !asked.has(row.correct_answer));
     if (regionRows.length === 0) throw new Error('No Country Monkey Final Wager question available.');
-    const types = [...new Set(regionRows.map(countryMonkeyType))];
+    let types = [...new Set(regionRows.map(countryMonkeyType))].filter(t => COUNTRY_MONKEY_FINAL_WAGER_TYPES.includes(t));
+    if (!types.length) types = [...new Set(regionRows.map(countryMonkeyType))];
     const type = types[Math.floor(Math.random() * types.length)];
     const typeRows = regionRows.filter(r => countryMonkeyType(r) === type);
     // The easier half of the middle difficulty levels, for every type
@@ -4032,19 +4042,17 @@ export function doubleTakeStatusFor(room, playerName) {
 // All the numbers are first guesses (Nov 24 2026), to tune in play. Clues
 // (a zoom box, a line through your pin) were discussed and parked: "the game
 // itself should be fun out of the box" (Randy).
-// Rounds per map (Randy, Nov 28 2026: "this could easily be 12"): the world
-// (450+ places) plays 12; a local map plays 8 until it has ~60 places, then
-// 12, so a small map doesn't repeat itself night to night.
-const PIN_DROP_WORLD_TIERS = [1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3]; // easy to hard, one per round
-const PIN_DROP_WORLD_LANDMARK_ROUNDS = [1, 4, 7, 10]; // a landmark photo in each stretch; the rest are cities
-const PIN_DROP_LOCAL_SHORT_TIERS = [1, 1, 2, 2, 3, 3, 4, 4];
-const PIN_DROP_LOCAL_LONG_TIERS = [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4];
-const PIN_DROP_LOCAL_LONG_AT = 60; // places a local map needs for 12 rounds
+// 16 rounds on every map (Randy, Nov 29 2026: one round count for every quick
+// quiz mode, four at each difficulty; it was 12 on the world and 8 on a
+// local map until it had 60 places). The world has three difficulties, so
+// its extra round is a middle one; a landmark photo comes every third round.
+const PIN_DROP_WORLD_TIERS = [1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3];
+const PIN_DROP_WORLD_LANDMARK_ROUNDS = [1, 4, 7, 10, 13];
+const PIN_DROP_LOCAL_TIERS = [1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4];
 function pinDropTiersFor(mapKey) {
-    if (!PIN_DROP_MAPS[mapKey] || !PIN_DROP_MAPS[mapKey].local) return PIN_DROP_WORLD_TIERS;
-    return pinDropReadyCount(mapKey) >= PIN_DROP_LOCAL_LONG_AT ? PIN_DROP_LOCAL_LONG_TIERS : PIN_DROP_LOCAL_SHORT_TIERS;
+    return PIN_DROP_MAPS[mapKey] && PIN_DROP_MAPS[mapKey].local ? PIN_DROP_LOCAL_TIERS : PIN_DROP_WORLD_TIERS;
 }
-const PIN_DROP_INTRO_MS = 2500; // "Round 2 of 12", then the prompt
+const PIN_DROP_INTRO_MS = 2500; // "Round 2 of 16", then the prompt
 const PIN_DROP_PLACE_SECONDS = 40; // drop and move your pin (was 25; Thanksgiving 2026: people rushed and lost points. Lock in still ends it early)
 const PIN_DROP_SHOW_MS = 4000; // everyone's first pins, before the second chance
 const PIN_DROP_MOVE_SECONDS = 35; // stay for the bonus, or move (was 15; Thanksgiving 2026, same reason)
@@ -4072,7 +4080,7 @@ function pinDropPoints(miles, falloffMiles = PIN_DROP_FALLOFF_MILES) {
 // The maps this room can play: the world, plus the code's local maps that
 // have a game's worth of places (pin_drop_local.sql).
 function pinDropMapChoices(room) {
-    const local = ((room && room.pinDropMaps) || []).filter(k => PIN_DROP_MAPS[k] && pinDropReadyCount(k) >= PIN_DROP_LOCAL_SHORT_TIERS.length);
+    const local = ((room && room.pinDropMaps) || []).filter(k => PIN_DROP_MAPS[k] && pinDropReadyCount(k) >= PIN_DROP_LOCAL_TIERS.length);
     return ['WORLD', ...local];
 }
 // No two places this close in one game (the Capitol and Harrisburg).
@@ -4391,7 +4399,10 @@ export function pinDropStatusFor(room, playerName) {
     };
 }
 
-const FLAG_ME_DOWN_ROUNDS_PER_DIFFICULTY = 5; // x3 difficulties = 15, matching Country Monkey
+// 16 flags (Randy, Nov 29 2026: one round count for every quick quiz mode;
+// was 5 of each = 15). Three difficulties don't split 16 evenly, so the extra
+// one is an easy flag.
+const FLAG_ME_DOWN_ROUNDS_BY_DIFFICULTY = { 1: 6, 2: 5, 3: 5 };
 // How long each stage shows before the next clue: flag only, +region,
 // +capital, +map. First guesses -- tune by feel in play.
 const FLAG_ME_DOWN_STAGE_MS = [7000, 6000, 6000, 6000];
@@ -4436,8 +4447,9 @@ async function startFlagMeDownGame(roomCode) {
     const countries = result.rows;
     const rounds = [];
     for (const difficulty of [1, 2, 3]) {
-        const pick = shuffleArray(countries.filter(c => c.difficulty === difficulty)).slice(0, FLAG_ME_DOWN_ROUNDS_PER_DIFFICULTY);
-        if (pick.length < FLAG_ME_DOWN_ROUNDS_PER_DIFFICULTY) throw new Error(`Flag Me Down needs ${FLAG_ME_DOWN_ROUNDS_PER_DIFFICULTY} countries of difficulty ${difficulty}, found ${pick.length}.`);
+        const want = FLAG_ME_DOWN_ROUNDS_BY_DIFFICULTY[difficulty];
+        const pick = shuffleArray(countries.filter(c => c.difficulty === difficulty)).slice(0, want);
+        if (pick.length < want) throw new Error(`Flag Me Down needs ${want} countries of difficulty ${difficulty}, found ${pick.length}.`);
         rounds.push(...pick);
     }
     room.gameState = 'FLAG_ME_DOWN_ROUND';
@@ -5624,25 +5636,60 @@ export function nightTallyFor(room, playerName) {
 // Shuffled teams were talked through and skipped for now (Randy, Nov 27).
 const TEAM_SOLO_MODES = new Set(['PROFILER', 'EMPOSSDURR', 'ON_THE_SPECTRUM']);
 // Family-friendly on purpose: a random pair must never land on anything rude.
+// Team names: two random words (Randy, Nov 2026; family-safe). Grown to
+// about 100 x 100 and much sillier on Nov 29 2026 (the family liked the
+// names but wanted "more variety and much more silliness"): ~10,000 names.
 const TEAM_WORDS_FIRST = [
     'Velvet', 'Turbo', 'Cosmic', 'Mighty', 'Sneaky', 'Jolly', 'Golden', 'Fuzzy', 'Electric', 'Midnight',
     'Rusty', 'Sparkly', 'Thunder', 'Crispy', 'Wobbly', 'Brave', 'Clever', 'Dapper', 'Lucky', 'Speedy',
-    'Polar', 'Atomic', 'Bouncy', 'Silver', 'Crimson', 'Breezy', 'Cheeky', 'Daring', 'Frosty', 'Groovy',
-    'Hidden', 'Jazzy', 'Lunar', 'Mellow', 'Nimble', 'Plucky', 'Quirky', 'Rocket', 'Salty', 'Snappy',
-    'Sunny', 'Tidy', 'Witty', 'Zesty', 'Humble', 'Neon', 'Royal', 'Swift', 'Tiny', 'Wild'
+    'Soggy', 'Grumpy', 'Wiggly', 'Unbothered', 'Suspicious', 'Caffeinated', 'Sleepy', 'Sassy', 'Dramatic', 'Fancy',
+    'Hangry', 'Bashful', 'Spicy', 'Squishy', 'Clumsy', 'Feral', 'Majestic', 'Questionable', 'Overcooked', 'Unhinged',
+    'Sweaty', 'Chunky', 'Bumbling', 'Fabulous', 'Gassy', 'Moody', 'Nervous', 'Peckish', 'Rowdy', 'Smug',
+    'Tipsy', 'Toasty', 'Wacky', 'Zany', 'Bewildered', 'Chatty', 'Dizzy', 'Fluffy', 'Giggly', 'Grouchy',
+    'Hyper', 'Jiggly', 'Lumpy', 'Mischievous', 'Noisy', 'Pompous', 'Puffy', 'Rambunctious', 'Scrappy', 'Shady',
+    'Slippery', 'Snooty', 'Sticky', 'Stinky', 'Tangled', 'Tubby', 'Twitchy', 'Wonky', 'Yodeling', 'Zippy',
+    'Breezy', 'Cheeky', 'Frosty', 'Groovy', 'Jazzy', 'Plucky', 'Quirky', 'Salty', 'Snappy', 'Zesty',
+    'Neon', 'Royal', 'Tiny', 'Wild', 'Saucy', 'Sparkling', 'Disco', 'Bouncy', 'Crunchy', 'Flappy'
 ];
 const TEAM_WORDS_SECOND = [
     'Walrus', 'Pickles', 'Penguins', 'Waffles', 'Llamas', 'Comets', 'Otters', 'Noodles', 'Badgers', 'Pretzels',
-    'Rockets', 'Owls', 'Turtles', 'Biscuits', 'Moose', 'Pancakes', 'Foxes', 'Dumplings', 'Yetis', 'Muffins',
-    'Narwhals', 'Tacos', 'Beavers', 'Meatballs', 'Hedgehogs', 'Nuggets', 'Flamingos', 'Gnomes', 'Lobsters', 'Pirates',
-    'Robots', 'Wizards', 'Koalas', 'Sprinkles', 'Hamsters', 'Cupcakes', 'Bison', 'Squirrels', 'Mittens', 'Geckos',
-    'Sloths', 'Puffins', 'Dragons', 'Raccoons', 'Bagels', 'Pumpkins', 'Ferrets', 'Beagles', 'Teapots', 'Kittens'
+    'Owls', 'Turtles', 'Biscuits', 'Moose', 'Pancakes', 'Foxes', 'Dumplings', 'Yetis', 'Muffins', 'Narwhals',
+    'Meatloaves', 'Spatulas', 'Goblins', 'Toasters', 'Hiccups', 'Potatoes', 'Burritos', 'Gerbils', 'Kazoos', 'Nachos',
+    'Pigeons', 'Goats', 'Turnips', 'Socks', 'Wombats', 'Trolls', 'Sasquatches', 'Platypuses', 'Lemurs', 'Ducklings',
+    'Hamsters', 'Cupcakes', 'Squirrels', 'Mittens', 'Geckos', 'Sloths', 'Puffins', 'Dragons', 'Raccoons', 'Bagels',
+    'Pumpkins', 'Ferrets', 'Beagles', 'Teapots', 'Kittens', 'Tacos', 'Beavers', 'Meatballs', 'Hedgehogs', 'Nuggets',
+    'Flamingos', 'Gnomes', 'Lobsters', 'Pirates', 'Robots', 'Wizards', 'Koalas', 'Sprinkles', 'Bison', 'Sardines',
+    'Llamacorns', 'Hippos', 'Chickens', 'Doughnuts', 'Pickleballs', 'Marshmallows', 'Unicorns', 'Alpacas', 'Armadillos', 'Zucchinis',
+    'Grandmas', 'Goldfish', 'Chipmunks', 'Jellybeans', 'Accordions', 'Bananas', 'Slippers', 'Snorkels', 'Rutabagas', 'Tater Tots',
+    'Fruitcakes', 'Moonpies', 'Pandas', 'Possums', 'Corndogs', 'Scarecrows', 'Toucans', 'Yaks', 'Hot Dogs', 'Lightbulbs'
 ];
-// Randy's drawn avatars, the same list the phones get (written ones plus
-// any uploaded drawing, avatarList.js), so a team avatar always exists.
-function teamAvatars() {
-    const all = avatarNames().all;
-    return all.length ? all : ['owl'];
+// Team badges: a colored shape, never one of the players' drawn avatars
+// (Randy, Nov 29 2026: the eye went to the individual avatars). Colors go
+// first, so the first six teams are six colors; then shapes. Drawn by
+// avatarHtml in public/avatars.js from "tb:<color>-<shape>".
+const TEAM_BADGE_COLORS = ['orange', 'blue', 'purple', 'pink', 'cyan', 'cream'];
+const TEAM_BADGE_SHAPES = ['circle', 'square', 'triangle', 'diamond', 'hexagon', 'star'];
+function pickTeamBadge(room) {
+    const used = new Set(Object.values(room.teams || {}).map(t => t.avatar));
+    const usedColors = new Set([...used].map(a => (/^tb:([a-z]+)-/.exec(a || '') || [])[1]).filter(Boolean));
+    const usedShapes = new Set([...used].map(a => (/^tb:[a-z]+-([a-z]+)$/.exec(a || '') || [])[1]).filter(Boolean));
+    const pick = list => list[Math.floor(Math.random() * list.length)];
+    const freeColors = TEAM_BADGE_COLORS.filter(c => !usedColors.has(c));
+    const freeShapes = TEAM_BADGE_SHAPES.filter(sh => !usedShapes.has(sh));
+    const color = pick(freeColors.length ? freeColors : TEAM_BADGE_COLORS);
+    let shape = pick(freeShapes.length ? freeShapes : TEAM_BADGE_SHAPES);
+    // Past six teams: any color/shape pair nobody has yet.
+    if (used.has(`tb:${color}-${shape}`)) {
+        const free = TEAM_BADGE_COLORS.flatMap(c => TEAM_BADGE_SHAPES.map(sh => `tb:${c}-${sh}`)).filter(b => !used.has(b));
+        if (free.length) return pick(free);
+    }
+    return `tb:${color}-${shape}`;
+}
+
+// Who has voted in the lobby, for the TV rail's dots (Randy, Nov 29 2026:
+// see who's holding the room up, like the answered dots in a game).
+function lobbyVoters(room) {
+    return Object.values(room.players || {}).filter(p => !p.left && p.vote && room.votes && room.votes[p.vote] !== undefined).map(p => p.name);
 }
 
 function teamsAvailable(room) {
@@ -5669,12 +5716,8 @@ function createTeam(room) {
         name = `${TEAM_WORDS_FIRST[Math.floor(Math.random() * TEAM_WORDS_FIRST.length)]} ${TEAM_WORDS_SECOND[Math.floor(Math.random() * TEAM_WORDS_SECOND.length)]}`;
         if (!used.has(name)) break;
     }
-    const avatars = teamAvatars();
-    const usedAvatars = new Set(Object.values(room.teams).map(t => t.avatar));
-    const fresh = avatars.filter(a => !usedAvatars.has(`av:${a}`));
-    const pool = fresh.length ? fresh : avatars;
     const id = `t${room.teamSeq}`;
-    room.teams[id] = { id, name, avatar: `av:${pool[Math.floor(Math.random() * pool.length)]}`, createdAt: Date.now() };
+    room.teams[id] = { id, name, avatar: pickTeamBadge(room), createdAt: Date.now() };
     return room.teams[id];
 }
 // The smallest team with room for one more; a new team when all are full.
@@ -5927,7 +5970,7 @@ function resetRoomToLobby(roomCode) {
     console.log(`[Room Engine] Room ${roomCode} returned to the lobby for a fresh game -- roster kept, all stats cleared.`);
 
     broadcastToRoom(roomCode, { type: 'RETURN_TO_LOBBY' });
-    broadcastToRoom(roomCode, { type: 'VOTE_UPDATE', votes: room.votes, totalVotes: activePlayers.length });
+    broadcastToRoom(roomCode, { type: 'VOTE_UPDATE', votes: room.votes, totalVotes: activePlayers.length, voters: lobbyVoters(room) });
     broadcastToRoom(roomCode, { type: 'LEADERBOARD_UPDATE', players: activePlayers });
 
     room.lobbyWaitingForVote = false;
@@ -6681,11 +6724,24 @@ function revealOnTheSpectrumRound(roomCode) {
 
     ots.lastResults = results;
 
+    // The subject scores too (Randy, Nov 29 2026: the family pushed back that
+    // being read well earned nothing): the average of what the guessers
+    // scored this round, a miss counting 0, rounded. It tops out at 7 like a
+    // bullseye and doesn't grow with the size of the room, so being the
+    // subject never outweighs guessing well.
+    const subjectPoints = results.length
+        ? Math.round(results.reduce((sum, r) => sum + r.points, 0) / results.length)
+        : 0;
+    const subject = room.players[ots.namedPlayerName];
+    if (subject && subjectPoints > 0) subject.score += subjectPoints;
+    ots.lastSubjectPoints = subjectPoints;
+
     console.log(`[On the Spectrum] Room ${roomCode} round ${ots.roundIndex + 1} revealed. Target: ${ots.targetValue}. ${results.length} guesses scored.`);
 
     broadcastToRoom(roomCode, {
         type: 'ON_THE_SPECTRUM_REVEAL',
         namedPlayerName: ots.namedPlayerName,
+        subjectPoints,
         statementText: ots.statementText,
         targetValue: ots.targetValue,
         results,
@@ -7108,7 +7164,7 @@ function handleIncomingMessageInRoom(fromPhone, bodyText, explicitRoomCode, pres
                 playersArray.forEach(p => {
                     if (currentRoom.votes[p.vote] !== undefined) currentRoom.votes[p.vote]++;
                 });
-                broadcastToRoom(roomCode, { type: 'VOTE_UPDATE', votes: currentRoom.votes, totalVotes: playersArray.length });
+                broadcastToRoom(roomCode, { type: 'VOTE_UPDATE', votes: currentRoom.votes, totalVotes: playersArray.length, voters: lobbyVoters(currentRoom) });
 
                 if (currentRoom.lobbyWaitingForVote) lobbyVoteCast(roomCode);
                 else {
@@ -7359,7 +7415,7 @@ function handleIncomingMessageInRoom(fromPhone, bodyText, explicitRoomCode, pres
             currentRoom.votes = emptyModeVotes(currentRoom);
             activePlayers.forEach(p => { if (currentRoom.votes[p.vote] !== undefined) currentRoom.votes[p.vote]++; });
 
-            broadcastToRoom(associatedRoomCode, { type: 'VOTE_UPDATE', votes: currentRoom.votes, totalVotes: activePlayers.length });
+            broadcastToRoom(associatedRoomCode, { type: 'VOTE_UPDATE', votes: currentRoom.votes, totalVotes: activePlayers.length, voters: lobbyVoters(currentRoom) });
             lobbyVoteCast(associatedRoomCode);
 
             return 'Vote counted.';

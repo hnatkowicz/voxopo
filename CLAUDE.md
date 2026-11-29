@@ -132,7 +132,16 @@ event, for a small fee. That's why hosting is gated behind access codes.
   sticks until the room votes it off), *Always teams* (team nights) or *No
   teams*, plus **most players on a team** (default 7 -- Randy: "lucky").
   **Forming teams:** "Start a team" gives a random two-word name ("Velvet
-  Walrus", family-safe word lists) and a random avatar from Randy's set;
+  Walrus", family-safe; 100 x 100 words since Nov 29 2026, ~10,000 names,
+  much sillier: "Caffeinated Toasters", "Nervous Dumplings" -- the family
+  wanted "more variety and much more silliness") and a **team badge**: a
+  colored shape, not one of Randy's drawings (Nov 29 2026: beside the
+  players' avatars a drawn team avatar pulled the eye the wrong way). Six
+  colors that read on denim and are never red or green (orange, blue,
+  purple, pink, cyan, cream; gold is the leader's) times six shapes
+  (circle, square, triangle, diamond, hexagon, star): 36, colors first, no
+  two teams alike (`pickTeamBadge`; drawn by `avatarHtml` from
+  `tb:<color>-<shape>`); team names stay cream;
   **no rerolls** (Randy: "that would take the fun out of it"); others tap
   a team to join; a lone player is a team of one. Switching is free in
   the lobby and locked during a game; anyone without a team when a game
@@ -382,12 +391,15 @@ event, for a small fee. That's why hosting is gated behind access codes.
   emoji slot, and `avatarHtml` draws it everywhere a player's emoji was
   (TV scoreboard, join toast, Profiler names, the phone's strip, badge and
   scores). Anything else in that slot shows as text, so an old phone
-  still sending an emoji works. **The podium** (Nov 2026, Randy: "If you
-  win, your avatar wins"): the TV's Game Over is the winner's avatar big in
-  the middle with a gold glow and their name on a gold plate, second and
-  third smaller on either side on silver and bronze plates (the old
-  gold/silver/bronze buttons became the nameplates). No "Final scores"
-  title or list; the rail has every score. A venue keeps its logo and
+  still sending an emoji works. **Game Over: the top 3 as stacked bars**
+  (Nov 29 2026; the podium with the winner's big glowing avatar was
+  tried and dropped -- Randy: "I thought the avatars need a big show at
+  the end... I was wrong. People are indifferent"): three equal bars,
+  gold, silver and bronze fills with dark text, each with avatar, name and
+  final score, differing only in order and color, nothing flashing,
+  glowing or larger. **The winner's real prize is the air horn** on their
+  phone ("such a coveted prize in our house"). No "Final scores" title or
+  list; the rail has every score. A venue keeps its logo and
   "Thanks for playing at..." line under the podium. No ties: the ranking
   breaks them. The winner's phone shows their avatar big above the
   Champion card. Waiting: a forced test of the trap screens (Randy hasn't
@@ -489,7 +501,10 @@ emoji and Join (the phone sends `NONE` as its vote); the lobby is "Pick a
 game" (a tap is your vote, shown on the TV right away) and Start. One game
 on offer is still picked for you. **The lobby clock is 300s** (restarted by
 every join; was 60s -- Randy, Nov 28 2026: players joining needed more
-time; Start still moves the room along). **Nobody picks, nothing starts:** if the
+time; Start still moves the room along). **Vote dots** (Nov 29 2026): in the lobby the TV rail puts a yellow dot
+beside everyone who has voted, like the answered dots in a game, so the
+room sees who's holding things up (`voters` on `VOTE_UPDATE`).
+**Nobody picks, nothing starts:** if the
 lobby clock runs out with no votes, the room waits (`lobbyWaitingForVote`,
 the TV says "Pick a game on your phone"), and the first vote restarts a
 15s clock so others can weigh in (`lobbyVoteCast`); Start with no votes
@@ -568,9 +583,14 @@ the emoji as a fallback until a file exists.
 
 Mode keys are used in room votes and in `gameEngine.js`:
 
-- **Game length:** Trivi-yeah! is 12 questions, matching Profiler's 12
-  rounds. Country Monkey is 20 (15 once flags and water joined, 20 once it
-  grew into a standalone mode with 132 landmarks -- Randy, Oct 2026).
+- **Game length: 16 rounds for every quick quiz mode** (Randy, Nov 29
+  2026: "a clean rule to govern all"; four at each difficulty, enough to
+  build a wagerable score, short enough to try other modes, and Play Again
+  is there for more): Trivi-yeah! (4 per tier), Country Monkey, Flag Me
+  Down (6 easy, 5 medium, 5 hard -- three difficulties don't split 16
+  evenly) and Pin Drop (world 5/6/5 with a landmark photo every third
+  round; local maps 4 per difficulty, and a local map needs 16 places to
+  be offered). Profiler keeps its 12 rounds (Randy: no change there).
 - **TRIVI_YEAH** (Trivi-yeah!): **pick a topic, 12 questions** (Randy,
   Nov 2026: "the module that started it all" had been lost; revived, with
   the house set folded in). The topics are the Thinking Pants categories
@@ -583,7 +603,7 @@ Mode keys are used in room votes and in `gameEngine.js`:
   closes 2s after everyone has picked); the TV shows only the topics
   someone picked, with gold bars, then "Up next: <topic>" big. Ties and
   no votes are broken at random, and "Surprise me" lands on a random
-  topic. 12 questions, 3 per tier, easy to hard, never two with the same
+  topic. 16 questions, 4 per tier, easy to hard, never two with the same
   answer or picture; no Final Wager (Randy: a quick round). **Play
   Again keeps the topic** (`room.triviaReplayTopic`) with fresh
   questions. A room remembers the Thinking Pants questions it has seen
@@ -713,7 +733,12 @@ Mode keys are used in room votes and in `gameEngine.js`:
   **Direction (Randy, Oct 2026):** new general trivia goes into Thinking
   Pants categories, which Trivi-yeah!'s topics now draw on too. The old
   general decks (`game_mode = 'TRIVIA'`) aren't played.
-- **COUNTRY_MONKEY**: a geography quiz for the geography nut, built from
+- **COUNTRY_MONKEY**: **maps only again, 16 a game** (Randy, Nov 29 2026:
+  "Family wanted a certain thing, and I messed it up with 'upgrades'";
+  `COUNTRY_MONKEY_MIX = { COUNTRY: 16 }`), and the **Final Wager is a map or
+  a body of water** (`COUNTRY_MONKEY_FINAL_WAGER_TYPES`). The flag, water
+  and landmark questions stay in the database and in Thinking Pants. What
+  follows is the history: a geography quiz for the geography nut, built from
   question *types* (the row's `subcategory`) mixed by `COUNTRY_MONKEY_MIX`
   in `gameEngine.js`: 12 maps (`COUNTRY`), 3 flags (`FLAG`), 2 landmarks
   (`LANDMARK`), 3 water (`WATER`) per 20-question game (the game's length
@@ -801,6 +826,17 @@ Mode keys are used in room votes and in `gameEngine.js`:
   (Randy, Nov 2026): in families they've been funny and informative, part
   of healthy conversation. Unlike Profiler, there's no no-politics rule
   here, so don't retire them. It's a home mode, not a pub one.
+  **The subject scores too** (Randy, Nov 29 2026, after family pushback
+  that being read well earned nothing): the average of what the guessers
+  scored that round, a miss counting 0, rounded -- tops out at 7 like a
+  bullseye and doesn't grow with the room. The TV shows "Anna +5 · the
+  room read you"; only the subject's phone says it. **Statements are worded
+  in the affirmative** (`on_the_spectrum_affirmative.sql`, 17 rewrites,
+  Randy runs it: "Money can't buy happiness" -> "Money can buy happiness";
+  agreeing with a "can't" was a double negative the family found hard;
+  "overrated/underrated" left as is). New statements: affirmative only.
+  The phone's Disagree/Agree labels are brighter and bigger (most of the
+  family hadn't noticed them).
   Statements: 80, then +119 (`on_the_spectrum_statements_batch_3.sql`,
   Nov 2026, after Randy saw repeats). A room doesn't repeat a statement
   until it has seen them all (`room.otsSeen`; picks used to be random
@@ -1293,6 +1329,14 @@ and forth until we both agree the idea is good **and** worth the effort. So:
   distance hint ("about 1,800 miles off", one hint per round, line or
   distance); Randy has an idea or two of his own. Come back to it.
 - **Pop Quiz at 250 is live** (Randy ran `content/sql/pop_quiz.sql`, Nov 28).
+- **Pinned (Randy, Nov 29):** trouble leaving one team and joining another
+  (his hunch: button-mashing, not the logic; review in future tests); the
+  easter-egg title (AnnoMania!, it happened Nov 28 and "was totally worth
+  it") draws a little smaller than the RandoMania! wordmark -- Randy: fair
+  for an easter egg, come back to it.
+- **Run in Neon (Randy):** `on_the_spectrum_affirmative.sql` (17
+  statements reworded; its last query lists any still negative -- send
+  Claude what it shows).
 - **Pinned (Randy, Nov 28):** phone full screen (iPhones can't; Android
   could on Join) while Randy watches how it behaves; a curated "pub night
   stream" (talked through Nov 28, not decided).

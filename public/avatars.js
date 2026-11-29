@@ -48,9 +48,32 @@ const AVATAR_PATTERN = /^av:([a-z0-9-]+)$/;
 function avatarSrc(name, full) {
     return full ? `/avatars/${name}.svg` : `/avatars/thumbs/${name}.webp`;
 }
+// Team badges (Nov 29 2026): a team is a colored shape, not one of Randy's
+// drawings -- beside the players' own avatars, a drawn team avatar pulled
+// the eye the wrong way. Six colors that read on denim and are never red or
+// green (those mean wrong and right), times six shapes: 36 badges, so no
+// two teams in a room match. Travels as "tb:<color>-<shape>".
+const TEAM_BADGE_PATTERN = /^tb:([a-z]+)-([a-z]+)$/;
+const TEAM_BADGE_COLORS = { orange: 'var(--rm-orange)', blue: 'var(--rm-blue)', purple: 'var(--rm-purple)', pink: 'var(--rm-pink)', cyan: 'var(--rm-cyan)', cream: 'var(--rm-text)' };
+const TEAM_BADGE_SHAPES = {
+    circle: '<circle cx="12" cy="12" r="10"/>',
+    square: '<rect x="3" y="3" width="18" height="18" rx="3"/>',
+    triangle: '<path d="M12 2.5 L22 20.5 L2 20.5 Z"/>',
+    diamond: '<path d="M12 1.5 L22.5 12 L12 22.5 L1.5 12 Z"/>',
+    hexagon: '<path d="M7 2.5 L17 2.5 L22 12 L17 21.5 L7 21.5 L2 12 Z"/>',
+    star: '<path d="M12 1.5 L14.9 8.6 L22.5 9.2 L16.7 14.1 L18.5 21.6 L12 17.6 L5.5 21.6 L7.3 14.1 L1.5 9.2 L9.1 8.6 Z"/>'
+};
+function teamBadgeHtml(color, shape, size) {
+    const fill = TEAM_BADGE_COLORS[color] || 'var(--rm-text)';
+    const body = TEAM_BADGE_SHAPES[shape] || TEAM_BADGE_SHAPES.circle;
+    return `<svg class="team-badge" viewBox="0 0 24 24" aria-hidden="true" style="width: ${size}em; height: ${size}em; vertical-align: middle; flex-shrink: 0; fill: ${fill};">${body}</svg>`;
+}
+
 function avatarHtml(value, sizeEm, opts) {
     const size = sizeEm || 1.25;
     const full = !!(opts && opts.full);
+    const tb = TEAM_BADGE_PATTERN.exec(value || '');
+    if (tb) return teamBadgeHtml(tb[1], tb[2], size);
     const m = AVATAR_PATTERN.exec(value || '');
     if (m) {
         // Small ones load lazily too, so a long list only fetches what's on screen.
