@@ -74,6 +74,12 @@
         .venue-editor select, .venue-editor input[type="text"] { width: 100%; padding: 10px; background: var(--rm-surface-2); border: 1px solid var(--rm-border); border-radius: 8px; color: var(--rm-white); font-size: 0.95rem; box-sizing: border-box; }
         .venue-editor .hint { color: var(--rm-text-muted); font-size: 0.8rem; margin-top: 4px; }
         .venue-editor .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .lineup-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; flex-wrap: wrap; }
+        .lineup-row select { flex: 1; min-width: 150px; width: auto; }
+        .lineup-num { width: 1.4em; text-align: right; color: var(--rm-text-soft); }
+        .lineup-break { display: flex; align-items: center; gap: 4px; white-space: nowrap; font-weight: normal; margin: 0; }
+        .lineup-btn { background: var(--rm-surface); border: 1px solid var(--rm-border); color: var(--rm-white); border-radius: 6px; padding: 4px 9px; cursor: pointer; }
+        .lineup-btn:disabled { opacity: 0.35; cursor: default; }
         .venue-editor .modes label { text-transform: none; letter-spacing: 0; font-size: 0.9rem; color: var(--rm-text); font-weight: 500; margin: 0; display: flex; gap: 8px; align-items: center; }
         .health-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 8px; }
         .health-tile { background: var(--rm-surface-2); border: 1px solid var(--rm-border); border-radius: 10px; padding: 10px 12px; text-align: left; }
@@ -190,6 +196,22 @@
         let boardRulesOn = false;
         let teamsOn = false;
         let pinDropMapsList = null; // local Pin Drop maps, once pin_drop_local.sql has run
+        let itineraryOn = false;
+        let lineupDraft = []; // the open editor's lineup: [{ mode, breakAfter }]
+        // A typical night (Randy, Nov 29 2026: "a default setting to line up
+        // the games for a typical night"): about two hours with two breaks,
+        // the board first while the room fills, quick geography in between.
+        const TYPICAL_NIGHT = [
+            { mode: 'TRIVI_YEAH_II', breakAfter: true },
+            { mode: 'COUNTRY_MONKEY', breakAfter: false },
+            { mode: 'TRIVI_YEAH', breakAfter: false },
+            { mode: 'PIN_DROP', breakAfter: true },
+            { mode: 'FLAG_ME_DOWN', breakAfter: false },
+            { mode: 'LETTER_RIP', breakAfter: false }
+        ];
+        // Rough minutes a game takes, only for the lineup's running total
+        // (guesses from family games; a big room runs longer).
+        const ROUGH_MINUTES = { TRIVI_YEAH_II: 35, TRIVI_YEAH: 8, COUNTRY_MONKEY: 10, FLAG_ME_DOWN: 10, PIN_DROP: 22, LETTER_RIP: 15, DOUBLE_TAKE: 10, PROFILER: 25, EMPOSSDURR: 15, ON_THE_SPECTRUM: 20 };
         let breaksOn = false;
         let announcementOn = false;
         // The announcement's time zones: the US ones first; the browser's own is added if it's not here.
@@ -236,6 +258,7 @@
             if (teamsOn && c.teams_mode === 'ALWAYS') parts.push(`Teams always (up to ${c.team_size_max || 7})`);
             if (teamsOn && c.teams_mode === 'OFF') parts.push('No teams');
             if (pinDropMapsList && (c.pin_drop_maps || []).length) parts.push(`Pin Drop: ${c.pin_drop_maps.map(k => (pinDropMapsList.find(m => m.key === k) || { name: k }).name).join(', ')}`);
+            if (itineraryOn && (c.itinerary || []).length) parts.push(`Lineup: ${c.itinerary.length} games`);
             if (c.break_minutes) parts.push(`Breaks: ${c.break_minutes} min`);
             if (c.announcement && c.announcement.on) {
                 const a = c.announcement;
@@ -325,7 +348,7 @@
                     ${breaksOn ? `
                     <div class="row">
                         <label>Breaks</label>
-                        <select id="venue-break-minutes">
+                        <select id="venue-break-minutes" onchange="renderLineup()">
                             ${[[0, 'Off'], [2, '2 minutes'], [5, '5 minutes'], [10, '10 minutes']].map(([m, label]) => `<option value="${m}" ${(c.break_minutes || 0) === m ? 'selected' : ''}>${label}</option>`).join('')}
                         </select>
                         <div class="hint">Between Thinking Pants rounds and after a Trivi-yeah! game: the TV shows the venue's big logo, the join QR code and the notes below. It ends on its own, or early once everyone taps "I'm back".</div>
@@ -335,6 +358,18 @@
                         <div class="hint">Deals, event news, fun facts about the guest of honor. Each line shows for 10 seconds. Gray text is only an example; with no notes, the TV shows the venue's tagline.</div>
                     </div>
                     ` : `<div class="hint" style="margin-bottom: 12px;">Venue breaks turn on once you run <strong>access_codes_breaks.sql</strong> in Neon.</div>`}
+                    ${itineraryOn ? `
+                    <div class="row">
+                        <label>Lineup</label>
+                        <div class="hint">Games the room plays in order when it opens, with a break after any of them (the break length above, or 10 minutes if breaks are Off). While the lineup runs, breaks come only where it says (none between Thinking Pants rounds). No voting until it's done; then the room picks as usual for the rest of the night. Empty = the room votes from the start.</div>
+                        <div id="venue-lineup"></div>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px;">
+                            <button type="button" class="btn btn-secondary" style="width: auto; padding: 8px 14px;" onclick="lineupAdd()">Add a game</button>
+                            <button type="button" class="btn btn-secondary" style="width: auto; padding: 8px 14px;" onclick="lineupTypical()">Fill in a typical night</button>
+                            <button type="button" class="btn btn-secondary" style="width: auto; padding: 8px 14px;" onclick="lineupClear()">Clear</button>
+                        </div>
+                    </div>
+                    ` : `<div class="hint" style="margin-bottom: 12px;">A night's lineup turns on once you run <strong>access_codes_itinerary.sql</strong> in Neon.</div>`}
                     ${announcementOn ? announcementEditorHtml(c) : `<div class="hint" style="margin-bottom: 12px;">The scheduled announcement turns on once you run <strong>access_codes_announcement.sql</strong> in Neon.</div>`}
                     <div style="display: flex; gap: 10px;">
                         <button class="btn" style="width: auto; padding: 10px 18px;" onclick="saveVenue('${esc(c.code)}')">Save</button>
@@ -510,6 +545,7 @@
                         <summary>Revoked (${revoked.length})</summary>
                         ${revoked.map(codeRowHtml).join('')}
                     </details>` : '');
+            renderLineup();
         }
 
         // ---- Per-venue category dial (Randy, Nov 2026) ----
@@ -571,7 +607,53 @@
 
         function toggleVenueEditor(code) {
             openVenueEditor = openVenueEditor === code ? null : code;
+            const c = loadedCodes.find(x => x.code === code);
+            lineupDraft = c && Array.isArray(c.itinerary) ? c.itinerary.map(item => ({ mode: item.mode, breakAfter: !!item.breakAfter })) : [];
             renderCodes(loadedCodes);
+            renderLineup();
+        }
+
+        // ---- The lineup editor: one row per game, in order ----
+        function renderLineup() {
+            const el = document.getElementById('venue-lineup');
+            if (!el) return;
+            const modes = window.RANDOMANIA_MODES || [];
+            const breakMinutes = Number((document.getElementById('venue-break-minutes') || {}).value) || 10;
+            if (!lineupDraft.length) { el.innerHTML = '<div class="hint">No lineup: the room votes from the start.</div>'; return; }
+            const rows = lineupDraft.map((item, i) => `
+                <div class="lineup-row">
+                    <span class="lineup-num">${i + 1}</span>
+                    <select onchange="lineupDraft[${i}].mode = this.value; renderLineup()">${modes.map(m => `<option value="${m.key}" ${m.key === item.mode ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select>
+                    <label class="lineup-break"><input type="checkbox" ${item.breakAfter ? 'checked' : ''} onchange="lineupDraft[${i}].breakAfter = this.checked; renderLineup()"> Break after</label>
+                    <button type="button" class="lineup-btn" title="Move up" ${i === 0 ? 'disabled' : ''} onclick="lineupMove(${i}, -1)">&#8593;</button>
+                    <button type="button" class="lineup-btn" title="Move down" ${i === lineupDraft.length - 1 ? 'disabled' : ''} onclick="lineupMove(${i}, 1)">&#8595;</button>
+                    <button type="button" class="lineup-btn" title="Remove" onclick="lineupDraft.splice(${i}, 1); renderLineup()">&#10005;</button>
+                </div>`).join('');
+            const games = lineupDraft.reduce((sum, item) => sum + (ROUGH_MINUTES[item.mode] || 15), 0);
+            // A break after the last game is still a break (the room votes after it).
+            const breaks = lineupDraft.filter(item => item.breakAfter).length * breakMinutes;
+            const total = games + breaks;
+            const lastBreak = lineupDraft[lineupDraft.length - 1].breakAfter ? ' The last game has a break after it, before the room starts voting.' : '';
+            el.innerHTML = rows + `<div class="hint">About ${Math.floor(total / 60) ? `${Math.floor(total / 60)} h ` : ''}${total % 60} min, breaks included (a rough guess; a big room runs longer).${lastBreak}</div>`;
+        }
+        function lineupAdd() {
+            if (lineupDraft.length >= 12) return;
+            lineupDraft.push({ mode: (window.RANDOMANIA_MODES || [{ key: 'TRIVI_YEAH_II' }])[0].key, breakAfter: false });
+            renderLineup();
+        }
+        function lineupMove(i, step) {
+            const j = i + step;
+            if (j < 0 || j >= lineupDraft.length) return;
+            [lineupDraft[i], lineupDraft[j]] = [lineupDraft[j], lineupDraft[i]];
+            renderLineup();
+        }
+        function lineupTypical() {
+            lineupDraft = TYPICAL_NIGHT.map(item => ({ ...item }));
+            renderLineup();
+        }
+        function lineupClear() {
+            lineupDraft = [];
+            renderLineup();
         }
 
         // A shortcut, not a mode (Nov 2026): the pub game list and 10-minute breaks.
@@ -592,6 +674,7 @@
                 allowedModes: [...document.querySelectorAll('#venue-modes input:checked')].map(b => b.value)
             };
             if (boardRulesOn) body.boardRules = document.getElementById('venue-board-rules').value;
+            if (itineraryOn) body.itinerary = lineupDraft;
             if (pinDropMapsList) body.pinDropMaps = [...document.querySelectorAll('#venue-pin-drop-maps input:checked')].map(b => b.value);
             if (teamsOn) {
                 body.teamsMode = document.getElementById('venue-teams-mode').value;
@@ -653,6 +736,7 @@
                 boardRulesOn = !!data.boardRules;
                 teamsOn = !!data.teams;
                 pinDropMapsList = data.pinDropMaps || null;
+                itineraryOn = !!data.itinerary;
                 breaksOn = !!data.breaks;
                 announcementOn = !!data.announcement;
                 renderCodes(data.codes);

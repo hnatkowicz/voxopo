@@ -536,6 +536,12 @@
                 <label>Teams</label>
                 <div id="teams-content"></div>
             </div>
+            <!-- A night's lineup (Nov 29 2026): the next game is already set, so
+                 no tiles to vote on until the lineup is done. -->
+            <div class="input-group" id="lineup-group" style="display: none;">
+                <label id="lineup-label">Up next</label>
+                <div class="module-row mode-pick selected" id="lineup-next" style="cursor: default;"></div>
+            </div>
             <div class="input-group" id="mode-revote-group">
                 <label>Pick a game</label>
                 <div class="module-list mode-pick-grid" id="mode-revote-list"></div>
@@ -920,7 +926,8 @@
              Every mode gets the same three: Play Again and Main Menu are two
              options in one room-wide vote; Leave Room is just you, instantly. -->
         <button class="btn btn-play-again" id="btn-play-again" onclick="castGameOverVote('PLAY_AGAIN')">Play Again</button>
-        <button class="btn" onclick="castGameOverVote('START')">Main Menu</button>
+        <div id="game-over-up-next" class="subtitle" style="display: none; margin: 4px 0 12px 0;"></div>
+        <button class="btn" id="btn-main-menu" onclick="castGameOverVote('START')">Main Menu</button>
         <div id="playagain-feedback" class="feedback"></div>
         <button class="btn btn-leave leave-room-btn" onclick="leaveRoom()">Leave Room</button>
         <audio id="horn-sound" src="/audio/horn.wav" preload="auto"></audio>
@@ -973,12 +980,25 @@
         }
 
         // Lobby re-vote list: same filter, redrawn only when the list changes.
-        function syncRevoteModes(allowedModes) {
+        // During a night's lineup the next game is set, so the tiles hide and
+        // the phone shows what's next instead.
+        let lineupShownKey = null;
+        function syncRevoteModes(allowedModes, lineup) {
+            const lineupNext = lineup && !lineup.done && !lineup.playing && lineup.next;
             const key = (allowedModes || []).join(',');
-            if (key === revoteAllowedKey) return;
-            revoteAllowedKey = key;
-            document.getElementById('mode-revote-list').innerHTML = window.renderModePickerTiles('submitModeRevote', allowedModes);
-            document.getElementById('mode-revote-group').style.display = allowedModes && allowedModes.length === 1 ? 'none' : '';
+            if (key !== revoteAllowedKey) {
+                revoteAllowedKey = key;
+                document.getElementById('mode-revote-list').innerHTML = window.renderModePickerTiles('submitModeRevote', allowedModes);
+            }
+            document.getElementById('mode-revote-group').style.display = lineupNext || (allowedModes && allowedModes.length === 1) ? 'none' : '';
+            document.getElementById('lineup-group').style.display = lineupNext ? '' : 'none';
+            const shownKey = lineupNext ? `${lineup.next}:${lineup.nextNumber}` : null;
+            if (lineupNext && shownKey !== lineupShownKey) {
+                const mode = window.modeForVenue(window.RANDOMANIA_MODES.find(m => m.key === lineup.next) || { key: lineup.next, name: lineup.next, blurb: '', emoji: '🎲', icon: '' });
+                document.getElementById('lineup-label').innerText = lineup.nextNumber === 1 ? 'Up first' : 'Up next';
+                document.getElementById('lineup-next').innerHTML = `${window.modeIconHtml(mode, 34)}<div class="mode-pick-name">${mode.name}</div><div class="mode-pick-blurb">${mode.blurb || ''}</div>`;
+            }
+            lineupShownKey = shownKey;
         }
         let chosenAvatar = '👤';
         let chosenModule = '';
@@ -1204,16 +1224,22 @@
                 'Everyone else guesses on the slider. The closer you are, the more you score.',
                 'Dead on is a bullseye: 7 points.',
                 'On your turn, you score the average of what everyone else scored: the better the room reads you, the more you get.'],
+            // A night's lineup: the games are already picked.
+            LOBBY_LINEUP: ['Tonight\'s games are lined up: the next one is on this phone and the TV.',
+                'Press Start when everyone is in. If nobody presses, the clock starts it.',
+                'Everyone plays at once: answer on your phone, watch the TV for the reveal.',
+                'Once the lineup is done, the room votes for what to play next.'],
             PROFILER: ['Answer a question about yourself. Nobody sees it yet.',
                 'The TV shows the rarest answer ("2 of you said..."). Pick who said it.',
                 'Finding them scores points, and so does being found.']
         };
         let lastHowTo = null;
         function renderHowTo(data) {
-            const key = data.mode && HOW_TO_PLAY[data.mode] ? data.mode : 'LOBBY';
+            const lineupLobby = data.lineup && !data.lineup.done && !data.lineup.playing && data.lineup.next;
+            const key = data.mode && HOW_TO_PLAY[data.mode] ? data.mode : lineupLobby ? 'LOBBY_LINEUP' : 'LOBBY';
             if (key === lastHowTo) return;
             lastHowTo = key;
-            const mode = key !== 'LOBBY' && (window.RANDOMANIA_MODES || []).find(m => m.key === key);
+            const mode = !key.startsWith('LOBBY') && (window.RANDOMANIA_MODES || []).find(m => m.key === key);
             document.getElementById('howto-title').innerHTML = mode
                 ? `${window.modeIconHtml(mode, 28)}<span>How to play ${escSidePage(mode.name)}</span>`
                 : '<span>How RandoMania! works</span>';
@@ -1863,7 +1889,7 @@
                             // voted for (their original join-time pick, or a
                             // later change via submitModeRevote) -- idempotent,
                             // so re-syncing every poll tick is harmless.
-                            syncRevoteModes(data.allowedModes);
+                            syncRevoteModes(data.allowedModes, data.lineup);
                             renderLobbyTeams(data.teams);
                             document.querySelectorAll('#mode-revote-list .module-row').forEach(r => {
                                 r.classList.toggle('selected', data.myVote && r.dataset.modeKey === data.myVote);
@@ -4376,6 +4402,15 @@
 
             const modeName = MODE_DISPLAY_NAMES[data.winningGameMode];
             document.getElementById('btn-play-again').innerText = modeName ? `Play ${modeName} Again` : 'Play Again';
+            // A night's lineup: no Play Again, one button for the next game
+            // (the room moves on by itself shortly anyway).
+            const lineup = data.lineup;
+            document.getElementById('btn-play-again').style.display = lineup ? 'none' : '';
+            document.getElementById('btn-main-menu').innerText = lineup ? (data.iAmReady ? 'Ready' : 'Next game') : 'Main Menu';
+            document.getElementById('btn-main-menu').disabled = !!(lineup && data.iAmReady);
+            const upNext = document.getElementById('game-over-up-next');
+            upNext.style.display = lineup ? 'block' : 'none';
+            if (lineup) upNext.innerText = lineup.next ? `Up next: ${MODE_DISPLAY_NAMES[lineup.next] || lineup.next}` : 'Up next: your pick';
 
             // No generic "Thanks for playing!" (Randy, Nov 2026: too cute); a
             // venue's name stays -- that's branding the venue pays for.

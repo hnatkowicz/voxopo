@@ -78,6 +78,10 @@ const mapsReady = await db.query(`UPDATE access_codes SET pin_drop_maps = ARRAY[
 await db.query(`INSERT INTO access_codes (code, label, active) VALUES ('SMOKE-HANOVER', 'smoke test', true) ON CONFLICT (code) DO UPDATE SET active = true`);
 const hanoverReady = mapsReady && await db.query(`UPDATE access_codes SET pin_drop_maps = ARRAY['HANOVER'] WHERE code = 'SMOKE-HANOVER'`)
     .then(() => db.query(`SELECT COUNT(*)::int AS n FROM pin_drop_places WHERE map_key = 'HANOVER' AND active`)).then(r => r.rows[0].n >= 8, () => false);
+// A night's lineup (Nov 29 2026): two games in order, a break after the
+// first (breaks Off on the code, so the 10-minute default), then voting.
+await db.query(`INSERT INTO access_codes (code, label, active) VALUES ('SMOKE-LINEUP', 'smoke test', true) ON CONFLICT (code) DO UPDATE SET active = true`);
+const lineupReady = await db.query(`UPDATE access_codes SET itinerary = '[{"mode":"COUNTRY_MONKEY","breakAfter":true},{"mode":"TRIVI_YEAH","breakAfter":false}]'::jsonb WHERE code = 'SMOKE-LINEUP'`).then(() => true, () => false);
 const teamsReady = await db.query(`UPDATE access_codes SET teams_mode = 'ROOM', team_size_max = 7 WHERE code = 'SMOKE-TEAMS'`).then(() => true, () => false);
 // Board rules, profiles and breaks exist only once their SQL has run.
 await db.query(`UPDATE access_codes SET board_rules = 'CLASSIC', profile = 'HOME' WHERE code = 'SMOKE-HOME'`).catch(() => {});
@@ -118,6 +122,7 @@ const ROOMS = [
     // Cy starts another, Di never picks (the game should place Di).
     ...(mapsReady ? [{ mode: 'PIN_DROP', code: 'SMOKE-MAPS', localMap: 'CENTRAL_PA', label: 'PIN_DROP (Central PA)' }] : []),
     ...(hanoverReady ? [{ mode: 'PIN_DROP', code: 'SMOKE-HANOVER', localMap: 'HANOVER', label: 'PIN_DROP (Hanover)' }] : []),
+    ...(lineupReady ? [{ mode: 'COUNTRY_MONKEY', code: 'SMOKE-LINEUP', lineup: ['COUNTRY_MONKEY', 'TRIVI_YEAH'], label: 'lineup (Country Monkey, break, Trivi-yeah!)' }] : []),
     ...(teamsReady ? [
         { mode: 'PIN_DROP', code: 'SMOKE-TEAMS', teams: true, label: 'PIN_DROP (teams)' },
         { mode: 'TRIVI_YEAH', code: 'SMOKE-TEAMS', teams: true, label: 'TRIVI_YEAH (teams)' },
@@ -433,6 +438,33 @@ for (;;) {
         drive(r);
         if (r.lastSig !== before && SHOTS) await shoot(r, ((room.triviYeahII && room.gameState === 'TRIVI_YEAH_II_ROUND' && room.triviYeahII.phase) || room.gameState).toLowerCase());
         if (r.endVote && r.voted) { r.done = true; if (room.gameState !== 'LOBBY') r.failed = `vote to end left it in ${room.gameState}`; continue; }
+        // A lineup room plays its list through: at the first Game Over every
+        // bot taps Next game (moves on early), at the second nobody does (the
+        // clock moves it on); it's done once it's back to voting.
+        if (r.lineup) {
+            r.played = r.played || [];
+            if (room.gameState === 'GAME_OVER' && r.lastOver !== room.gameEpoch) {
+                r.lastOver = room.gameEpoch;
+                r.played.push(room.winningGameMode);
+                if (SHOTS) { await sleep(2500); await shoot(r, 'lineup-game-over'); }
+                if (r.played.length === 1) Object.keys(room.players).forEach(n => act(room, r.roomCode, n, 'START'));
+            }
+            if (room.gameState === 'LOBBY' && r.played.length) {
+                const info = room.itinerary && room.itineraryIndex >= room.itinerary.length;
+                if (info) {
+                    r.done = true; r.took = Math.round((Date.now() - r.started) / 1000);
+                    if (r.played.join() !== r.lineup.join()) r.failed = `played ${r.played.join(', ')}, not ${r.lineup.join(', ')}`;
+                    else if (!r.sawBreak) r.failed = 'no break after the first game';
+                    else if (!r.sawUpNext) r.failed = 'the lobby never showed what was next';
+                    continue;
+                }
+                if (!r.sawUpNext && room.itineraryIndex === 1) { r.sawUpNext = true; if (SHOTS) await shoot(r, 'lineup-up-next'); }
+            }
+            if (Date.now() - r.lastChange > STUCK_MS) { r.done = true; r.failed = `stuck on ${r.lastSig}`; continue; }
+            if (Date.now() - r.started > TIMEOUT_MS) { r.done = true; r.failed = 'lineup never finished'; continue; }
+            running++;
+            continue;
+        }
         if (room.gameState === 'GAME_OVER') {
             if (SHOTS) { await sleep(2500); await shoot(r, 'podium'); } // the podium draws a beat after Game Over
             r.done = true; r.took = Math.round((Date.now() - r.started) / 1000);

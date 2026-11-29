@@ -100,6 +100,8 @@ if (btnSubmitSpectate) {
         // the modes it offers appear in the lobby. null = home, every mode.
         let roomVenue = null;
         let roomAllowedModes = null;
+        // A night's lineup (Nov 29 2026): { modes, index, playing, next, done }.
+        let roomLineup = null;
         // body.tv-lobby drives the pub lobby look (banner + big QR code); every
         // screen switch sets currentGamePhase, so one cheap check covers them all.
         setInterval(() => document.body.classList.toggle('tv-lobby', currentGamePhase === 'LOBBY'), 300);
@@ -418,6 +420,10 @@ if (btnSubmitSpectate) {
                 if (data.type === 'ROOM_VENUE') {
                     applyRoomVenue(data.venue, data.allowedModes);
                 }
+                if (data.type === 'LINEUP') {
+                    roomLineup = data.lineup || null;
+                    if (currentGamePhase === 'LOBBY') switchToLobbyVoteUI();
+                }
                 if (data.type === 'LEADERBOARD_UPDATE') {
                     detectNewPlayerArrival(data.players);
                     lastRailPlayers = data.players;
@@ -450,7 +456,11 @@ if (btnSubmitSpectate) {
                     lastWinnerName = data.lastWinner || null;
                     hatTrickNames = data.hatTricks || [];
                 }
-                if (data.type === 'RETURN_VOTE_UPDATE') {
+                if (data.type === 'RETURN_VOTE_UPDATE' && data.lineup) {
+                    // A lineup game's Game Over: who's ready for the next one.
+                    const tally = document.getElementById('return-vote-tally');
+                    if (tally) tally.innerHTML = `<div class="go-vote-count">${data.votedCount} of ${data.totalNeeded} ready</div>`;
+                } else if (data.type === 'RETURN_VOTE_UPDATE') {
                     const tally = document.getElementById('return-vote-tally');
                     // Which way the room is leaning (Randy, Nov 2026: in a bigger room
                     // people can't tell each other what they want).
@@ -602,7 +612,7 @@ if (btnSubmitSpectate) {
                     const teamPodium = teamsState && teamsState.on && teamsState.scoring && (teamsState.teams || []).length
                         ? [...teamsState.teams].sort((a, b) => b.score - a.score).map(t => ({ name: t.name, emoji: t.avatar, score: t.score }))
                         : null;
-                    switchToGameOverUI(teamPodium || data.players, data.brand, !!teamPodium);
+                    switchToGameOverUI(teamPodium || data.players, data.brand, !!teamPodium, data.lineup);
                     playAudioTrack('win-music');
                 }
                 // Post-game consensus (everyone voting START from the game-over
@@ -2674,8 +2684,35 @@ function applyRoomVenue(venue, allowedModes) {
 }
 
 function switchToLobbyVoteUI() {
-    document.getElementById('active-content-stage').innerHTML = window.renderModeElectionTiles(roomAllowedModes);
+    const lineupNext = roomLineup && !roomLineup.done && !roomLineup.playing && roomLineup.next;
+    document.getElementById('active-content-stage').innerHTML = lineupNext
+        ? lineupLobbyHtml(roomLineup)
+        : window.renderModeElectionTiles(roomAllowedModes);
     currentGamePhase = 'LOBBY';
+}
+
+// The lobby during a night's lineup (Randy, Nov 29 2026): no tiles to vote
+// on, just what's next, big, and tonight's list under it (played ones
+// dimmed, the next one gold), so a newcomer sees the shape of the night.
+function lineupLobbyHtml(lineup) {
+    const mode = (window.RANDOMANIA_MODES || []).find(m => m.key === lineup.next);
+    if (!mode) return window.renderModeElectionTiles(roomAllowedModes);
+    const shown = window.modeForVenue(mode);
+    const nextAt = (lineup.nextNumber || 1) - 1;
+    const list = lineup.modes.map((key, i) => {
+        const state = i < nextAt ? 'lineup-done' : i === nextAt ? 'lineup-now' : '';
+        return `<li class="${state}">${escapeHtml(window.RANDOMANIA_MODE_NAMES[key] || key)}</li>`;
+    }).join('');
+    return `
+        <div class="lobby-stage lineup-stage">
+            <div class="lineup-label">${nextAt === 0 ? 'Up first' : 'Up next'}</div>
+            <div class="lineup-next">
+                <span class="lineup-next-icon">${window.modeIconHtml(shown, 96)}</span>
+                <span>${escapeHtml(shown.name)}</span>
+            </div>
+            <div class="lineup-blurb">${escapeHtml(shown.blurb)}</div>
+            <ol class="lineup-list">${list}</ol>
+        </div>`;
 }
 
 // Game Over: the top 3 as three stacked bars, gold, silver and bronze, each
@@ -2687,7 +2724,7 @@ function switchToLobbyVoteUI() {
 // list past 3: the rail has every score. Ties can't happen here --
 // compareByRank breaks them (bullseyes, right answers, fastest, then who
 // joined first).
-function switchToGameOverUI(players, brand, alreadyRanked = false) {
+function switchToGameOverUI(players, brand, alreadyRanked = false, lineup = null) {
     const panel = document.getElementById('active-content-stage');
     const topThree = alreadyRanked ? (players || []).slice(0, 3) : [...(players || [])].sort(compareByRank).slice(0, 3);
     const medals = ['gold', 'silver', 'bronze'];
@@ -2703,9 +2740,14 @@ function switchToGameOverUI(players, brand, alreadyRanked = false) {
             <span>Thanks for playing at ${escapeHtml(brand.name)}${brand.tagline ? ` <span class="go-tagline">&middot; ${escapeHtml(brand.tagline)}</span>` : ''}</span>
         </div>` : '';
 
+    // A lineup game: what's next, in place of the Play again / Main menu vote.
+    const nextMode = lineup && lineup.next && (window.RANDOMANIA_MODES || []).find(m => m.key === lineup.next);
+    const upNext = lineup ? `
+        <div class="go-up-next">Up next: ${nextMode ? `${window.modeIconHtml(window.modeForVenue(nextMode), 48)}<strong>${escapeHtml(window.modeForVenue(nextMode).name)}</strong>` : '<strong>your pick</strong>'}</div>` : '';
     panel.innerHTML = tpStage('go-stage', `
         <div class="go-bars">${bars}</div>
         ${venue}
+        ${upNext}
         <div id="return-vote-tally" class="pf-tally" style="text-align: center;"></div>
     `);
 

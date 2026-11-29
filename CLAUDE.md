@@ -162,6 +162,31 @@ event, for a small fee. That's why hosting is gated behind access codes.
   the lobby; the Info page shows your team and its place tonight. The
   smoke test plays two team games (Pin Drop, Trivi-yeah!: three bots vote
   teams on, two share a team, one never picks and gets placed).
+- **A night's lineup** (Nov 29 2026; `access_codes_itinerary.sql`, one
+  JSONB column; the code is "lineup" in `gameEngine.js`). Newcomers stalled
+  in front of a dozen tiles while the family has "analysis paralysis", so a
+  code can line up the first stretch of a night on /admin (**Lineup**):
+  games in order, a break after any of them (the code's break length, 10
+  minutes if breaks are Off), **Fill in a typical night** (Thinking Pants,
+  break, Country Monkey, Trivi-yeah!, Pin Drop, break, Flag Me Down,
+  Letter Rip: about two hours; a rough running total shows). The lineup
+  isn't limited by the ticked mode list; a game that can't play (Double
+  Take with no Ready photos) is skipped. **The room:** the lobby shows "Up
+  first / Up next" big with tonight's list under it (played dimmed, next
+  gold) instead of the tiles, and the phones show the next game instead of
+  "Pick a game". The first game starts like any lobby (everyone taps
+  Start, or the 300s clock); between games it's a 30s "Up next" beat.
+  Game Over shows "Up next: X" instead of the Play again / Main menu vote
+  and moves on after 45s, or once every phone taps **Next game**; then the
+  break, if ticked, then the next game's lobby. **No skip vote** (Randy:
+  "I don't want to lose people, and I don't want to force people";
+  newcomers won't know what they're missing), so the phones show none.
+  Vote to end still works and moves to the next game. While the lineup
+  runs, breaks come only where it puts them (none between Thinking Pants
+  rounds, none after Trivi-yeah!). When it's done the room votes as usual
+  for the rest of the night; the night tally runs across all of it. A
+  plain home code can have one too (no venue name needed). The smoke test
+  plays a lineup room (Country Monkey, break, Trivi-yeah!, then voting).
 - **The scheduled announcement** (Randy, Nov 2026, from a Legion trivia
   night where the host stopped at 8:00 pm for the post charter and a
   moment of silence: "a selling point"; `access_codes_announcement.sql`,
@@ -1338,8 +1363,11 @@ and forth until we both agree the idea is good **and** worth the effort. So:
   Randy kept the subject's average with a miss counting 0 ("Good call")
   and the winner's phone keeps its big avatar above the Champion card.
 - **Pinned (Randy, Nov 28):** phone full screen (iPhones can't; Android
-  could on Join) while Randy watches how it behaves; a curated "pub night
-  stream" (talked through Nov 28, not decided).
+  could on Join) while Randy watches how it behaves. (The "pub night
+  stream" became the lineup, built Nov 29.)
+- **Run in Neon (Randy): `access_codes_itinerary.sql`** (the night's
+  lineup; /admin hides the Lineup setting until it's run). No testing for
+  a few days (Nov 29: the debut slot fell through), so it's safe to merge.
 - **Hanover's first family game (Nov 28): "WOW! The family loved it."**
   The line got used more at 25%. **Tomorrow's agenda (agreed Nov 28):**
   (1) **the Pin Drop pin editor** -- built Nov 28 (see Local Pin Drop

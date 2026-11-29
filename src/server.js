@@ -4,14 +4,14 @@ import dotenv from 'dotenv';
 import path from 'path';
 import { WebSocketServer } from 'ws';
 import pool, { isDatabaseDownError } from './config/database.js';
-import { handleIncomingMessage, activeRooms, getCategoriesForMode, resolveRequestedQuestionCount, compareByRank, closeRoom, profilerStatusFor, profilerTvSnapshot, triviYeahIITrapInfo, emptyModeVotes, finalWagerWinShare, resolveDisguisedAsset, flagMeDownStatusFor, GAME_MODE_KEYS, allowedModesFor, finalWagerRevealFor, venueBrand, isHouseTopic, nightTallyMessage, nightTallyFor, teamsMessage, teamsStatusFor, endGameVoteFor, thinkingPantsCategoryOverview, setThinkingPantsCategorySetting, venueCategoryOverview, setVenueCategorySetting, tvMessagesSince, tvIsConnected , letterRipStatusFor, letterRipTvState, doubleTakeStatusFor, doubleTakeTvState, pinDropStatusFor, pinDropTvState, announcementMessage, refreshAnnouncementForCode, clearAllRoomTimers } from './services/gameEngine.js';
+import { handleIncomingMessage, activeRooms, getCategoriesForMode, resolveRequestedQuestionCount, compareByRank, closeRoom, profilerStatusFor, profilerTvSnapshot, triviYeahIITrapInfo, emptyModeVotes, finalWagerWinShare, resolveDisguisedAsset, flagMeDownStatusFor, GAME_MODE_KEYS, allowedModesFor, finalWagerRevealFor, venueBrand, isHouseTopic, nightTallyMessage, nightTallyFor, teamsMessage, teamsStatusFor, endGameVoteFor, thinkingPantsCategoryOverview, setThinkingPantsCategorySetting, venueCategoryOverview, setVenueCategorySetting, tvMessagesSince, tvIsConnected , letterRipStatusFor, letterRipTvState, doubleTakeStatusFor, doubleTakeTvState, pinDropStatusFor, pinDropTvState, announcementMessage, refreshAnnouncementForCode, clearAllRoomTimers, lineupInfo } from './services/gameEngine.js';
 import {
     isHostAuthorized, grantHostSession, isAccessCodeActive,
     isAdminAuthorized, grantAdminSession,
     isAdminLoginRateLimited, recordFailedAdminLogin, clearAdminLoginAttempts,
     isRoomCreateRateLimited, recordFailedRoomCreateAttempt, clearRoomCreateAttempts,
     listAccessCodes, addAccessCode, setAccessCodeActive, normalizeCode,
-    hostSessionCode, getAccessCodeVenue, venueProfilesInstalled, sanitizeVenue, updateAccessCodeVenue, houseColumnInstalled, listHouseSets, boardRulesInstalled, breaksInstalled, teamsInstalled, readTeamSettings, pinDropMapsInstalled, readPinDropMaps,
+    hostSessionCode, getAccessCodeVenue, venueProfilesInstalled, sanitizeVenue, updateAccessCodeVenue, houseColumnInstalled, listHouseSets, boardRulesInstalled, breaksInstalled, teamsInstalled, readTeamSettings, pinDropMapsInstalled, readPinDropMaps, itineraryInstalled, readItinerary,
     announcementInstalled, readAnnouncementSettings, announcementForRoom
 } from './services/accessControl.js';
 import { healthMiddleware, attachHealthTracking, healthSnapshot } from './services/serverHealth.js';
@@ -136,6 +136,8 @@ app.post('/api/create-room', async (req, res) => {
         const teamSettings = await readTeamSettings(pool, openingCode);
         // Pin Drop's local maps this code plays (a map vote when Pin Drop starts).
         const pinDropMaps = (await readPinDropMaps(pool, openingCode)).filter(k => LOCAL_MAP_KEYS.includes(k));
+        // The night's lineup, if the code has one (played in order, then voting).
+        const itinerary = await readItinerary(pool, openingCode, GAME_MODE_KEYS);
 
         let code;
         let checks = 0;
@@ -180,6 +182,8 @@ app.post('/api/create-room', async (req, res) => {
             teamsMode: teamSettings.mode,
             teamSizeMax: teamSettings.sizeMax,
             pinDropMaps,
+            itinerary,
+            itineraryIndex: 0,
             votes: emptyModeVotes({ venue }),
             // Populated with real keys once the category vote phase actually starts.
             categoryVotes: {},
@@ -262,7 +266,7 @@ app.get('/api/admin/codes', requireAdmin, async (req, res) => {
         const codes = await listAccessCodes(pool);
         // venueProfiles: false until access_codes_venue_profiles.sql is run.
         const houseColumn = await houseColumnInstalled(pool);
-        return res.json({ success: true, codes, venueProfiles: await venueProfilesInstalled(pool), houseColumn, houseSets: houseColumn ? await listHouseSets(pool) : [], boardRules: await boardRulesInstalled(pool), breaks: await breaksInstalled(pool), announcement: await announcementInstalled(pool), teams: await teamsInstalled(pool), pinDropMaps: (await pinDropMapsInstalled(pool)) ? LOCAL_MAP_KEYS.map(k => ({ key: k, name: PIN_DROP_MAPS[k].name })) : null, modes: GAME_MODE_KEYS });
+        return res.json({ success: true, codes, venueProfiles: await venueProfilesInstalled(pool), houseColumn, houseSets: houseColumn ? await listHouseSets(pool) : [], boardRules: await boardRulesInstalled(pool), breaks: await breaksInstalled(pool), announcement: await announcementInstalled(pool), teams: await teamsInstalled(pool), itinerary: await itineraryInstalled(pool), pinDropMaps: (await pinDropMapsInstalled(pool)) ? LOCAL_MAP_KEYS.map(k => ({ key: k, name: PIN_DROP_MAPS[k].name })) : null, modes: GAME_MODE_KEYS });
     } catch (e) {
         return res.status(500).json({ success: false, error: 'Failed to load codes.' });
     }
@@ -299,7 +303,7 @@ app.post('/api/admin/codes/:code/venue', requireAdmin, async (req, res) => {
         }
         const venue = sanitizeVenue({ ...req.body, knownPinDropMaps: LOCAL_MAP_KEYS }, GAME_MODE_KEYS);
         const withAnnouncement = await announcementInstalled(pool);
-        const found = await updateAccessCodeVenue(pool, req.params.code, venue, await houseColumnInstalled(pool), await boardRulesInstalled(pool), await breaksInstalled(pool), withAnnouncement, await teamsInstalled(pool), await pinDropMapsInstalled(pool));
+        const found = await updateAccessCodeVenue(pool, req.params.code, venue, await houseColumnInstalled(pool), await boardRulesInstalled(pool), await breaksInstalled(pool), withAnnouncement, await teamsInstalled(pool), await pinDropMapsInstalled(pool), await itineraryInstalled(pool));
         if (!found) return res.status(404).json({ success: false, error: 'No such code.' });
         // The announcement reaches rooms already open (the rest of a venue's
         // settings apply from the next room): set it up mid-evening and it works.
@@ -533,7 +537,7 @@ app.post('/api/room-status', (req, res) => {
             // their standing vote instead of it being a silent, unchangeable
             // choice locked in back at join time.
             const myVote = myPlayer ? myPlayer.vote : null;
-            return res.json({ phase: 'LOBBY_PHASE', myScore, myCorrectAnswers, myLeft, myEmoji, myVote, allowedModes: allowedModesFor(targetRoom), venue: targetRoom.venue || null });
+            return res.json({ phase: 'LOBBY_PHASE', myScore, myCorrectAnswers, myLeft, myEmoji, myVote, allowedModes: allowedModesFor(targetRoom), venue: targetRoom.venue || null, lineup: lineupInfo(targetRoom) });
         }
         if (targetRoom && targetRoom.gameState === 'CATEGORY_VOTE') {
             const categories = getCategoriesForMode(targetRoom.winningGameMode, targetRoom);
@@ -828,6 +832,9 @@ app.post('/api/room-status', (req, res) => {
                 // (EmpossDurr, On the Spectrum) only when that's actually the
                 // mode that just finished.
                 winningGameMode: targetRoom.winningGameMode,
+                // A lineup game: one "Next game" button instead of Play again / Main menu.
+                lineup: targetRoom.lineupPlaying ? lineupInfo(targetRoom) : null,
+                iAmReady: !!(targetRoom.lineupPlaying && playerName && targetRoom.returnVotes && targetRoom.returnVotes.has(playerName)),
                 // "Thanks for playing at <venue>!" after the venue's own topic.
                 brand: isHouseTopic(targetRoom) ? venueBrand(targetRoom) : null,
                 // Your Final Wager result, so the leader (revealed last, just
@@ -874,7 +881,9 @@ function tvSnapshotMessages(room) {
         { type: 'ROOM_VENUE', venue: room.venue || null, allowedModes: allowedModesFor(room) },
         ...(room.nightTally ? [nightTallyMessage(room)] : []),
         { type: 'LEADERBOARD_UPDATE', players: Object.values(room.players) },
-        ...(room.teamsMode === 'ROOM' || room.teamsMode === 'ALWAYS' ? [teamsMessage(room)] : [])
+        ...(room.teamsMode === 'ROOM' || room.teamsMode === 'ALWAYS' ? [teamsMessage(room)] : []),
+        // The night's lineup, so a reloaded TV's lobby says what's next.
+        ...(lineupInfo(room) ? [{ type: 'LINEUP', lineup: lineupInfo(room) }] : [])
     ];
     if (room.gameState !== 'LOBBY') {
         messages.push({

@@ -260,9 +260,47 @@ export function sanitizeVenue(input, knownModes) {
             .map(line => String(line).trim().slice(0, 120)).filter(Boolean).slice(0, MAX_BREAK_NOTES),
         announcement: sanitizeAnnouncement(v.announcement),
         teamsMode: TEAMS_MODES.includes(v.teamsMode) ? v.teamsMode : 'ROOM',
+        itinerary: sanitizeItinerary(v.itinerary, knownModes),
         pinDropMaps: Array.isArray(v.pinDropMaps) ? [...new Set(v.pinDropMaps.filter(k => (v.knownPinDropMaps || []).includes(k)))] : [],
         teamSizeMax: Math.min(TEAM_SIZE_LIMIT, Math.max(TEAM_SIZE_MIN, Math.round(Number(v.teamSizeMax)) || TEAM_SIZE_DEFAULT))
     };
+}
+
+// A night's lineup (Randy, Nov 29 2026: a crowd of newcomers stalls in
+// front of a dozen tiles, so a venue can line up the first stretch of the
+// night): games in order, each with an optional break after it. Once the
+// list is played the room goes back to voting. Kept short; a game may come
+// up twice.
+const MAX_ITINERARY_ITEMS = 12;
+export function sanitizeItinerary(input, knownModes) {
+    if (!Array.isArray(input)) return [];
+    return input
+        .filter(item => item && knownModes.includes(item.mode))
+        .slice(0, MAX_ITINERARY_ITEMS)
+        .map(item => ({ mode: item.mode, breakAfter: !!item.breakAfter }));
+}
+
+export async function itineraryInstalled(pool) {
+    try {
+        await pool.query('SELECT itinerary FROM access_codes LIMIT 1');
+        return true;
+    } catch (e) {
+        if (e.code === UNDEFINED_COLUMN) return false;
+        throw e;
+    }
+}
+
+// A code's lineup ([] with no code, or before access_codes_itinerary.sql).
+export async function readItinerary(pool, rawCode, knownModes) {
+    const code = normalizeCode(rawCode);
+    if (!code) return [];
+    try {
+        const result = await pool.query('SELECT itinerary FROM access_codes WHERE code = $1 AND active = true', [code]);
+        return sanitizeItinerary(result.rows[0] && result.rows[0].itinerary, knownModes);
+    } catch (e) {
+        if (e.code === UNDEFINED_COLUMN) return [];
+        throw e;
+    }
 }
 
 export async function teamsInstalled(pool) {
@@ -492,6 +530,14 @@ export async function listAccessCodes(pool) {
             } catch (e) {
                 if (e.code !== UNDEFINED_COLUMN) throw e;
             }
+            // ...the lineup once access_codes_itinerary.sql is run...
+            try {
+                const lineups = await pool.query('SELECT code, itinerary FROM access_codes');
+                const byCode = Object.fromEntries(lineups.rows.map(r => [r.code, r.itinerary]));
+                result.rows.forEach(r => { r.itinerary = Array.isArray(byCode[r.code]) ? byCode[r.code] : []; });
+            } catch (e) {
+                if (e.code !== UNDEFINED_COLUMN) throw e;
+            }
             // ...and the announcement once access_codes_announcement.sql is run.
             try {
                 const announcements = await pool.query('SELECT code, announcement FROM access_codes');
@@ -515,7 +561,7 @@ export async function addAccessCode(pool, rawCode, label) {
 
 // venue is already sanitized (sanitizeVenue). Returns false if no such code.
 // The house settings are only written once their columns exist.
-export async function updateAccessCodeVenue(pool, rawCode, venue, withHouse, withRules, withBreaks, withAnnouncement, withTeams = false, withPinDropMaps = false) {
+export async function updateAccessCodeVenue(pool, rawCode, venue, withHouse, withRules, withBreaks, withAnnouncement, withTeams = false, withPinDropMaps = false, withItinerary = false) {
     const code = normalizeCode(rawCode);
     const params = [code, venue.profile, venue.name, venue.tagline, venue.logo, venue.allowedModes.length ? venue.allowedModes : null];
     let sql = 'UPDATE access_codes SET profile = $2, venue_name = $3, venue_tagline = $4, venue_logo = $5, allowed_modes = $6';
@@ -540,6 +586,10 @@ export async function updateAccessCodeVenue(pool, rawCode, venue, withHouse, wit
     if (withPinDropMaps) {
         params.push(venue.pinDropMaps.length ? venue.pinDropMaps : null);
         sql += `, pin_drop_maps = $${params.length}`;
+    }
+    if (withItinerary) {
+        params.push(JSON.stringify(venue.itinerary));
+        sql += `, itinerary = $${params.length}::jsonb`;
     }
     if (withTeams) {
         params.push(venue.teamsMode);
