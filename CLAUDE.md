@@ -1334,9 +1334,9 @@ and forth until we both agree the idea is good **and** worth the effort. So:
   easter-egg title (AnnoMania!, it happened Nov 28 and "was totally worth
   it") draws a little smaller than the RandoMania! wordmark -- Randy: fair
   for an easter egg, come back to it.
-- **Run in Neon (Randy):** `on_the_spectrum_affirmative.sql` (17
-  statements reworded; its last query lists any still negative -- send
-  Claude what it shows).
+- **`on_the_spectrum_affirmative.sql` is live** (Randy ran it Nov 29).
+  Randy kept the subject's average with a miss counting 0 ("Good call")
+  and the winner's phone keeps its big avatar above the Champion card.
 - **Pinned (Randy, Nov 28):** phone full screen (iPhones can't; Android
   could on Join) while Randy watches how it behaves; a curated "pub night
   stream" (talked through Nov 28, not decided).
