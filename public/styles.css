@@ -899,6 +899,22 @@ body.tp-layout[data-view="gateway"] #gateway-screen { display: flex !important; 
 .go-name { flex: 1; min-width: 0; font-family: var(--rm-font-display); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .go-score { font-family: var(--rm-font-display); font-weight: 800; font-variant-numeric: tabular-nums; flex-shrink: 0; }
 .go-venue { display: flex; align-items: center; gap: calc(var(--u) * 1.2); font-size: calc(var(--u) * 1.4); font-weight: 600; color: var(--rm-text-soft); }
+.go-up-next { display: flex; align-items: center; gap: calc(var(--u) * 0.9); font-size: calc(var(--u) * 1.7); color: var(--rm-text-soft); }
+.go-up-next strong { color: var(--rm-text); font-family: var(--rm-font-display); font-weight: 800; }
+.go-up-next img { height: calc(var(--u) * 2.6) !important; width: auto; }
+/* The lobby during a night's lineup (Nov 29 2026): a splash moment, so the
+   game's name is the big size (5.2u); the list is a reading size. */
+.lineup-stage { align-items: center; text-align: center; gap: calc(var(--u) * 1.4); }
+.lineup-label { font-size: calc(var(--u) * 1.7); color: var(--rm-text-soft); font-weight: 600; }
+.lineup-next { display: flex; align-items: center; gap: calc(var(--u) * 1.6); font-family: var(--rm-font-display); font-weight: 800; font-size: calc(var(--u) * 5.2); line-height: 1; color: var(--rm-brand); }
+.lineup-next-icon img { height: calc(var(--u) * 6) !important; max-width: calc(var(--u) * 12) !important; }
+.lineup-next-icon span { font-size: calc(var(--u) * 4.5) !important; }
+.lineup-blurb { font-size: calc(var(--u) * 1.7); color: var(--rm-text-soft); }
+.lineup-list { list-style: none; margin: calc(var(--u) * 1.2) 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * 0.5) calc(var(--u) * 1.6); max-width: 80%; font-size: calc(var(--u) * 1.4); color: var(--rm-text); counter-reset: lineup; }
+.lineup-list li { counter-increment: lineup; white-space: nowrap; }
+.lineup-list li::before { content: counter(lineup) ". "; color: var(--rm-text-soft); }
+.lineup-list li.lineup-done { opacity: 0.4; }
+.lineup-list li.lineup-now { color: var(--rm-brand); font-weight: 700; }
 .go-venue img { height: calc(var(--u) * 4); width: auto; max-width: calc(var(--u) * 10); object-fit: contain; }
 .go-tagline { color: var(--rm-text-muted); font-weight: 500; }
 

@@ -552,6 +552,9 @@ function executeLobbyPhaseExpiration(roomCode) {
         room.lobbyTimerInterval = null;
     }
 
+    // A night's lineup: its next game starts, no vote needed.
+    if (lineupActive(room)) { startLineupGame(roomCode); return; }
+
     // Nobody has picked a game (Randy, Nov 2026): the room waits rather than
     // starting whichever game is first in the list -- no game leader, so the
     // room decides. The first vote restarts a short clock (lobbyVoteCast).
@@ -577,6 +580,93 @@ function lobbyVoteCast(roomCode) {
     room.lobbyWaitingForVote = false;
     startLobbyCountdown(roomCode, LOBBY_SECONDS_AFTER_FIRST_VOTE);
     broadcastToRoom(roomCode, { type: 'LOBBY_TIMER_TICK', secondsLeft: `${LOBBY_SECONDS_AFTER_FIRST_VOTE} s` });
+}
+
+// ---------- A night's lineup (Randy, Nov 29 2026) ----------
+// Newcomers stalled in front of a dozen tiles ("analysis paralysis"), so a
+// code can line up the first stretch of the night on /admin: games in
+// order, each with an optional break after it. No game leader: the clock
+// (or everyone tapping Start) moves it along, and the room can still vote
+// to end a game, which moves on to the next one. There's no skip vote
+// (Randy: "I don't want to lose people, and I don't want to force people";
+// newcomers won't know what they're missing). Once the list is played, the
+// lobby goes back to voting for the rest of the night; the night tally
+// runs across all of it.
+//   room.itinerary       [{ mode, breakAfter }] from the code (server.js)
+//   room.itineraryIndex  the next (or current) game in the list
+//   room.lineupPlaying   true while a lineup game is on (or its Game Over)
+const LINEUP_LOBBY_SECONDS = 30;     // "Up next" between lineup games, then it starts
+const LINEUP_GAME_OVER_SECONDS = 45; // the final standings, then on (or once everyone taps Next)
+const LINEUP_DEFAULT_BREAK_MINUTES = 10; // a ticked break when the code's breaks are Off
+
+// Modes that can be played right now (Double Take needs Ready photos, Pin
+// Drop its places). The lineup isn't limited by the code's ticked mode list:
+// the venue chose these games on purpose.
+function lineupPlayable(mode) {
+    return GAME_MODE_KEYS.includes(mode)
+        && (mode !== 'DOUBLE_TAKE' || doubleTakeReadyCount() > 0)
+        && (mode !== 'PIN_DROP' || pinDropReadyCount() >= PIN_DROP_MIN_PLACES);
+}
+// Steps past any game that can't be played tonight.
+function lineupSkipUnplayable(room) {
+    const list = room.itinerary || [];
+    while ((room.itineraryIndex || 0) < list.length && !lineupPlayable(list[room.itineraryIndex].mode)) room.itineraryIndex++;
+}
+function lineupActive(room) {
+    if (!room || !room.itinerary || !room.itinerary.length) return false;
+    lineupSkipUnplayable(room);
+    return room.itineraryIndex < room.itinerary.length;
+}
+// What the TV and phones are told: the list, where the room is in it, and
+// whether a lineup game is on. null for a room without a lineup.
+export function lineupInfo(room) {
+    if (!room || !room.itinerary || !room.itinerary.length) return null;
+    lineupSkipUnplayable(room);
+    const index = room.itineraryIndex || 0;
+    const list = room.itinerary;
+    const playing = !!room.lineupPlaying;
+    // During a game (and its Game Over) "next" is the one after it.
+    const nextIndex = playing ? index + 1 : index;
+    let n = nextIndex;
+    while (n < list.length && !lineupPlayable(list[n].mode)) n++;
+    return {
+        modes: list.map(item => item.mode),
+        index,
+        playing,
+        next: n < list.length ? list[n].mode : null,
+        nextNumber: n < list.length ? n + 1 : null,
+        total: list.length,
+        done: !playing && index >= list.length
+    };
+}
+function broadcastLineup(roomCode) {
+    const room = activeRooms[roomCode];
+    if (room && room.itinerary && room.itinerary.length) broadcastToRoom(roomCode, { type: 'LINEUP', lineup: lineupInfo(room) });
+}
+function startLineupGame(roomCode) {
+    const room = activeRooms[roomCode];
+    if (!room || !lineupActive(room)) return;
+    const item = room.itinerary[room.itineraryIndex];
+    room.lobbyWaitingForVote = false;
+    room.lineupPlaying = true;
+    console.log(`[Lineup] Room ${roomCode}: game ${room.itineraryIndex + 1} of ${room.itinerary.length}, ${item.mode}.`);
+    startGameForMode(roomCode, item.mode);
+}
+// A lineup game is over (its Game Over): a break if the list has one after
+// it, then the lobby, which counts the game as played (resetRoomToLobby).
+function finishLineupGame(roomCode) {
+    const room = activeRooms[roomCode];
+    if (!room || !room.lineupPlaying || room.gameState !== 'GAME_OVER') return;
+    if (room.lineupGameOverTimer) { clearTimeout(room.lineupGameOverTimer); room.lineupGameOverTimer = null; }
+    if (room.returnVoteTimeout) { clearTimeout(room.returnVoteTimeout); room.returnVoteTimeout = null; }
+    room.returnVotes = new Map();
+    const item = room.itinerary[room.itineraryIndex];
+    if (item && item.breakAfter) {
+        const minutes = (room.venue && room.venue.breakMinutes) || LINEUP_DEFAULT_BREAK_MINUTES;
+        runVenueBreak(roomCode, () => resetRoomToLobby(roomCode), minutes);
+    } else {
+        resetRoomToLobby(roomCode);
+    }
 }
 
 // Everything that happens once a mode has been chosen -- shared by the lobby
@@ -612,7 +702,7 @@ function startGameForMode(roomCode, winningModule) {
         if (Object.values(room.players).filter(p => !p.left).length < PROFILER_MIN_PLAYERS) {
             broadcastToRoom(roomCode, {
                 type: 'CONTENT_UNAVAILABLE',
-                message: `Profiler needs at least ${PROFILER_MIN_PLAYERS} players. Pick another game!`
+                message: `Profiler needs at least ${PROFILER_MIN_PLAYERS} players. ${room.lineupPlaying ? 'On to the next game.' : 'Pick another game!'}`
             });
             resetRoomToLobby(roomCode);
             return;
@@ -1324,8 +1414,19 @@ function endGame(roomCode) {
         type: 'GAME_OVER',
         players: finalStandings,
         // "Thanks for playing at <venue>!" after the venue's own topic.
-        brand: isHouseTopic(room) ? venueBrand(room) : null
+        brand: isHouseTopic(room) ? venueBrand(room) : null,
+        // A lineup game: the TV says what's next instead of Play again / Main menu.
+        lineup: room.lineupPlaying ? lineupInfo(room) : null
     });
+    // A lineup game's Game Over moves on by itself (no Play Again: the
+    // night has a plan), or as soon as everyone taps Next game.
+    if (room.lineupPlaying) {
+        if (room.lineupGameOverTimer) clearTimeout(room.lineupGameOverTimer);
+        room.lineupGameOverTimer = setTimeout(() => {
+            room.lineupGameOverTimer = null;
+            finishLineupGame(roomCode);
+        }, LINEUP_GAME_OVER_SECONDS * 1000);
+    }
 }
 
 // ==========================================
@@ -5244,16 +5345,21 @@ function resetRoomForReplay(roomCode) {
 // mid-game. No game leader: it ends on its own clock, or early once
 // everyone taps "I'm back". Off unless a code turns it on.
 const VENUE_BREAK_HEADSUP_SECONDS = 30;
-function runVenueBreak(roomCode, then) {
+function runVenueBreak(roomCode, then, lineupMinutes = 0) {
     const room = activeRooms[roomCode];
-    const minutes = room && room.venue && room.venue.breakMinutes;
+    if (!room) return;
+    // While a lineup runs, breaks come only where it puts them (none
+    // between Thinking Pants rounds), at the code's break length.
+    if (room.lineupPlaying && !lineupMinutes) { then(); return; }
+    const minutes = lineupMinutes || (room.venue && room.venue.breakMinutes);
     if (!minutes) { then(); return; }
     if (room.timerInterval) { clearInterval(room.timerInterval); room.timerInterval = null; }
     let secondsLeft = minutes * 60;
     room.venueBreak = { resumeState: room.gameState, then, back: new Set(), secondsLeft };
     room.gameState = 'VENUE_BREAK';
     room.gameSecondsLeft = secondsLeft;
-    const venue = room.venue;
+    // A home code with a lineup may have no venue settings at all.
+    const venue = room.venue || {};
     broadcastToRoom(roomCode, {
         type: 'VENUE_BREAK_START',
         secondsLeft,
@@ -5521,6 +5627,7 @@ function castEndGameVote(roomCode, playerName, wantsEnd) {
 function castReturnToLobbyVote(roomCode, playerName, action) {
     const room = activeRooms[roomCode];
     if (!room) return null;
+    if (room.lineupPlaying) return castLineupNextVote(roomCode, playerName);
     if (!room.returnVotes) room.returnVotes = new Map();
     room.returnVotes.set(playerName, action);
 
@@ -5545,6 +5652,21 @@ function castReturnToLobbyVote(roomCode, playerName, action) {
         room.returnVoteTimeout = setTimeout(() => resolveReturnToLobbyVote(roomCode), GAME_OVER_RETURN_VOTE_SECONDS * 1000);
     }
     return `Vote recorded (${room.returnVotes.size}/${activePlayers.length}). Moves on once everyone's voted, or ${GAME_OVER_RETURN_VOTE_SECONDS}s after the first vote.`;
+}
+
+// A lineup game's Game Over: "Next game" from everyone moves on early
+// (the clock does it anyway, LINEUP_GAME_OVER_SECONDS).
+function castLineupNextVote(roomCode, playerName) {
+    const room = activeRooms[roomCode];
+    if (!room.returnVotes) room.returnVotes = new Map();
+    room.returnVotes.set(playerName, 'START');
+    const activePlayers = Object.values(room.players).filter(p => !p.left);
+    broadcastToRoom(roomCode, { type: 'RETURN_VOTE_UPDATE', votedCount: room.returnVotes.size, totalNeeded: activePlayers.length, playAgain: 0, mainMenu: room.returnVotes.size, lineup: true });
+    if (activePlayers.every(p => room.returnVotes.has(p.name))) {
+        finishLineupGame(roomCode);
+        return `Everyone's ready. Moving on!`;
+    }
+    return `Ready (${room.returnVotes.size}/${activePlayers.length}).`;
 }
 
 // Play Again needs STRICTLY more votes than Main Menu; a tie goes to the
@@ -5961,6 +6083,13 @@ function resetRoomToLobby(roomCode) {
     const activePlayers = clearRoomForFreshGame(room);
     room.gameState = 'LOBBY';
     room.winningGameMode = null;
+    // A lineup game is done, however it ended (played out, the room's vote
+    // to end it, a game that couldn't load): on to the next one.
+    if (room.lineupGameOverTimer) { clearTimeout(room.lineupGameOverTimer); room.lineupGameOverTimer = null; }
+    if (room.lineupPlaying) {
+        room.lineupPlaying = false;
+        room.itineraryIndex = (room.itineraryIndex || 0) + 1;
+    }
 
     room.votes = emptyModeVotes(room);
     activePlayers.forEach(player => {
@@ -5974,8 +6103,17 @@ function resetRoomToLobby(roomCode) {
     broadcastToRoom(roomCode, { type: 'LEADERBOARD_UPDATE', players: activePlayers });
 
     room.lobbyWaitingForVote = false;
-    startLobbyCountdown(roomCode);
-    broadcastToRoom(roomCode, { type: 'LOBBY_TIMER_TICK', secondsLeft: `${LOBBY_SECONDS} s` });
+    broadcastLineup(roomCode);
+    const seconds = lobbySecondsFor(room);
+    startLobbyCountdown(roomCode, seconds);
+    broadcastToRoom(roomCode, { type: 'LOBBY_TIMER_TICK', secondsLeft: `${seconds} s` });
+}
+
+// The lobby's clock: between lineup games a short "Up next" beat; the first
+// lineup game (the room still filling) and free-for-all voting get the
+// full lobby clock.
+function lobbySecondsFor(room) {
+    return lineupActive(room) && room.itineraryIndex > 0 ? LINEUP_LOBBY_SECONDS : LOBBY_SECONDS;
 }
 
 // ==========================================
@@ -7167,7 +7305,7 @@ function handleIncomingMessageInRoom(fromPhone, bodyText, explicitRoomCode, pres
                 broadcastToRoom(roomCode, { type: 'VOTE_UPDATE', votes: currentRoom.votes, totalVotes: playersArray.length, voters: lobbyVoters(currentRoom) });
 
                 if (currentRoom.lobbyWaitingForVote) lobbyVoteCast(roomCode);
-                else {
+                else if (lobbySecondsFor(currentRoom) === LOBBY_SECONDS) {
                     startLobbyCountdown(roomCode);
                     broadcastToRoom(roomCode, { type: 'LOBBY_TIMER_TICK', secondsLeft: `${LOBBY_SECONDS} s` });
                 }
@@ -7323,7 +7461,8 @@ function handleIncomingMessageInRoom(fromPhone, bodyText, explicitRoomCode, pres
                 // Whoever's left may now all have voted -- don't make them
                 // wait out the backstop for someone who's gone.
                 if (currentRoom.returnVotes.size > 0 && remainingActivePlayers.every(p => currentRoom.returnVotes.has(p.name))) {
-                    resolveReturnToLobbyVote(associatedRoomCode);
+                    if (currentRoom.lineupPlaying) finishLineupGame(associatedRoomCode);
+                    else resolveReturnToLobbyVote(associatedRoomCode);
                 } else {
                     broadcastToRoom(associatedRoomCode, {
                         type: 'RETURN_VOTE_UPDATE',
@@ -7433,7 +7572,7 @@ function handleIncomingMessageInRoom(fromPhone, bodyText, explicitRoomCode, pres
         player.requestedStart = true;
         // No game picked yet: the press is remembered, but nothing starts
         // until someone votes (Randy, Nov 2026 -- the room decides).
-        if (currentRoom.gameState === 'LOBBY' && !lobbyHasAVote(currentRoom)) return "⚠️ Pick a game first.";
+        if (currentRoom.gameState === 'LOBBY' && !lobbyHasAVote(currentRoom) && !lineupActive(currentRoom)) return "⚠️ Pick a game first.";
 
         const playersList = Object.values(currentRoom.players).filter(p => !p.left);
         const startRequestsCount = playersList.filter(p => p.requestedStart === true).length;
