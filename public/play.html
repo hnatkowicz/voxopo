@@ -250,12 +250,14 @@
 
         .ots-statement { font-size: 1.15rem; font-weight: 600; color: var(--rm-white); text-align: center; line-height: 1.4; margin: 16px 0 24px 0; }
         /* "Disagree"/"Agree" bracket the number, all above the slider --
+           brighter and bigger since Nov 29 2026 (most of Randy's family
+           hadn't noticed the words at all) --
            a dragging finger would otherwise obscure the exact value at the
            worst moment, and reading the two words either side of the number
            makes the 0-100 scale legible without the slider itself in view. */
         .ots-readout-row { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 12px; }
         .ots-slider-value { font-size: 2.2rem; font-weight: 700; color: var(--rm-brand); text-align: center; min-width: 60px; }
-        .ots-slider-label { font-size: 0.75rem; color: var(--rm-text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+        .ots-slider-label { font-size: 0.9rem; color: var(--rm-text-soft); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
         /* Visually separates the readout from the slider it belongs to --
            without it the number reads as floating free rather than clearly
            "belonging" to the control underneath. */
@@ -1169,16 +1171,16 @@
                 'Everyone plays at once: answer on your phone, watch the TV for the reveal.',
                 'Swipe left from the game for scores. Swipe right for the room\'s QR code, sound and Leave.'],
             TRIVI_YEAH: ['Pick a topic (the most popular one wins), or play the venue\'s own questions.',
-                '12 questions, easy to hard. Tap your answer before the clock runs out.',
+                '16 questions, easy to hard. Tap your answer before the clock runs out.',
                 'A right answer scores the question\'s points. A wrong one costs nothing.'],
             TRIVI_YEAH_II: ['Each turn, the picker chooses a tile from the board, and everyone answers it.',
                 'Right scores the tile\'s value; wrong loses it. Pass if you\'re not sure: it costs nothing.',
                 'The fastest right answer picks next. Get a whole column right for +400.',
                 'A Doubler lets the picker wager while everyone else bets on them. The game ends on a Final Wager: bet your points on one typed answer.'],
-            COUNTRY_MONKEY: ['Pick a region. Then 20 pictures: maps, flags, landmarks and water.',
+            COUNTRY_MONKEY: ['Pick a region. Then 16 maps: name the highlighted country.',
                 'Tap the right name before the clock runs out. Wrong costs nothing.',
                 'It ends on a Final Wager: type the answer to win your bet. You can buy one clue for half the winnings.'],
-            FLAG_ME_DOWN: ['15 flags, easy to hard. Clues appear over time: the region, the capital, then the map.',
+            FLAG_ME_DOWN: ['16 flags, easy to hard. Clues appear over time: the region, the capital, then the map.',
                 'Lock in early for more points (400 down to 100). One lock-in per flag, no changes.',
                 'Wrong costs nothing. It ends on a Final Wager: type the country; each clue you open costs part of the winnings.'],
             LETTER_RIP: ['Each round, everyone picks one letter at once.',
@@ -1200,7 +1202,8 @@
                 'The impostor can try to name the secret word to win the round.'],
             ON_THE_SPECTRUM: ['One player secretly sets where they stand on a statement, from disagree to agree.',
                 'Everyone else guesses on the slider. The closer you are, the more you score.',
-                'Dead on is a bullseye: 7 points.'],
+                'Dead on is a bullseye: 7 points.',
+                'On your turn, you score the average of what everyone else scored: the better the room reads you, the more you get.'],
             PROFILER: ['Answer a question about yourself. Nobody sees it yet.',
                 'The TV shows the rarest answer ("2 of you said..."). Pick who said it.',
                 'Finding them scores points, and so does being found.']
@@ -4170,8 +4173,13 @@
                 const rows = (data.results || []).map(r =>
                     otsResultBarRow(r.name, r.value, r.name === myName ? 'ots-result-me' : '', '')
                 ).join('') || '<div class="ed-status-line">Nobody guessed this round.</div>';
+                // The subject scores the room's average (Nov 29 2026); only
+                // their own phone says so -- the phone tells you about you.
+                const subjectLine = data.isNamedPlayer && data.subjectPoints > 0
+                    ? `<div class="ed-status-line" style="color: var(--rm-brand); font-weight: 700;">The room read you: +${data.subjectPoints}</div>` : '';
                 container.innerHTML = `
                     <div class="ots-statement">${data.statementText}</div>
+                    ${subjectLine}
                     <div class="ots-results-list">${namedRow}${rows}</div>
                     <div class="ed-status-line" id="ots-continue-tally">${data.continueVotedCount ?? 0} / ${data.continueTotalNeeded ?? 0} ready</div>
                     <button class="btn" id="ots-continue-btn" onclick="submitOtsContinue()" ${data.iHaveVotedContinue ? 'disabled' : ''}>${data.iHaveVotedContinue ? "Waiting on the room..." : "Continue"}</button>

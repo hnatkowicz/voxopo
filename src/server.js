@@ -749,6 +749,7 @@ app.post('/api/room-status', (req, res) => {
                 iHaveGuessed: playerName ? (playerName in ots.guesses) : false,
                 myGuessValue: (playerName && ots.guesses[playerName] !== undefined) ? ots.guesses[playerName] : null,
                 results: ots.phase === 'REVEAL' ? ots.lastResults : null,
+                subjectPoints: ots.phase === 'REVEAL' ? (ots.lastSubjectPoints || 0) : 0,
                 targetValue: ots.phase === 'REVEAL' ? ots.targetValue : null,
                 tvLimit: 6,
                 continueVotedCount: ots.phase === 'REVEAL' ? ots.continueVotes.size : 0,

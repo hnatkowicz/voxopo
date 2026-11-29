@@ -85,6 +85,7 @@ if (btnSubmitSpectate) {
         let toastQueue = [];
         let isToastPlaying = false;
         let cachedPlayersSnapshot = [];
+        let lobbyVoterNames = new Set(); // who has voted in the lobby (VOTE_UPDATE)
         // name -> 'answered' | 'correct'. Absent = invisible. Reset every new
         // question (TRANSITION_TO_QUESTION); 'answered' set on ANSWER_SUBMITTED;
         // resolved to 'correct' or deleted on REVEAL_CORRECT_ANSWER.
@@ -438,6 +439,11 @@ if (btnSubmitSpectate) {
                 }
                 if (data.type === 'VOTE_UPDATE') {
                     updateModuleElectionUI(data.votes, data.totalVotes);
+                    // A dot beside everyone who has voted (Randy, Nov 29 2026:
+                    // see who might be holding up the room), like the answered
+                    // dots in a game; drawn only while the room is in the lobby.
+                    lobbyVoterNames = new Set(data.voters || []);
+                    if (currentGamePhase === 'LOBBY') updateLeaderboardUI(cachedPlayersSnapshot);
                 }
                 if (data.type === 'NIGHT_TALLY') {
                     nightTally = data.tally || null;
@@ -592,7 +598,7 @@ if (btnSubmitSpectate) {
                     stopCategoryMusic();
                     stopCountdownMusic();
                     stopAudioTrack('final-wager-timer-sound');
-                    // A team game: the winning team takes the podium.
+                    // A team game: the teams take the top-3 bars.
                     const teamPodium = teamsState && teamsState.on && teamsState.scoring && (teamsState.teams || []).length
                         ? [...teamsState.teams].sort((a, b) => b.score - a.score).map(t => ({ name: t.name, emoji: t.avatar, score: t.score }))
                         : null;
@@ -874,7 +880,7 @@ if (btnSubmitSpectate) {
                 if (data.type === 'ON_THE_SPECTRUM_REVEAL') {
                     document.getElementById('room-status-text').innerText = "On the Spectrum — Reveal";
                     setClock(data.secondsLeft + " s");
-                    switchToOnTheSpectrumRevealUI(data.namedPlayerName, data.statementText, data.targetValue, data.results, data.tvLimit);
+                    switchToOnTheSpectrumRevealUI(data.namedPlayerName, data.statementText, data.targetValue, data.results, data.tvLimit, data.subjectPoints);
                     playerAnswerStatus = {};
                     updateLeaderboardUI(cachedPlayersSnapshot);
                 }
@@ -1120,7 +1126,9 @@ if (btnSubmitSpectate) {
         function renderRailRows(sorted) {
             const shown = sorted.slice(0, RAIL_MAX_ROWS);
             const rows = shown.map((player, index) => {
-                const status = playerAnswerStatus[player.name];
+                const status = currentGamePhase === 'LOBBY'
+                    ? (lobbyVoterNames.has(player.name) ? 'answered' : undefined)
+                    : playerAnswerStatus[player.name];
                 const indicatorClass = status === 'correct' ? 'correct' : (status === 'answered' ? 'answered' : '');
                 const move = railMoves[player.name];
                 return `
@@ -1218,7 +1226,9 @@ if (btnSubmitSpectate) {
 
             playersList.forEach((player, index) => {
                 const row = document.createElement('tr');
-                const status = playerAnswerStatus[player.name]; // 'answered' | 'correct' | undefined
+                const status = currentGamePhase === 'LOBBY'
+                    ? (lobbyVoterNames.has(player.name) ? 'answered' : undefined)
+                    : playerAnswerStatus[player.name]; // 'answered' | 'correct' | undefined
                 const indicatorClass = status === 'correct' ? 'correct' : (status === 'answered' ? 'answered' : '');
                 row.innerHTML = `
                     <td class="indicator-col"><span class="status-indicator ${indicatorClass}"></span></td>
@@ -2077,7 +2087,7 @@ function otsBarRow(name, value, isNamed) {
 // handful the rows get too thin to read from across a room) -- the complete
 // sorted list still goes to every phone via /api/room-status. The named
 // player's own row always shows, on top, uncounted against that limit.
-function switchToOnTheSpectrumRevealUI(namedPlayerName, statementText, targetValue, results, tvLimit) {
+function switchToOnTheSpectrumRevealUI(namedPlayerName, statementText, targetValue, results, tvLimit, subjectPoints) {
     currentGamePhase = 'ON_THE_SPECTRUM';
     const panel = document.getElementById('active-content-stage');
     const shown = (results || []).slice(0, tvLimit || 6);
@@ -2089,6 +2099,7 @@ function switchToOnTheSpectrumRevealUI(namedPlayerName, statementText, targetVal
         <div class="tp-small" style="text-align: center; max-width: none;">${statementText}</div>
         <div class="ots-rows">${rows}</div>
         ${remaining > 0 ? `<div class="pf-tally" style="text-align: center;">+${remaining} more</div>` : ''}
+        ${subjectPoints > 0 ? `<div class="pf-tally" style="text-align: center; color: var(--rm-brand); font-weight: 700;">${escapeHtml(namedPlayerName)} +${subjectPoints} · the room read you</div>` : ''}
         <div id="ots-tv-continue-tally" class="pf-tally" style="text-align: center;"></div>
     `);
 }
@@ -2667,26 +2678,25 @@ function switchToLobbyVoteUI() {
     currentGamePhase = 'LOBBY';
 }
 
-// The podium (Randy, Nov 2026: "If you win, your avatar wins"). The winner's
-// avatar big in the middle with a gold glow, second and third smaller on
-// either side, each name on a gold/silver/bronze plate like the old buttons.
-// No "Final scores" title and no list: the rail already has every score.
-// Ties can't happen here -- compareByRank breaks them (bullseyes, right
-// answers, fastest, then who joined first).
+// Game Over: the top 3 as three stacked bars, gold, silver and bronze, each
+// with avatar, name and final score (Randy, Nov 29 2026, back from the
+// podium: "I thought the avatars need a big show at the end... I was wrong.
+// People are indifferent"). All three use one template and differ only in
+// order and color -- nothing flashing, glowing or larger. The winner's real
+// prize is the air horn on their phone. No "Final scores" title and no
+// list past 3: the rail has every score. Ties can't happen here --
+// compareByRank breaks them (bullseyes, right answers, fastest, then who
+// joined first).
 function switchToGameOverUI(players, brand, alreadyRanked = false) {
     const panel = document.getElementById('active-content-stage');
     const topThree = alreadyRanked ? (players || []).slice(0, 3) : [...(players || [])].sort(compareByRank).slice(0, 3);
     const medals = ['gold', 'silver', 'bronze'];
-    const place = (player, index) => player ? `
-        <div class="go-place go-p${index + 1}">
-            <div class="go-avatar">${avatarHtml(player.emoji, 1, { full: true })}</div>
-            <div class="go-plate go-${medals[index]}">
-                <span class="go-name">${escapeHtml(player.name)}</span>
-                <span class="go-score">${(player.score || 0).toLocaleString("en-US")}</span>
-            </div>
-        </div>` : '';
-    // Second, first, third: the winner stands in the middle.
-    const podium = [place(topThree[1], 1), place(topThree[0], 0), place(topThree[2], 2)].join('');
+    const bars = topThree.map((player, index) => `
+        <div class="go-bar go-${medals[index]}">
+            <span class="go-bar-avatar">${avatarHtml(player.emoji, 1)}</span>
+            <span class="go-name">${escapeHtml(player.name)}</span>
+            <span class="go-score">${(player.score || 0).toLocaleString("en-US")}</span>
+        </div>`).join('');
     const venue = brand ? `
         <div class="go-venue">
             ${brand.logoUrl ? `<img src="${brand.logoUrl}" alt="" onerror="this.remove()">` : ''}
@@ -2694,7 +2704,7 @@ function switchToGameOverUI(players, brand, alreadyRanked = false) {
         </div>` : '';
 
     panel.innerHTML = tpStage('go-stage', `
-        <div class="go-podium">${podium}</div>
+        <div class="go-bars">${bars}</div>
         ${venue}
         <div id="return-vote-tally" class="pf-tally" style="text-align: center;"></div>
     `);
