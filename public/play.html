@@ -426,6 +426,7 @@
             <button type="button" class="page-dot" data-page="room" aria-label="Room: QR code and Leave Room" onclick="showSidePage('room')"></button>
             <button type="button" class="page-dot active" data-page="game" aria-label="The game" onclick="showSidePage('game')"></button>
             <button type="button" class="page-dot" data-page="info" aria-label="Scores" onclick="showSidePage('info')"></button>
+            <button type="button" class="page-dot" data-page="tonight" aria-label="Tonight's standings" onclick="showSidePage('tonight')" style="display: none;"></button>
         </div>
     </div>
     <div id="page-hint" class="page-hint">Swipe left for scores, right for the room and how to play</div>
@@ -472,6 +473,22 @@
             <div id="scores-list" class="scores-list"></div>
             <button type="button" class="btn" style="margin-top: 20px;" onclick="showSidePage('game')">‹ Back to the game</button>
             <p class="scores-hint">The scores update after each answer is revealed.</p>
+        </div>
+    </div>
+
+    <!-- Tonight (Randy, Nov 30 2026): the whole night's tally, past Info.
+         Hidden until a game has finished tonight. -->
+    <div id="tonight-page" class="side-page from-right" aria-hidden="true">
+        <div class="card">
+            <label class="info-heading">Tonight</label>
+            <p class="scores-hint" id="tonight-games" style="margin: 0 0 8px 0;"></p>
+            <div id="tonight-teams" style="display: none;">
+                <div class="scores-list" id="tonight-teams-list"></div>
+                <label class="info-heading" style="margin-top: 20px; display: block;">Players</label>
+            </div>
+            <div id="tonight-list" class="scores-list"></div>
+            <button type="button" class="btn" style="margin-top: 20px;" onclick="showSidePage('game')">‹ Back to the game</button>
+            <p class="scores-hint">Points for each game played to the end: 10, 7, 5, 3, 2 for the top five, 1 for everyone else.</p>
         </div>
     </div>
 
@@ -1025,7 +1042,10 @@
         // scores), Room on the left (swipe right; QR code, Leave Room). The
         // scores are the ones the TV last showed (see broadcastToRoom), so
         // they never give away who's right before the reveal.
-        const SIDE_PAGE_ORDER = ['howto', 'room', 'game', 'info'];
+        const SIDE_PAGE_ORDER = ['howto', 'room', 'game', 'info', 'tonight'];
+        // Tonight only exists once a game has finished tonight.
+        let tonightAvailable = false;
+        const sidePageOrder = () => SIDE_PAGE_ORDER.filter(p => p !== 'tonight' || tonightAvailable);
         let sidePage = 'game';
         let scoresActionKey = null;
         let roomPageCode = null;
@@ -1033,7 +1053,8 @@
         function showSidePage(page) {
             if (page !== 'game' && !document.body.classList.contains('in-room')) return;
             if (page === sidePage) return;
-            ['howto', 'room', 'info'].forEach(name => {
+            if (page === 'tonight' && !tonightAvailable) return;
+            ['howto', 'room', 'info', 'tonight'].forEach(name => {
                 const el = document.getElementById(`${name}-page`);
                 if (name === page) {
                     el.classList.remove('closing');
@@ -1270,6 +1291,30 @@
             box.innerHTML = statsHtml;
         }
 
+        // The Tonight page: the night's tally, teams first on a team night.
+        function renderTonightPage(board, myName, myTeamId) {
+            const esc = escSidePage;
+            tonightAvailable = !!(board && board.players && board.players.length);
+            document.querySelector('.page-dot[data-page="tonight"]').style.display = tonightAvailable ? '' : 'none';
+            if (!tonightAvailable) { if (sidePage === 'tonight') showSidePage('game'); return; }
+            const pts = n => `${n} ${n === 1 ? 'pt' : 'pts'}`;
+            document.getElementById('tonight-games').innerText = `After ${board.games} ${board.games === 1 ? 'game' : 'games'}`;
+            const teams = board.teams || [];
+            document.getElementById('tonight-teams').style.display = teams.length ? '' : 'none';
+            document.getElementById('tonight-teams-list').innerHTML = teams.map((t, i) => `<div class="scores-row rank-${i + 1}${t.id === myTeamId ? ' me' : ''}">
+                    <span class="scores-rank">${i + 1}</span>
+                    ${avatarHtml(t.avatar)}
+                    <span class="scores-name">${esc(t.name)}</span>
+                    <span class="scores-points">${pts(t.points)}</span>
+                </div>`).join('');
+            document.getElementById('tonight-list').innerHTML = board.players.map((p, i) => `<div class="scores-row rank-${i + 1}${p.name === myName ? ' me' : ''}">
+                    <span class="scores-rank">${i + 1}</span>
+                    ${avatarHtml(p.emoji)}
+                    <span class="scores-name">${esc(p.name)}${p.hatTrick ? ' <img src="/muscle.svg" alt="Hat trick" style="height: 1.1em; vertical-align: -0.2em;" onerror="this.remove()">' : ''}</span>
+                    <span class="scores-points">${pts(p.points)}</span>
+                </div>`).join('');
+        }
+
         function renderScoresPanel(standings, myName) {
             const esc = escSidePage;
             document.getElementById('scores-list').innerHTML = standings.length
@@ -1496,6 +1541,11 @@
             if (data.myScore !== null && data.myScore !== undefined) document.getElementById('strip-score').innerText = data.myScore;
             renderRoomPage(roomCode);
             if (Array.isArray(data.standings)) renderScoresPanel(data.standings, myName);
+            const tonightKey = `${tonightCache.room}|${tonightCache.version}|${tonightTeamKey(data)}`;
+            if (tonightKey !== tonightRenderedKey) {
+                tonightRenderedKey = tonightKey;
+                renderTonightPage(tonightCache.board, myName, data.teams && data.teams.myTeam ? data.teams.myTeam.id : null);
+            }
             renderInfoPage(data, myName);
             renderHowTo(data);
             const key = scoresActionKeyFor(data);
@@ -1527,7 +1577,8 @@
                 const quick = Date.now() - start.time < 800;
                 start = null;
                 if (!quick || Math.abs(dx) < MIN_DISTANCE || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-                const next = SIDE_PAGE_ORDER[SIDE_PAGE_ORDER.indexOf(sidePage) + (dx < 0 ? 1 : -1)];
+                const order = sidePageOrder();
+                const next = order[order.indexOf(sidePage) + (dx < 0 ? 1 : -1)];
                 if (next) showSidePage(next);
             }, { passive: true });
         })();
@@ -1676,6 +1727,16 @@
         // players it was most of every once-a-second reply). The phone says
         // which version it holds and reuses its copy when the server skips it.
         let standingsCache = { room: null, version: null, standings: [] };
+        // Tonight's list, the same way (it changes only when a game ends).
+        let tonightCache = { room: null, version: null, board: null };
+        let tonightRenderedKey = null;
+        const tonightTeamKey = data => (data.teams && data.teams.myTeam ? data.teams.myTeam.id : '');
+        function fillTonight(data, roomCode) {
+            if (!data || !data.phase) return;
+            if ('tonightBoard' in data) tonightCache = { room: roomCode, version: data.tonightVersion || null, board: data.tonightBoard };
+            else if (data.tonightVersion && tonightCache.room === roomCode && tonightCache.version === data.tonightVersion) { /* unchanged */ }
+            else tonightCache = { room: roomCode, version: null, board: null };
+        }
         function fillStandings(data, roomCode) {
             if (!data) return;
             if (Array.isArray(data.standings)) {
@@ -1711,10 +1772,12 @@
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ roomCode: roomCode, playerName: nickname,
-                            standingsVersion: standingsCache.room === roomCode ? standingsCache.version : null })
+                            standingsVersion: standingsCache.room === roomCode ? standingsCache.version : null,
+                            tonightVersion: tonightCache.room === roomCode ? tonightCache.version : null })
                     });
                     const data = await response.json();
                     fillStandings(data, roomCode);
+                    fillTonight(data, roomCode);
                     if (data && data.phase) showPhoneAnnouncement(data.announcement);
 
                     if (data && data.phase) {

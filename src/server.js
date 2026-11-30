@@ -4,7 +4,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 import { WebSocketServer } from 'ws';
 import pool, { isDatabaseDownError } from './config/database.js';
-import { handleIncomingMessage, activeRooms, getCategoriesForMode, resolveRequestedQuestionCount, compareByRank, closeRoom, profilerStatusFor, profilerTvSnapshot, triviYeahIITrapInfo, emptyModeVotes, finalWagerWinShare, resolveDisguisedAsset, flagMeDownStatusFor, GAME_MODE_KEYS, allowedModesFor, finalWagerRevealFor, venueBrand, isHouseTopic, nightTallyMessage, nightTallyFor, teamsMessage, teamsStatusFor, endGameVoteFor, thinkingPantsCategoryOverview, setThinkingPantsCategorySetting, venueCategoryOverview, setVenueCategorySetting, tvMessagesSince, tvIsConnected , letterRipStatusFor, letterRipTvState, doubleTakeStatusFor, doubleTakeTvState, pinDropStatusFor, pinDropTvState, announcementMessage, refreshAnnouncementForCode, clearAllRoomTimers, lineupInfo } from './services/gameEngine.js';
+import { handleIncomingMessage, activeRooms, getCategoriesForMode, resolveRequestedQuestionCount, compareByRank, closeRoom, profilerStatusFor, profilerTvSnapshot, triviYeahIITrapInfo, emptyModeVotes, finalWagerWinShare, resolveDisguisedAsset, flagMeDownStatusFor, GAME_MODE_KEYS, allowedModesFor, finalWagerRevealFor, venueBrand, isHouseTopic, nightTallyMessage, nightTallyFor, teamsMessage, teamsStatusFor, endGameVoteFor, thinkingPantsCategoryOverview, setThinkingPantsCategorySetting, venueCategoryOverview, setVenueCategorySetting, tvMessagesSince, tvIsConnected , letterRipStatusFor, letterRipTvState, doubleTakeStatusFor, doubleTakeTvState, pinDropStatusFor, pinDropTvState, announcementMessage, refreshAnnouncementForCode, clearAllRoomTimers, lineupInfo, nightBoardFor, nightBoardVersion } from './services/gameEngine.js';
 import {
     isHostAuthorized, grantHostSession, isAccessCodeActive,
     isAdminAuthorized, grantAdminSession,
@@ -483,10 +483,15 @@ app.post('/api/room-status', (req, res) => {
             // Nov 2026 load test: at 80 players it was 3.3 KB of every poll.
             const standingsVersion = targetRoom.phoneStandingsVersion || null;
             const phoneHasStandings = standingsVersion && req.body.standingsVersion === standingsVersion;
+            // The Tonight page's list, the same way: only when a game has ended since.
+            const tonightVersion = nightBoardVersion(targetRoom);
+            const phoneHasTonight = tonightVersion && req.body.tonightVersion === tonightVersion;
             res.json = body => sendJson(body && body.phase ? {
                 ...body,
                 ...(phoneHasStandings ? {} : { standings: targetRoom.phoneStandings || [] }),
                 standingsVersion,
+                ...(phoneHasTonight ? {} : { tonightBoard: nightBoardFor(targetRoom) }),
+                tonightVersion,
                 mode: targetRoom.gameState === 'LOBBY' ? null : (targetRoom.winningGameMode || null),
                 myStats: me ? { fastest: me.timesFastest || 0, bullseyes: me.bullseyeCount || 0, faced: me.questionsFaced || 0 } : null,
                 // Phones make their own sounds only when no TV is connected
