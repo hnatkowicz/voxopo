@@ -5725,6 +5725,31 @@ function addToNightTally(room, roomCode, finalStandings) {
 export function nightTallyMessage(room) {
     return { type: 'NIGHT_TALLY', tally: room.nightTally || {}, games: room.nightGames || 0, lastWinner: room.lastWinner || null, hatTricks: room.hatTricks || [] };
 }
+// The phone's Tonight page (Randy, Nov 30 2026: "something a pub crowd
+// might like"): the whole night's tally, everyone in it, since the TV's
+// rail stops at 8 and shows the game's scores mid-game. It only changes
+// when a game ends, so it can't give anything away; the phone gets it only
+// when the version (games finished tonight) moves. null until a game has
+// finished (the page stays hidden until then).
+export function nightBoardVersion(room) {
+    return room && room.nightGames ? String(room.nightGames) : null;
+}
+export function nightBoardFor(room) {
+    if (!room || !room.nightGames || !room.nightTally) return null;
+    const hatTricks = room.hatTricks || [];
+    const players = Object.entries(room.nightTally)
+        .sort((a, b) => b[1] - a[1])
+        .map(([name, points]) => ({ name, points, emoji: (room.players[name] && room.players[name].emoji) || null, hatTrick: hatTricks.includes(name) }));
+    const teamTally = room.teamTally || {};
+    const teams = Object.entries(teamTally)
+        .sort((a, b) => b[1] - a[1])
+        .map(([id, points]) => {
+            const t = room.teams && room.teams[id];
+            return { id, points, name: t ? t.name : 'A team', avatar: t ? t.avatar : null };
+        });
+    return { games: room.nightGames, players, teams };
+}
+
 // One phone's place in tonight's tally (null when there isn't one).
 export function nightTallyFor(room, playerName) {
     const tally = room && room.nightTally;

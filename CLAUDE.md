@@ -109,7 +109,15 @@ event, for a small fee. That's why hosting is gated behind access codes.
   finished (`NIGHT_TALLY_POINTS`) -- since raw scores aren't comparable
   across modes. A game ended early by the room's vote doesn't count.
   Between games the TV's rail is titled "Tonight" and ranks by those
-  points; the phone's Info page says "Tonight: 17 points, 2nd of 9". Room
+  points; the phone's Info page says "Tonight: 17 points, 2nd of 9". **The
+  phone's Tonight page** (Randy, Nov 30 2026: "something a pub crowd
+  might like"): a fifth page past Info (swipe once more) with the whole
+  night's tally, everyone in it (the TV's rail stops at 8 and shows the
+  game's scores mid-game), your row gold, the hat trick icon, and on a
+  team night the teams first. Hidden, dot and all, until a game has
+  finished tonight (Randy's pick); the Info one-liner stays. Sent only
+  when a game ends (`nightBoardFor`, versioned by `nightGames`), so it
+  costs a crowded room almost nothing. Room
   memory only (`room.nightTally`), gone when the room closes. **Easter eggs**
   (Nov 28 2026; Randy's oldest daughter's idea, and Randy is "tuned in" to
   the rare ~5% moments that could earn one, without becoming a parody game):
