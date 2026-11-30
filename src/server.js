@@ -4,7 +4,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 import { WebSocketServer } from 'ws';
 import pool, { isDatabaseDownError } from './config/database.js';
-import { handleIncomingMessage, activeRooms, getCategoriesForMode, resolveRequestedQuestionCount, compareByRank, closeRoom, profilerStatusFor, profilerTvSnapshot, triviYeahIITrapInfo, emptyModeVotes, finalWagerWinShare, resolveDisguisedAsset, flagMeDownStatusFor, GAME_MODE_KEYS, allowedModesFor, finalWagerRevealFor, venueBrand, isHouseTopic, nightTallyMessage, nightTallyFor, teamsMessage, teamsStatusFor, endGameVoteFor, thinkingPantsCategoryOverview, setThinkingPantsCategorySetting, venueCategoryOverview, setVenueCategorySetting, tvMessagesSince, tvIsConnected , letterRipStatusFor, letterRipTvState, doubleTakeStatusFor, doubleTakeTvState, pinDropStatusFor, pinDropTvState, announcementMessage, refreshAnnouncementForCode, clearAllRoomTimers, lineupInfo, nightBoardFor, nightBoardVersion } from './services/gameEngine.js';
+import { handleIncomingMessage, activeRooms, getCategoriesForMode, resolveRequestedQuestionCount, compareByRank, closeRoom, profilerStatusFor, profilerTvSnapshot, triviYeahIITrapInfo, emptyModeVotes, finalWagerWinShare, resolveDisguisedAsset, flagMeDownStatusFor, GAME_MODE_KEYS, allowedModesFor, finalWagerRevealFor, venueBrand, isHouseTopic, nightTallyMessage, nightTallyFor, teamsMessage, teamsStatusFor, endGameVoteFor, thinkingPantsCategoryOverview, setThinkingPantsCategorySetting, venueCategoryOverview, setVenueCategorySetting, tvMessagesSince, tvIsConnected , letterRipStatusFor, letterRipTvState, doubleTakeStatusFor, doubleTakeTvState, pinDropStatusFor, pinDropTvState, announcementMessage, refreshAnnouncementForCode, clearAllRoomTimers, lineupInfo, nightBoardFor, nightBoardVersion, lineupFinaleStatusFor, lineupFinaleSnapshot } from './services/gameEngine.js';
 import {
     isHostAuthorized, grantHostSession, isAccessCodeActive,
     isAdminAuthorized, grantAdminSession,
@@ -818,6 +818,10 @@ app.post('/api/room-status', (req, res) => {
                 myScore, myCorrectAnswers, myLeft, myEmoji
             });
         }
+        // The night's finale (a lineup's end): your place, and Keep playing?
+        if (targetRoom && targetRoom.gameState === 'LINEUP_FINALE' && targetRoom.lineupFinale) {
+            return res.json({ phase: 'LINEUP_FINALE_PHASE', ...lineupFinaleStatusFor(targetRoom, playerName), myScore, myCorrectAnswers, myLeft, myEmoji });
+        }
         if (targetRoom && targetRoom.gameState === 'GAME_OVER') {
             // Same ordering the TV's final leaderboard used, so a player's phone
             // shows the exact placement (and can style itself gold/silver/bronze)
@@ -887,6 +891,8 @@ function tvSnapshotMessages(room) {
         ...(room.nightTally ? [nightTallyMessage(room)] : []),
         { type: 'LEADERBOARD_UPDATE', players: Object.values(room.players) },
         ...(room.teamsMode === 'ROOM' || room.teamsMode === 'ALWAYS' ? [teamsMessage(room)] : []),
+        // The night's finale, if it's on.
+        ...(lineupFinaleSnapshot(room) ? [lineupFinaleSnapshot(room)] : []),
         // The night's lineup, so a reloaded TV's lobby says what's next.
         ...(lineupInfo(room) ? [{ type: 'LINEUP', lineup: lineupInfo(room) }] : [])
     ];

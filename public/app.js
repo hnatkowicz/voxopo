@@ -102,6 +102,8 @@ if (btnSubmitSpectate) {
         let roomAllowedModes = null;
         // A night's lineup (Nov 29 2026): { modes, index, playing, next, done }.
         let roomLineup = null;
+        // After the lineup's finale the rail's tally is "After hours".
+        let afterHours = false;
         // body.tv-lobby drives the pub lobby look (banner + big QR code); every
         // screen switch sets currentGamePhase, so one cheap check covers them all.
         setInterval(() => document.body.classList.toggle('tv-lobby', currentGamePhase === 'LOBBY'), 300);
@@ -451,7 +453,20 @@ if (btnSubmitSpectate) {
                     lobbyVoterNames = new Set(data.voters || []);
                     if (currentGamePhase === 'LOBBY') updateLeaderboardUI(cachedPlayersSnapshot);
                 }
+                // The night's finale (a lineup's end, Nov 30 2026).
+                if (data.type === 'LINEUP_FINALE') {
+                    setClock('');
+                    switchToLineupFinaleUI(data);
+                    // The rail shows the night's tally beside the winners.
+                    updateLeaderboardUI(cachedPlayersSnapshot);
+                }
+                if (data.type === 'LINEUP_FINALE_UPDATE') {
+                    const kept = document.getElementById('finale-kept');
+                    if (kept) kept.innerText = `${data.keptCount} of ${data.totalPlayers} staying`;
+                    setClock(data.secondsLeft);
+                }
                 if (data.type === 'NIGHT_TALLY') {
+                    afterHours = !!data.afterHours;
                     nightTally = data.tally || null;
                     lastWinnerName = data.lastWinner || null;
                     hatTrickNames = data.hatTricks || [];
@@ -1094,7 +1109,7 @@ if (btnSubmitSpectate) {
         // ROOM_VENUE first, and a mid-game join's STATE_CATCH_UP follows.
         // Country Monkey and Trivi-yeah! too (Nov 2026): their region/deck
         // vote and their questions.
-        const TP_LAYOUT_ON = new Set(['ROOM_CLOSED', 'ROOM_VENUE', 'RETURN_TO_LOBBY', 'TRANSITION_TO_CATEGORY_VOTE', 'TRIVIA_TOPIC_CHOSEN', 'TRANSITION_TO_QUESTION', 'FLAG_ME_DOWN_ROUND', 'PROFILER_QUESTION', 'EMPOSSDURR_ROUND_START', 'ON_THE_SPECTRUM_ROUND_START', 'LETTER_RIP_STATE', 'DOUBLE_TAKE_STATE', 'PIN_DROP_STATE', 'GAME_OVER']);
+        const TP_LAYOUT_ON = new Set(['ROOM_CLOSED', 'ROOM_VENUE', 'RETURN_TO_LOBBY', 'TRANSITION_TO_CATEGORY_VOTE', 'TRIVIA_TOPIC_CHOSEN', 'TRANSITION_TO_QUESTION', 'FLAG_ME_DOWN_ROUND', 'PROFILER_QUESTION', 'EMPOSSDURR_ROUND_START', 'ON_THE_SPECTRUM_ROUND_START', 'LETTER_RIP_STATE', 'DOUBLE_TAKE_STATE', 'PIN_DROP_STATE', 'GAME_OVER', 'LINEUP_FINALE']);
         // Every screen uses the new layout now (Nov 2026); kept for any
         // future screen that isn't ready for it.
         const TP_LAYOUT_OFF = new Set([]);
@@ -1167,12 +1182,12 @@ if (btnSubmitSpectate) {
         }
         function renderTeamRailRows() {
             const tally = teamsState.tally || {};
-            const showTonight = currentGamePhase === 'LOBBY' && Object.keys(tally).length > 0;
+            const showTonight = (currentGamePhase === 'LOBBY' || currentGamePhase === 'LINEUP_FINALE') && Object.keys(tally).length > 0;
             let teams = (teamsState.teams || []).map(t => ({ ...t, shown: showTonight ? (tally[t.id] || 0) : t.score }));
             if (currentGamePhase === 'LOBBY') teams = teams.filter(t => t.members.length || (showTonight && tally[t.id]));
             teams.sort((a, b) => b.shown - a.shown || a.name.localeCompare(b.name));
             const railTitle = document.getElementById('rail-title');
-            if (railTitle) railTitle.textContent = showTonight ? 'Tonight' : 'Teams';
+            if (railTitle) railTitle.textContent = showTonight ? (afterHours ? 'After hours' : 'Tonight') : 'Teams';
             if (!teams.length) return `<tr class="rail-more"><td colspan="3">Start a team on your phone</td></tr>`;
             const shown = teams.slice(0, RAIL_MAX_ROWS);
             const rows = shown.map((t, index) => `
@@ -1197,12 +1212,13 @@ if (btnSubmitSpectate) {
             }
             // A pub night's tally (Randy, Nov 2026): between games the rail is
             // "Tonight", ranked by placement points across the night's games.
-            const showTonight = currentGamePhase === 'LOBBY' && nightTally && Object.keys(nightTally).length;
+            // (and during the lineup's finale, beside the night's winners)
+            const showTonight = (currentGamePhase === 'LOBBY' || currentGamePhase === 'LINEUP_FINALE') && nightTally && Object.keys(nightTally).length;
             const railTitle = document.getElementById('rail-title');
             // Teams can be turned on, and some phones want them: say how many.
             const teamsVote = teamsState && teamsState.available && !teamsState.always && !teamsState.on && teamsState.yes > 0 && currentGamePhase === 'LOBBY'
                 ? ` <span class="rail-teams-vote">Teams ${teamsState.yes} / ${teamsState.total}</span>` : '';
-            if (railTitle) railTitle.innerHTML = (showTonight ? 'Tonight' : 'Scores') + teamsVote;
+            if (railTitle) railTitle.innerHTML = (showTonight ? (afterHours ? 'After hours' : 'Tonight') : 'Scores') + teamsVote;
             if (showTonight && playersList) playersList = playersList.map(p => ({ ...p, score: nightTally[p.name] || 0, awards: {}, correctAnswers: 0 }));
             const tbody = document.getElementById('leaderboard-rows');
 
@@ -2713,6 +2729,37 @@ function lineupLobbyHtml(lineup) {
             <div class="lineup-blurb">${escapeHtml(shown.blurb)}</div>
             <ol class="lineup-list">${list}</ol>
         </div>`;
+}
+
+// The night's finale (Randy, Nov 30 2026): a lineup's last game is the
+// night's official end. The night's top 3 (teams on a team night) in the
+// Game Over bars, the venue's thanks, and how many are staying for after
+// hours (the phones ask "Keep playing?"). A splash moment, so the title is big.
+function switchToLineupFinaleUI(data) {
+    const panel = document.getElementById('active-content-stage');
+    const rows = data.teams && data.teams.length ? data.teams : (data.players || []);
+    const medals = ['gold', 'silver', 'bronze'];
+    const bars = rows.slice(0, 3).map((p, i) => `
+        <div class="go-bar go-${medals[i]}">
+            <span class="go-bar-avatar">${avatarHtml(p.emoji, 1)}</span>
+            <span class="go-name">${escapeHtml(p.name)}</span>
+            <span class="go-score">${p.score} ${p.score === 1 ? 'pt' : 'pts'}</span>
+        </div>`).join('');
+    const v = data.venue;
+    const venue = v && v.name ? `
+        <div class="go-venue">
+            ${v.logoUrl ? `<img src="${v.logoUrl}" alt="" onerror="this.remove()">` : ''}
+            <span>Thanks for playing at ${escapeHtml(v.name)}${v.tagline ? ` <span class="go-tagline">&middot; ${escapeHtml(v.tagline)}</span>` : ''}</span>
+        </div>` : '';
+    panel.innerHTML = tpStage('go-stage', `
+        <div class="finale-title">Tonight's winners</div>
+        <div class="go-bars">${bars}</div>
+        ${venue}
+        <div id="finale-kept" class="go-up-next">${data.keptCount} of ${data.totalPlayers} staying</div>
+    `);
+    currentGamePhase = 'LINEUP_FINALE';
+    setStatusMessage('');
+    playAudioTrack('win-music');
 }
 
 // Game Over: the top 3 as three stacked bars, gold, silver and bronze, each

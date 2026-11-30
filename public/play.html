@@ -480,7 +480,7 @@
          Hidden until a game has finished tonight. -->
     <div id="tonight-page" class="side-page from-right" aria-hidden="true">
         <div class="card">
-            <label class="info-heading">Tonight</label>
+            <label class="info-heading" id="tonight-heading">Tonight</label>
             <p class="scores-hint" id="tonight-games" style="margin: 0 0 8px 0;"></p>
             <div id="tonight-teams" style="display: none;">
                 <div class="scores-list" id="tonight-teams-list"></div>
@@ -932,6 +932,15 @@
         <div id="break-tally" style="color: var(--rm-text-soft); font-size: 0.9rem; margin-top: 12px;"></div>
     </div>
 
+    <!-- The night's finale (Nov 30 2026): a lineup's end. Your place tonight,
+         and a roll call: tap to keep playing, or be moved out of the room. -->
+    <div id="finale-screen" class="card" style="display: none;">
+        <h1>That's the night!</h1>
+        <p class="subtitle" id="finale-place" style="margin-bottom: 18px;"></p>
+        <button class="btn" id="finale-keep-btn" onclick="sendKeepPlaying()">Keep playing</button>
+        <p class="subtitle" id="finale-line" style="margin: 14px 0 0 0;"></p>
+    </div>
+
     <!-- SCREEN 5: GAME OVER -->
     <div id="game-over-screen" class="card" style="display: none;">
         <h1>Game Over</h1>
@@ -1029,7 +1038,7 @@
         // both missed a spot). Hiding every known screen and showing only
         // the requested one makes that whole bug class impossible going
         // forward -- a future new screen just needs adding here once.
-        const ALL_PLAY_SCREENS = ['login-screen', 'game-screen', 'category-screen', 'empossdurr-screen', 'on-the-spectrum-screen', 'profiler-screen', 'question-screen', 'trivi-yeah-ii-screen', 'trivi-yeah-ii-final-wager-screen', 'flag-me-down-screen', 'letter-rip-screen', 'double-take-screen', 'pin-drop-screen', 'break-screen', 'game-over-screen'];
+        const ALL_PLAY_SCREENS = ['login-screen', 'game-screen', 'category-screen', 'empossdurr-screen', 'on-the-spectrum-screen', 'profiler-screen', 'question-screen', 'trivi-yeah-ii-screen', 'trivi-yeah-ii-final-wager-screen', 'flag-me-down-screen', 'letter-rip-screen', 'double-take-screen', 'pin-drop-screen', 'break-screen', 'finale-screen', 'game-over-screen'];
         function showOnlyPlayScreen(idToShow) {
             ALL_PLAY_SCREENS.forEach(id => {
                 document.getElementById(id).style.display = (id === idToShow) ? 'block' : 'none';
@@ -1145,6 +1154,7 @@
                     return data.profilerPhase === 'AWARDS' ? 'Final results' : `Round ${Math.min(data.round, data.totalRounds)} of ${data.totalRounds}`;
                 case 'GAME_OVER_PHASE': return 'Game over';
                 case 'VENUE_BREAK_PHASE': return 'Break time';
+                case 'LINEUP_FINALE_PHASE': return 'Tonight\'s winners';
                 default: return '';
             }
         }
@@ -1274,7 +1284,7 @@
             // A pub night's running tally: your points and place across the night.
             const t = data.tonight;
             const ordinal = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 >> 3 ^ 1) && n % 10] || 'th');
-            const tonight = t ? `<div class="info-line info-tonight">Tonight: ${t.points} ${t.points === 1 ? 'point' : 'points'} &middot; ${ordinal(t.rank)} of ${t.of}</div>` : '';
+            const tonight = t ? `<div class="info-line info-tonight">${t.afterHours ? 'After hours' : 'Tonight'}: ${t.points} ${t.points === 1 ? 'point' : 'points'} &middot; ${ordinal(t.rank)} of ${t.of}</div>` : '';
             // Teams (Nov 2026): your team, and its place tonight.
             const tm = data.teams && data.teams.on && data.teams.myTeam ? data.teams : null;
             const teamLine = tm ? `<div class="info-line info-tonight">${avatarHtml(tm.myTeam.avatar, 1)} ${escSidePage(tm.myTeam.name)}${tm.tonight ? ` &middot; ${tm.tonight.points} ${tm.tonight.points === 1 ? 'point' : 'points'}, ${ordinal(tm.tonight.rank)} of ${tm.tonight.of}` : ''}</div>` : '';
@@ -1298,6 +1308,7 @@
             document.querySelector('.page-dot[data-page="tonight"]').style.display = tonightAvailable ? '' : 'none';
             if (!tonightAvailable) { if (sidePage === 'tonight') showSidePage('game'); return; }
             const pts = n => `${n} ${n === 1 ? 'pt' : 'pts'}`;
+            document.getElementById('tonight-heading').innerText = board.afterHours ? 'After hours' : 'Tonight';
             document.getElementById('tonight-games').innerText = `After ${board.games} ${board.games === 1 ? 'game' : 'games'}`;
             const teams = board.teams || [];
             document.getElementById('tonight-teams').style.display = teams.length ? '' : 'none';
@@ -1369,6 +1380,7 @@
                     if (data.pdPhase === 'PLACE') return `pd-${data.round}-place`;
                     if (data.pdPhase === 'MOVE' && !data.sittingOut) return `pd-${data.round}-move`;
                     return null;
+                case 'LINEUP_FINALE_PHASE': return data.kept ? null : 'finale';
                 default: return null;
             }
         }
@@ -1901,6 +1913,10 @@
                         if (data.phase === 'VENUE_BREAK_PHASE') {
                             showOnlyPlayScreen('break-screen');
                             renderVenueBreak(data);
+                        }
+                        if (data.phase === 'LINEUP_FINALE_PHASE') {
+                            showOnlyPlayScreen('finale-screen');
+                            renderLineupFinale(data);
                         }
 
                         // Loop exhausted its question bank: show this player's own placement
@@ -3562,6 +3578,30 @@
             document.getElementById('break-tally').innerText = data.iAmBack
                 ? `You're back! ${data.backCount} of ${data.totalPlayers} ready. It starts when everyone is, or when the clock runs out.`
                 : `${data.backCount} of ${data.totalPlayers} back`;
+        }
+
+        // The night's finale: your place, and the roll call for after hours.
+        function renderLineupFinale(data) {
+            const ordinal = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 >> 3 ^ 1) && n % 10] || 'th');
+            document.getElementById('finale-place').innerText = data.rank
+                ? `You finished ${ordinal(data.rank)} of ${data.of} tonight, with ${data.points} ${data.points === 1 ? 'point' : 'points'}.`
+                : `Tonight's results are on the TV.`;
+            document.getElementById('finale-keep-btn').style.display = data.kept ? 'none' : '';
+            document.getElementById('finale-line').innerText = data.kept
+                ? `You're in. More games in a moment, with a fresh tally.`
+                : `Staying for more games? Tap within ${data.secondsLeft}${data.secondsLeft === 1 ? ' second' : ' seconds'}, or you'll leave the room.`;
+        }
+        async function sendKeepPlaying() {
+            document.getElementById('finale-keep-btn').style.display = 'none';
+            try {
+                await fetch('/api/message', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ From: localStorage.getItem('randomania_nickname') || 'test-handset', Body: 'KEEP', roomCode: localStorage.getItem('randomania_roomcode') })
+                });
+            } catch (error) {
+                document.getElementById('finale-keep-btn').style.display = '';
+            }
         }
 
         async function sendImBack() {

@@ -899,6 +899,7 @@ body.tp-layout[data-view="gateway"] #gateway-screen { display: flex !important; 
 .go-name { flex: 1; min-width: 0; font-family: var(--rm-font-display); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .go-score { font-family: var(--rm-font-display); font-weight: 800; font-variant-numeric: tabular-nums; flex-shrink: 0; }
 .go-venue { display: flex; align-items: center; gap: calc(var(--u) * 1.2); font-size: calc(var(--u) * 1.4); font-weight: 600; color: var(--rm-text-soft); }
+.finale-title { font-family: var(--rm-font-display); font-weight: 800; font-size: calc(var(--u) * 4.2); line-height: 1; color: var(--rm-brand); }
 .go-up-next { display: flex; align-items: center; gap: calc(var(--u) * 0.9); font-size: calc(var(--u) * 1.7); color: var(--rm-text-soft); }
 .go-up-next strong { color: var(--rm-text); font-family: var(--rm-font-display); font-weight: 800; }
 .go-up-next img { height: calc(var(--u) * 2.6) !important; width: auto; }

@@ -449,6 +449,12 @@ for (;;) {
                 if (SHOTS) { await sleep(2500); await shoot(r, 'lineup-game-over'); }
                 if (r.played.length === 1) Object.keys(room.players).forEach(n => act(room, r.roomCode, n, 'START'));
             }
+            // The finale: three bots keep playing, Di doesn't (and should be moved out).
+            if (room.gameState === 'LINEUP_FINALE' && !r.sawFinale) {
+                r.sawFinale = true;
+                if (SHOTS) { await sleep(1500); await shoot(r, 'lineup-finale'); }
+                ['Ace', 'Bea', 'Cy'].forEach(n => act(room, r.roomCode, n, 'KEEP'));
+            }
             if (room.gameState === 'LOBBY' && r.played.length) {
                 const info = room.itinerary && room.itineraryIndex >= room.itinerary.length;
                 if (info) {
@@ -456,6 +462,11 @@ for (;;) {
                     if (r.played.join() !== r.lineup.join()) r.failed = `played ${r.played.join(', ')}, not ${r.lineup.join(', ')}`;
                     else if (!r.sawBreak) r.failed = 'no break after the first game';
                     else if (!r.sawUpNext) r.failed = 'the lobby never showed what was next';
+                    else if (!r.sawFinale) r.failed = 'no finale after the lineup';
+                    else if (!room.afterHours || room.nightGames) r.failed = 'after hours did not start with a fresh tally';
+                    else if (!room.players.Di.left || room.players.Ace.left) r.failed = 'the roll call kept the wrong players';
+                    else r.extra = 'finale, roll call (Di moved out), after hours';
+                    if (SHOTS) { await sleep(1500); await shoot(r, 'after-hours-lobby'); }
                     continue;
                 }
                 if (!r.sawUpNext && room.itineraryIndex === 1) { r.sawUpNext = true; if (SHOTS) await shoot(r, 'lineup-up-next'); }
@@ -489,6 +500,7 @@ for (const r of ROOMS) {
     if (r.sawBreak) extras.push('venue break');
     if (r.tally !== undefined) extras.push(`tally for ${r.tally} players`);
     if (r.annDone) extras.push(`announcement during ${r.annGameState}, ${r.annDone}s`);
+    if (r.extra) extras.push(r.extra);
     if (r.localMap && !r.failed) {
         const pd = activeRooms[r.roomCode].pinDrop;
         if (!r.sawMapVote) r.failed = 'no map vote';
