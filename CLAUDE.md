@@ -192,9 +192,22 @@ event, for a small fee. That's why hosting is gated behind access codes.
   Vote to end still works and moves to the next game. While the lineup
   runs, breaks come only where it puts them (none between Thinking Pants
   rounds, none after Trivi-yeah!). When it's done the room votes as usual
-  for the rest of the night; the night tally runs across all of it. A
-  plain home code can have one too (no venue name needed). The smoke test
-  plays a lineup room (Country Monkey, break, Trivi-yeah!, then voting).
+  for the rest of the night. A plain home code can have one too (no venue
+  name needed). **The lineup is the official night** (Randy, Nov 30 2026:
+  a league would need a defined end of the evening): after its last game
+  (and its break), **the finale**: "Tonight's winners" on the TV (the top
+  3 of the night's tally, teams on a team night, the venue's thanks; the
+  rail shows the whole tally), held 30s. Phones say "That's the night!",
+  your place, and **Keep playing**, a roll call: whoever doesn't tap in
+  the 30s is moved out of the room (Rejoin brings them back), which clears
+  phones left in pockets without a re-scan (a second room was weighed:
+  someone would have to open it, and everyone re-scans). Then **after
+  hours**: normal voting, same room, with a **fresh tally** titled "After
+  hours" on the TV and phones, which never counts toward the night (no
+  padding a league standing at 11 pm). Nobody stays: the room closes like
+  any empty room. Rooms without a lineup: unchanged, one running tally.
+  The smoke test plays a lineup room (Country Monkey, break, Trivi-yeah!,
+  the finale with one bot not tapping, then after hours).
 - **The scheduled announcement** (Randy, Nov 2026, from a Legion trivia
   night where the host stopped at 8:00 pm for the post charter and a
   moment of silence: "a selling point"; `access_codes_announcement.sql`,

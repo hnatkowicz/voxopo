@@ -5601,7 +5601,7 @@ function markBackFromBreak(roomCode, playerName) {
 // players still in the room have, it's straight back to the lobby -- Randy:
 // "if people are ending a game there was some sort of discussion", so no
 // standings screen. With two players that means both.
-const NO_GAME_STATES = ['LOBBY', 'GAME_OVER'];
+const NO_GAME_STATES = ['LOBBY', 'GAME_OVER', 'LINEUP_FINALE'];
 export function endGameVoteFor(room, playerName) {
     if (!room || NO_GAME_STATES.includes(room.gameState)) return null;
     const active = Object.values(room.players).filter(p => !p.left);
@@ -5723,7 +5723,7 @@ function addToNightTally(room, roomCode, finalStandings) {
     broadcastToRoom(roomCode, nightTallyMessage(room));
 }
 export function nightTallyMessage(room) {
-    return { type: 'NIGHT_TALLY', tally: room.nightTally || {}, games: room.nightGames || 0, lastWinner: room.lastWinner || null, hatTricks: room.hatTricks || [] };
+    return { type: 'NIGHT_TALLY', tally: room.nightTally || {}, games: room.nightGames || 0, lastWinner: room.lastWinner || null, hatTricks: room.hatTricks || [], afterHours: !!room.afterHours };
 }
 // The phone's Tonight page (Randy, Nov 30 2026: "something a pub crowd
 // might like"): the whole night's tally, everyone in it, since the TV's
@@ -5732,7 +5732,7 @@ export function nightTallyMessage(room) {
 // when the version (games finished tonight) moves. null until a game has
 // finished (the page stays hidden until then).
 export function nightBoardVersion(room) {
-    return room && room.nightGames ? String(room.nightGames) : null;
+    return room && room.nightGames ? `${room.afterHours ? 'after-' : ''}${room.nightGames}` : null;
 }
 export function nightBoardFor(room) {
     if (!room || !room.nightGames || !room.nightTally) return null;
@@ -5747,7 +5747,7 @@ export function nightBoardFor(room) {
             const t = room.teams && room.teams[id];
             return { id, points, name: t ? t.name : 'A team', avatar: t ? t.avatar : null };
         });
-    return { games: room.nightGames, players, teams };
+    return { games: room.nightGames, players, teams, afterHours: !!room.afterHours };
 }
 
 // One phone's place in tonight's tally (null when there isn't one).
@@ -5755,7 +5755,7 @@ export function nightTallyFor(room, playerName) {
     const tally = room && room.nightTally;
     if (!tally || !(playerName in tally)) return null;
     const ranked = Object.entries(tally).sort((a, b) => b[1] - a[1]);
-    return { points: tally[playerName], rank: ranked.findIndex(([n]) => n === playerName) + 1, of: ranked.length, games: room.nightGames || 0 };
+    return { points: tally[playerName], rank: ranked.findIndex(([n]) => n === playerName) + 1, of: ranked.length, games: room.nightGames || 0, afterHours: !!room.afterHours };
 }
 
 // ---------- Teams (Randy and his son, Nov 2026) ----------
@@ -5914,7 +5914,7 @@ function updateTeamScores(room) {
 // controls: leave, vote to end, start, play again, I'm back, teams).
 function markTeamAction(room, player, text) {
     if (!teamsScoreThisGame(room) || !player) return;
-    if (['LOBBY', 'GAME_OVER', 'VENUE_BREAK', 'CATEGORY_VOTE'].includes(room.gameState)) return;
+    if (['LOBBY', 'GAME_OVER', 'VENUE_BREAK', 'CATEGORY_VOTE', 'LINEUP_FINALE'].includes(room.gameState)) return;
     if (/^(LEAVE|START|PLAY_AGAIN|BACK|ENDVOTE|TEAMS?\b)/i.test(text)) return;
     player.teamActed = true;
 }
@@ -6114,6 +6114,12 @@ function resetRoomToLobby(roomCode) {
     if (room.lineupPlaying) {
         room.lineupPlaying = false;
         room.itineraryIndex = (room.itineraryIndex || 0) + 1;
+        // The lineup's last game: the night's official end (the finale),
+        // then after hours in the same room.
+        if (!lineupActive(room) && room.nightGames && !room.afterHours) {
+            startLineupFinale(roomCode);
+            return;
+        }
     }
 
     room.votes = emptyModeVotes(room);
@@ -6132,6 +6138,109 @@ function resetRoomToLobby(roomCode) {
     const seconds = lobbySecondsFor(room);
     startLobbyCountdown(roomCode, seconds);
     broadcastToRoom(roomCode, { type: 'LOBBY_TIMER_TICK', secondsLeft: `${seconds} s` });
+}
+
+// ---------- The night's finale and after hours (Randy, Nov 30 2026) ----------
+// A league would need a defined end of the evening, so the lineup is the
+// official night: its last game is the final whistle. The TV shows
+// "Tonight's winners" (the top 3 of the night's tally, frozen: the night's
+// result), and every phone asks "Keep playing?" for 30 seconds. Whoever taps
+// stays; whoever doesn't is moved out of the room (one tap on Rejoin brings
+// them back). That clears phones left in pockets without a re-scan (Randy
+// weighed a second room: a re-scan clears them too, but it's friction, and
+// someone would have to open it). Then the room carries on as after hours:
+// normal voting with a fresh tally, titled "After hours", which never counts
+// toward the night (nobody pads a league standing at 11 pm).
+const LINEUP_FINALE_SECONDS = 30; // Randy: 30s, and the finale holds for all of it
+function lineupFinaleMessage(room) {
+    const f = room.lineupFinale;
+    const tally = f.tally;
+    const players = Object.entries(tally).sort((a, b) => b[1] - a[1]).slice(0, 3)
+        .map(([name, points]) => ({ name, score: points, emoji: (room.players[name] && room.players[name].emoji) || null }));
+    const teams = Object.entries(f.teamTally || {}).sort((a, b) => b[1] - a[1]).slice(0, 3)
+        .map(([id, points]) => ({ name: room.teams && room.teams[id] ? room.teams[id].name : 'A team', emoji: room.teams && room.teams[id] ? room.teams[id].avatar : null, score: points }));
+    const venue = room.venue && (room.venue.name || room.venue.logoUrl)
+        ? { name: room.venue.name || null, logoUrl: room.venue.logoUrl || null, tagline: room.venue.tagline || null } : null;
+    return { type: 'LINEUP_FINALE', players, teams, venue, ...lineupFinaleTally(room) };
+}
+function lineupFinaleTally(room) {
+    const active = Object.values(room.players).filter(p => !p.left);
+    return { keptCount: active.filter(p => room.lineupFinale.kept.has(p.name)).length, totalPlayers: active.length, secondsLeft: room.lineupFinale.secondsLeft };
+}
+function startLineupFinale(roomCode) {
+    const room = activeRooms[roomCode];
+    if (!room) return;
+    room.gameState = 'LINEUP_FINALE';
+    room.lineupFinale = {
+        tally: { ...(room.nightTally || {}) },
+        teamTally: { ...(room.teamTally || {}) },
+        games: room.nightGames || 0,
+        kept: new Set(),
+        // Anyone who arrives during the finale came to play: they stay.
+        roster: new Set(Object.values(room.players).filter(p => !p.left).map(p => p.name)),
+        secondsLeft: LINEUP_FINALE_SECONDS
+    };
+    console.log(`[Lineup] Room ${roomCode}: the lineup is done. Tonight's winners, then after hours.`);
+    broadcastToRoom(roomCode, lineupFinaleMessage(room));
+    if (room.lobbyTimerInterval) { clearInterval(room.lobbyTimerInterval); room.lobbyTimerInterval = null; }
+    room.timerInterval = setInterval(() => {
+        const f = room.lineupFinale;
+        if (!f) return;
+        f.secondsLeft--;
+        room.gameSecondsLeft = f.secondsLeft;
+        if (f.secondsLeft > 0) broadcastToRoom(roomCode, { type: 'LINEUP_FINALE_UPDATE', ...lineupFinaleTally(room) });
+        else endLineupFinale(roomCode);
+    }, 1000);
+}
+function keepPlaying(roomCode, playerName) {
+    const room = activeRooms[roomCode];
+    if (!room || !room.lineupFinale) return `⚠️ Nothing to answer right now.`;
+    room.lineupFinale.kept.add(playerName);
+    broadcastToRoom(roomCode, { type: 'LINEUP_FINALE_UPDATE', ...lineupFinaleTally(room) });
+    return `You're in. More games in a moment.`;
+}
+function endLineupFinale(roomCode) {
+    const room = activeRooms[roomCode];
+    if (!room || !room.lineupFinale) return;
+    if (room.timerInterval) { clearInterval(room.timerInterval); room.timerInterval = null; }
+    const f = room.lineupFinale;
+    room.lineupFinale = null;
+    // The roll call: whoever didn't tap (and was here when it started) is
+    // moved out, exactly as if they'd tapped Leave Room.
+    Object.values(room.players).forEach(p => {
+        if (!p.left && f.roster.has(p.name) && !f.kept.has(p.name)) { p.left = true; p.requestedStart = false; }
+    });
+    // After hours: a fresh tally (the night's is the finale's, frozen).
+    room.afterHours = true;
+    room.nightTally = {};
+    room.nightGames = 0;
+    room.teamTally = {};
+    room.hatTricks = [];
+    room.winStreak = null;
+    broadcastToRoom(roomCode, nightTallyMessage(room));
+    broadcastTeams(roomCode);
+    const stayed = Object.values(room.players).filter(p => !p.left).length;
+    console.log(`[Lineup] Room ${roomCode}: after hours, ${stayed} stayed.`);
+    if (!stayed) {
+        // Nobody stayed: the night's over; the room closes like any empty room.
+        room.gameState = 'LOBBY';
+        if (room.emptyRoomTimeout) clearTimeout(room.emptyRoomTimeout);
+        room.emptyRoomTimeout = setTimeout(() => { room.emptyRoomTimeout = null; closeRoom(roomCode); }, ROOM_EMPTY_GRACE_MS);
+        broadcastToRoom(roomCode, { type: 'RETURN_TO_LOBBY' });
+        broadcastToRoom(roomCode, { type: 'LEADERBOARD_UPDATE', players: [] });
+        return;
+    }
+    resetRoomToLobby(roomCode);
+}
+export function lineupFinaleStatusFor(room, playerName) {
+    if (!room || !room.lineupFinale) return null;
+    const f = room.lineupFinale;
+    const ranked = Object.entries(f.tally).sort((a, b) => b[1] - a[1]);
+    const i = ranked.findIndex(([n]) => n === playerName);
+    return { kept: f.kept.has(playerName), rank: i >= 0 ? i + 1 : null, points: i >= 0 ? ranked[i][1] : null, of: ranked.length, games: f.games, ...lineupFinaleTally(room) };
+}
+export function lineupFinaleSnapshot(room) {
+    return room && room.lineupFinale ? lineupFinaleMessage(room) : null;
 }
 
 // The lobby's clock: between lineup games a short "Up next" beat; the first
@@ -7628,6 +7737,11 @@ function handleIncomingMessageInRoom(fromPhone, bodyText, explicitRoomCode, pres
     // Vote to end the game (see castEndGameVote).
     if (/^ENDVOTE( CANCEL)?$/i.test(cleanText)) {
         return castEndGameVote(associatedRoomCode, actingPlayerName, !/CANCEL/i.test(cleanText));
+    }
+
+    // The night's finale: "Keep playing" (see startLineupFinale).
+    if (cleanText.toUpperCase() === 'KEEP' && currentRoom.gameState === 'LINEUP_FINALE') {
+        return keepPlaying(associatedRoomCode, actingPlayerName);
     }
 
     // Venue break: "I'm back" (see runVenueBreak).
