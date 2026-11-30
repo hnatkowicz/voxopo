@@ -1383,6 +1383,17 @@ and forth until we both agree the idea is good **and** worth the effort. So:
 - **`on_the_spectrum_affirmative.sql` is live** (Randy ran it Nov 29).
   Randy kept the subject's average with a miss counting 0 ("Good call")
   and the winner's phone keeps its big avatar above the Champion card.
+- **Pinned (Randy, Nov 30: "I'm going to think on it"): region/topic
+  votes and bias.** The in-game vote (Country Monkey's region,
+  Trivi-yeah!'s topic) felt like "a breath of fresh air" in a lineup
+  night, but a bloc (a table of regulars, a big team) could steer every
+  game to its strength and skew the night tally. Claude's suggestion: **no
+  repeats tonight** (a region/topic once played is dimmed for the rest of
+  the night, the list resets when all are used, World Wide always
+  available), about an hour; open question whether it resets at the
+  finale. Considered and not suggested: a weighted draw, the venue picking
+  the region in the lineup, one vote per team. Pin Drop's map vote stays
+  as is (local maps favor locals on purpose).
 - **Pinned (Randy, Nov 28):** phone full screen (iPhones can't; Android
   could on Join) while Randy watches how it behaves. (The "pub night
   stream" became the lineup, built Nov 29.)
