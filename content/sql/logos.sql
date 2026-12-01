@@ -5,7 +5,7 @@
 -- spreadsheet and rebuild.
 --
 -- Replaces the WHOLE category with the spreadsheet's 195 live questions
--- (100: 66, 200: 45, 300: 51, 400: 33), inside a transaction. Safe to re-run.
+-- (100: 67, 200: 48, 300: 50, 400: 30), inside a transaction. Safe to re-run.
 -- ============================================================================
 
 -- The facts column (shown on the TV after the answer) is added the first
@@ -42,10 +42,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'Which company''s logo is this (lettering removed)?', '/iconic-logos/ups.webp',
         'UPS', ARRAY['FedEx', 'DHL', 'USPS', 'Amazon', 'Purolator', 'TNT'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'Which brand''s logo is this?', '/iconic-logos/under-armour.webp',
-        'Under Armour', ARRAY['Nike', 'Adidas', 'Puma', 'Reebok', 'Lululemon', 'Russell Athletic'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'What animal rears up on its hind legs in the Ferrari logo?', NULL,
@@ -204,10 +200,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'The Rolling Stones', ARRAY['The Beatles', 'The Who', 'Led Zeppelin', 'Aerosmith', 'Kiss', 'The Doors'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'Which band''s logo is this?', '/iconic-logos/nirvana.webp',
-        'Nirvana', ARRAY['Pearl Jam', 'Soundgarden', 'Foo Fighters', 'Green Day', 'Alice in Chains', 'Stone Temple Pilots'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'Freebie! Whose logo is this?', '/iconic-logos/coca-cola.webp',
         'Coca-Cola', ARRAY['Coca-Koala', 'Cocoa-Cola', 'Loca-Cola', 'Choco-Cola', 'Coca-Collie', 'Okra-Cola'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -282,8 +274,28 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'Freebie! Whose logo is this?', '/iconic-logos/american-airlines-old.webp',
         'American Airlines', ARRAY['Aardvark Airways', 'AAA Batteries', 'Alpaca Air', 'Awesome Airlines', 'Apple Air', 'Antelope Air'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
+        'Which tech brand''s logo is this?', '/iconic-logos/android.webp',
+        'Android', ARRAY['Linux', 'Chrome', 'Firefox', 'Windows Phone', 'BlackBerry', 'Ubuntu'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
+        'Which coffee and donut chain''s logo is this?', '/iconic-logos/dunkin.webp',
+        'Dunkin''', ARRAY['Starbucks', 'Tim Hortons', 'Krispy Kreme', 'Caribou Coffee', 'Dutch Bros', 'Peet''s Coffee'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
+        'Which restaurant chain''s logo is this?', '/iconic-logos/taco-bell.webp',
+        'Taco Bell', ARRAY['Del Taco', 'Chipotle', 'Qdoba', 'Taco John''s', 'Taco Cabana', 'El Pollo Loco'], 100, NULL);
 
 -- 200 points
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
+        'Which brand''s logo is this?', '/iconic-logos/under-armour.webp',
+        'Under Armour', ARRAY['Nike', 'Adidas', 'Puma', 'Reebok', 'Lululemon', 'Russell Athletic'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
+        'Which band''s logo is this?', '/iconic-logos/nirvana.webp',
+        'Nirvana', ARRAY['Pearl Jam', 'Soundgarden', 'Foo Fighters', 'Green Day', 'Alice in Chains', 'Stone Temple Pilots'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'This striped logo was used from 1977 to 1998 by which computer company?', '/iconic-logos/apple.webp',
@@ -292,10 +304,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'Which brand''s logo is this?', '/iconic-logos/adidas.webp',
         'Adidas', ARRAY['Puma', 'Reebok', 'Nike', 'Fila', 'Umbro', 'Asics'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'Which tech brand''s logo is this?', '/iconic-logos/android.webp',
-        'Android', ARRAY['Linux', 'Chrome', 'Firefox', 'Windows Phone', 'BlackBerry', 'Ubuntu'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'Which brand''s logo is this?', '/iconic-logos/polo.webp',
@@ -346,14 +354,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'An umbrella', ARRAY['A newspaper', 'A picnic basket', 'A sun hat', 'A shopping bag', 'A book', 'A watering can'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'The three points of the Mercedes-Benz star stand for engines used on land, at sea and where else?', NULL,
-        'In the air', ARRAY['In space', 'On rails', 'Underground', 'On ice', 'In the desert', 'In the mountains'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'What is the name of the roaring lion in the MGM film logo?', NULL,
-        'Leo', ARRAY['Rex', 'Max', 'Rory', 'King', 'Felix', 'Leonard'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'What does the bald, muscular Mr. Clean wear in one ear?', NULL,
         'An earring', ARRAY['A pencil', 'A feather', 'A flower', 'A hearing aid', 'An earbud', 'A cotton swab'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -400,14 +400,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'Which restaurant chain''s logo is this?', '/iconic-logos/chilis.webp',
         'Chili''s', ARRAY['Applebee''s', 'TGI Fridays', 'Outback Steakhouse', 'Red Robin', 'Ruby Tuesday', 'On the Border'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'Which coffee and donut chain''s logo is this?', '/iconic-logos/dunkin.webp',
-        'Dunkin''', ARRAY['Starbucks', 'Tim Hortons', 'Krispy Kreme', 'Caribou Coffee', 'Dutch Bros', 'Peet''s Coffee'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'Which restaurant chain''s logo is this?', '/iconic-logos/taco-bell.webp',
-        'Taco Bell', ARRAY['Del Taco', 'Chipotle', 'Qdoba', 'Taco John''s', 'Taco Cabana', 'El Pollo Loco'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'Which brand''s logo is this?', '/iconic-logos/norh-face.webp',
@@ -464,12 +456,40 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'Which band''s logo is this?', '/iconic-logos/van-halen.webp',
         'Van Halen', ARRAY['Def Leppard', 'Bon Jovi', 'Mötley Crüe', 'Aerosmith', 'Kiss', 'Guns N'' Roses'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
+        'Which brand''s logo is this?', '/iconic-logos/champion.webp',
+        'Champion', ARRAY['Fila', 'Starter', 'Russell Athletic', 'Hanes', 'Reebok', 'Columbia'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
+        'Which bank''s logo is this?', '/iconic-logos/bank-of-america.webp',
+        'Bank of America', ARRAY['Wells Fargo', 'Chase', 'Citibank', 'Capital One', 'U.S. Bank', 'PNC'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
+        'Which brand''s logo is this?', '/iconic-logos/fruit-loom.webp',
+        'Fruit of the Loom', ARRAY['Hanes', 'Jockey', 'Gildan', 'Sun-Maid', 'Welch''s', 'Del Monte'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
+        'Which brand''s logo is this?', '/iconic-logos/wells-fargo.webp',
+        'Wells Fargo', ARRAY['Bank of America', 'Chase', 'American Express', 'Coach', 'Citibank', 'U.S. Bank'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
+        'Which store''s logo is this?', '/iconic-logos/toys-r-us.webp',
+        'Toys "R" Us', ARRAY['KB Toys', 'FAO Schwarz', 'Build-A-Bear Workshop', 'Learning Express', 'Zany Brainy', 'Party City'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
+        'Which app''s logo is this?', '/iconic-logos/discord.webp',
+        'Discord', ARRAY['Slack', 'Twitch', 'Skype', 'Reddit', 'Telegram', 'WhatsApp'], 200, NULL);
 
 -- 300 points
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'Which brand''s logo is this?', '/iconic-logos/champion.webp',
-        'Champion', ARRAY['Fila', 'Starter', 'Russell Athletic', 'Hanes', 'Reebok', 'Columbia'], 300, NULL);
+        'The three points of the Mercedes-Benz star stand for engines used on land, at sea and where else?', NULL,
+        'In the air', ARRAY['In space', 'On rails', 'Underground', 'On ice', 'In the desert', 'In the mountains'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
+        'What is the name of the roaring lion in the MGM film logo?', NULL,
+        'Leo', ARRAY['Rex', 'Max', 'Rory', 'King', 'Felix', 'Leonard'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'Which brand''s logo is this (lettering removed)?', '/iconic-logos/tommy-hilfiger.webp',
@@ -484,14 +504,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Gucci', ARRAY['Fendi', 'Chanel', 'Louis Vuitton', 'Givenchy', 'Dior', 'Valentino'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'Which bank''s logo is this?', '/iconic-logos/bank-of-america.webp',
-        'Bank of America', ARRAY['Wells Fargo', 'Chase', 'Citibank', 'Capital One', 'U.S. Bank', 'PNC'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'Which brand''s logo is this?', '/iconic-logos/fruit-loom.webp',
-        'Fruit of the Loom', ARRAY['Hanes', 'Jockey', 'Gildan', 'Sun-Maid', 'Welch''s', 'Del Monte'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'Which brand''s logo is this?', '/iconic-logos/versace.webp',
         'Versace', ARRAY['Gucci', 'Fendi', 'Dolce & Gabbana', 'Bulgari', 'Armani', 'Valentino'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -504,14 +516,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Coach', ARRAY['Hermès', 'Wells Fargo', 'Michael Kors', 'Kate Spade', 'Tory Burch', 'Dooney & Bourke'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'Which brand''s logo is this?', '/iconic-logos/wells-fargo.webp',
-        'Wells Fargo', ARRAY['Bank of America', 'Chase', 'American Express', 'Coach', 'Citibank', 'U.S. Bank'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'Who designed the Nike swoosh in 1971, as a college student, for just $35?', NULL,
-        'Carolyn Davidson', ARRAY['Paula Scher', 'Saul Bass', 'Susan Kare', 'Massimo Vignelli', 'Herb Lubalin', 'Ivan Chermayeff'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'The Shell oil company''s logo is which kind of seashell?', NULL,
         'A scallop', ARRAY['A conch', 'A clam', 'A cowrie', 'A nautilus', 'A whelk', 'An oyster'], 300, 'Founder Marcus Samuel''s father had sold seashells and shell-covered boxes in London.');
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -522,14 +526,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'Volvo''s circle-with-an-arrow logo is the old chemists'' symbol for which metal?', NULL,
         'Iron', ARRAY['Copper', 'Tin', 'Lead', 'Silver', 'Gold', 'Zinc'], 300, '"Volvo" is Latin for "I roll."');
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'What is the official name of the giggling Pillsbury Doughboy?', NULL,
-        'Poppin'' Fresh', ARRAY['Doughy Dan', 'Biscuit Bob', 'Puffy Pete', 'Little Doughie', 'Crescent Charlie', 'Baker Benny'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'What is the Michelin Man''s official name?', NULL,
-        'Bibendum', ARRAY['Marcel', 'Gaston', 'Rollo', 'Pneumo', 'Blanchet', 'Michelot'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'What was the original name of the Monopoly man, the board game''s top-hatted mascot?', NULL,
@@ -596,10 +592,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Hardee''s', ARRAY['Sonic', 'Jack in the Box', 'Whataburger', 'Arby''s', 'Checkers', 'Krystal'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'Which store''s logo is this?', '/iconic-logos/toys-r-us.webp',
-        'Toys "R" Us', ARRAY['KB Toys', 'FAO Schwarz', 'Build-A-Bear Workshop', 'Learning Express', 'Zany Brainy', 'Party City'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'Which Adobe app''s icon is this?', '/iconic-logos/adobe-illustrator.webp',
         'Adobe Illustrator', ARRAY['Adobe Photoshop', 'Adobe InDesign', 'Adobe Premiere Pro', 'Adobe After Effects', 'Adobe Acrobat', 'Adobe Lightroom'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -610,10 +602,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'Which company''s logo is this?', '/iconic-logos/atari.webp',
         'Atari', ARRAY['Sega', 'Nintendo', 'Commodore', 'Coleco', 'Intellivision', 'Activision'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'Which app''s logo is this?', '/iconic-logos/discord.webp',
-        'Discord', ARRAY['Slack', 'Twitch', 'Skype', 'Reddit', 'Telegram', 'WhatsApp'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'Which game console''s logo is this?', '/iconic-logos/game-cube.webp',
@@ -670,16 +658,48 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'Which K-pop group''s logo is this?', '/iconic-logos/illit.webp',
         'ILLIT', ARRAY['NewJeans', 'LE SSERAFIM', 'IVE', 'aespa', 'BABYMONSTER', 'TWICE'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
+        'Which brand''s logo is this?', '/iconic-logos/victoria-secret.webp',
+        'Victoria''s Secret', ARRAY['Valentino', 'Versace', 'Vera Wang', 'Vanity Fair', 'La Senza', 'Aerie'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
+        'The dots on the Domino''s Pizza logo first stood for what?', NULL,
+        'Its first three stores', ARRAY['Its three founders', 'Its three pizza sizes', 'Its first three toppings', 'Its three crust styles', 'Its three delivery cars', 'The three cities it served'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
+        'Which restaurant chain''s logo is this?', '/iconic-logos/panera-bread.webp',
+        'Panera Bread', ARRAY['Corner Bakery', 'Au Bon Pain', 'Einstein Bros. Bagels', 'Cosi', 'Paris Baguette', 'Jason''s Deli'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
+        'In the late 1990s and 2000s, which store''s ads starred this smiley face?', '/iconic-logos/wal-mart-2.webp',
+        'Walmart', ARRAY['Kmart', 'Target', 'Sears', 'Kohl''s', 'Big Lots', 'Dollar General'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
+        'Which brand''s logo is this?', '/iconic-logos/columbia.webp',
+        'Columbia Sportswear', ARRAY['The North Face', 'Patagonia', 'L.L.Bean', 'Eddie Bauer', 'Marmot', 'REI'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
+        'This bell was the logo of which old telephone network?', '/iconic-logos/bell.webp',
+        'The Bell System', ARRAY['GTE', 'MCI', 'Sprint', 'Western Union', 'Verizon', 'Comcast'], 300, NULL);
 
 -- 400 points
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'Which brand''s logo is this?', '/iconic-logos/dolce-gabbana.webp',
-        'Dolce & Gabbana', ARRAY['Gucci', 'Diesel', 'Dsquared2', 'DKNY', 'Dior', 'Givenchy'], 400, NULL);
+        'Who designed the Nike swoosh in 1971, as a college student, for just $35?', NULL,
+        'Carolyn Davidson', ARRAY['Paula Scher', 'Saul Bass', 'Susan Kare', 'Massimo Vignelli', 'Herb Lubalin', 'Ivan Chermayeff'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'Which brand''s logo is this?', '/iconic-logos/victoria-secret.webp',
-        'Victoria''s Secret', ARRAY['Valentino', 'Versace', 'Vera Wang', 'Vanity Fair', 'La Senza', 'Aerie'], 400, NULL);
+        'What is the official name of the giggling Pillsbury Doughboy?', NULL,
+        'Poppin'' Fresh', ARRAY['Doughy Dan', 'Biscuit Bob', 'Puffy Pete', 'Little Doughie', 'Crescent Charlie', 'Baker Benny'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
+        'What is the Michelin Man''s official name?', NULL,
+        'Bibendum', ARRAY['Marcel', 'Gaston', 'Rollo', 'Pneumo', 'Blanchet', 'Michelot'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
+        'Which brand''s logo is this?', '/iconic-logos/dolce-gabbana.webp',
+        'Dolce & Gabbana', ARRAY['Gucci', 'Diesel', 'Dsquared2', 'DKNY', 'Dior', 'Givenchy'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'Which brand''s logo is this?', '/iconic-logos/famous-footwear.webp',
@@ -750,10 +770,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'A schoolboy', ARRAY['A newspaper cartoonist', 'A peanut farmer', 'The company''s founder', 'A circus clown', 'A Broadway actor', 'A famous painter'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'The dots on the Domino''s Pizza logo first stood for what?', NULL,
-        'Its first three stores', ARRAY['Its three founders', 'Its three pizza sizes', 'Its first three toppings', 'Its three crust styles', 'Its three delivery cars', 'The three cities it served'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'Which airline''s logo is this?', '/iconic-logos/air-france-old.webp',
         'Air France', ARRAY['KLM', 'Lufthansa', 'British Airways', 'Alitalia', 'Iberia', 'Swiss'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -774,24 +790,8 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Oldsmobile', ARRAY['Pontiac', 'Buick', 'Plymouth', 'Mercury', 'Saturn', 'Studebaker'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'Which restaurant chain''s logo is this?', '/iconic-logos/panera-bread.webp',
-        'Panera Bread', ARRAY['Corner Bakery', 'Au Bon Pain', 'Einstein Bros. Bagels', 'Cosi', 'Paris Baguette', 'Jason''s Deli'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'Which discount store''s logo is this?', '/iconic-logos/ollies.webp',
         'Ollie''s Bargain Outlet', ARRAY['Big Lots', 'Dollar General', 'Five Below', 'Tuesday Morning', 'Ocean State Job Lot', 'Christmas Tree Shops'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'In the late 1990s and 2000s, which store''s ads starred this smiley face?', '/iconic-logos/wal-mart-2.webp',
-        'Walmart', ARRAY['Kmart', 'Target', 'Sears', 'Kohl''s', 'Big Lots', 'Dollar General'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'Which brand''s logo is this?', '/iconic-logos/columbia.webp',
-        'Columbia Sportswear', ARRAY['The North Face', 'Patagonia', 'L.L.Bean', 'Eddie Bauer', 'Marmot', 'REI'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
-        'This bell was the logo of which old telephone network?', '/iconic-logos/bell.webp',
-        'The Bell System', ARRAY['GTE', 'MCI', 'Sprint', 'Western Union', 'Verizon', 'Comcast'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LOGOS', 'ORIGINAL', NULL,
         'Which programming language''s logo is this?', '/iconic-logos/java.webp',
