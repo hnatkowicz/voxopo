@@ -15642,10 +15642,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Necessary', ARRAY['Necesary', 'Neccessary', 'Neccesary', 'Necessery'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (apart)', NULL,
-        'Separate', ARRAY['Seperate', 'Separete', 'Seprate', 'Separrate'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (for sure)', NULL,
         'Definitely', ARRAY['Definately', 'Definitly', 'Defenitely', 'Definatly'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -15670,10 +15666,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Beautiful', ARRAY['Beatiful', 'Beautifull', 'Beutiful', 'Beautyful'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (strange)', NULL,
-        'Weird', ARRAY['Wierd', 'Weerd', 'Wiered', 'Weard'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (the day after today)', NULL,
         'Tomorrow', ARRAY['Tommorow', 'Tomorow', 'Tommorrow', 'Tomorroe'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -15694,10 +15686,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Government', ARRAY['Goverment', 'Govermint', 'Governmant', 'Guvernment'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (the days on a page)', NULL,
-        'Calendar', ARRAY['Calender', 'Calandar', 'Calander', 'Callendar'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (where you live)', NULL,
         'Address', ARRAY['Adress', 'Addres', 'Adddress', 'Adres'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -15706,24 +15694,8 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Across', ARRAY['Accross', 'Acros', 'Acrross', 'Accros'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (a company)', NULL,
-        'Business', ARRAY['Buisness', 'Busness', 'Bussiness', 'Businness'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (something unexpected)', NULL,
         'Surprise', ARRAY['Suprise', 'Surprize', 'Surprice', 'Serprise'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (honestly)', NULL,
-        'Truly', ARRAY['Truely', 'Trully', 'Truley', 'Trooly'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (a disagreement)', NULL,
-        'Argument', ARRAY['Arguement', 'Argumint', 'Arguemint', 'Argumant'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (the rules of a language)', NULL,
-        'Grammar', ARRAY['Grammer', 'Gramar', 'Grammor', 'Gramer'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (most likely)', NULL,
@@ -15734,20 +15706,8 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Different', ARRAY['Diffrent', 'Diferent', 'Differant', 'Diffirent'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (a place to eat out)', NULL,
-        'Restaurant', ARRAY['Restaraunt', 'Resturant', 'Restaurent', 'Restraunt'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (how a letter often ends)', NULL,
         'Sincerely', ARRAY['Sincerly', 'Sincerley', 'Sinserely', 'Sincerelly'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (to vanish)', NULL,
-        'Disappear', ARRAY['Dissapear', 'Disapear', 'Dissappear', 'Disappeer'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (it''s in your mouth)', NULL,
-        'Tongue', ARRAY['Tounge', 'Tonge', 'Tung', 'Tonuge'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (land with water all around)', NULL,
@@ -15814,14 +15774,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Febuary', ARRAY['Tuesday', 'Saturday', 'January', 'Thursday'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which of these kitchen words is misspelled?', NULL,
-        'Refridgerator', ARRAY['Microwave', 'Dishwasher', 'Toaster', 'Blender'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which of these pet words is misspelled?', NULL,
-        'Tortise', ARRAY['Hamster', 'Parakeet', 'Rabbit', 'Guinea pig'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which of these body words is misspelled?', NULL,
         'Stomache', ARRAY['Shoulder', 'Muscle', 'Eyebrow', 'Knuckle'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -15844,6 +15796,14 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which of these family words is misspelled?', NULL,
         'Neice', ARRAY['Nephew', 'Cousin', 'Grandmother', 'Daughter'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which of these vegetable words is misspelled?', NULL,
+        'Potatoe', ARRAY['Cabbage', 'Lettuce', 'Spinach', 'Cauliflower'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which of these job words is misspelled?', NULL,
+        'Plummer', ARRAY['Electrician', 'Carpenter', 'Mechanic', 'Pharmacist'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Fill in the blank: bi_ycle', NULL,
@@ -15884,6 +15844,14 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Fill in the blank: ch__f', NULL,
         'ie', ARRAY['ei', 'ee', 'ea'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Fill in the blank: ba__oon', NULL,
+        'll', ARRAY['l', 'le', 'ul'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Fill in the blank: vani__a', NULL,
+        'll', ARRAY['l', 'le', 'lla'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
         'Which is spelled correctly? (a part of something)', NULL,
@@ -15944,10 +15912,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
         'Which is spelled correctly? (the morning meal)', NULL,
         'Breakfast', ARRAY['Brekfast', 'Breakfeast', 'Breckfast'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
-        'Which is spelled correctly? (the flash in a thunderstorm)', NULL,
-        'Lightning', ARRAY['Litening', 'Lightnin', 'Lightnning'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
         'Which is spelled correctly? (with each other)', NULL,
@@ -16036,8 +16000,84 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
         'Fill in the blank: doct_r', NULL,
         'o', ARRAY['e', 'u', 'a'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
+        'Which is spelled correctly? (at last)', NULL,
+        'Finally', ARRAY['Finaly', 'Finnaly', 'Finnally'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
+        'Which of these office words is misspelled?', NULL,
+        'Stapeler', ARRAY['Envelope', 'Folder', 'Paperclip', 'Printer'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
+        'Which of these health words is misspelled?', NULL,
+        'Vitamen', ARRAY['Protein', 'Exercise', 'Calorie', 'Muscle'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
+        'Which of these Thanksgiving words is misspelled?', NULL,
+        'Cranbery', ARRAY['Turkey', 'Pilgrim', 'Stuffing', 'Pumpkin'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
+        'Which of these camping words is misspelled?', NULL,
+        'Lanturn', ARRAY['Tent', 'Campfire', 'Compass', 'Flashlight'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
+        'Fill in the blank: a_cident', NULL,
+        'c', ARRAY['s', 'k', 'x'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
+        'Fill in the blank: mys_ery', NULL,
+        't', ARRAY['s', 'th', 'd'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
+        'Fill in the blank: bal_nce', NULL,
+        'a', ARRAY['e', 'i', 'o'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
+        'Fill in the blank: dang_rous', NULL,
+        'e', ARRAY['o', 'u', 'a'], 100, NULL);
 
 -- 200 points
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (apart)', NULL,
+        'Separate', ARRAY['Seperate', 'Separete', 'Seprate', 'Separrate'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (strange)', NULL,
+        'Weird', ARRAY['Wierd', 'Weerd', 'Wiered', 'Weard'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (the days on a page)', NULL,
+        'Calendar', ARRAY['Calender', 'Calandar', 'Calander', 'Callendar'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (a company)', NULL,
+        'Business', ARRAY['Buisness', 'Busness', 'Bussiness', 'Businness'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (honestly)', NULL,
+        'Truly', ARRAY['Truely', 'Trully', 'Truley', 'Trooly'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (a disagreement)', NULL,
+        'Argument', ARRAY['Arguement', 'Argumint', 'Arguemint', 'Argumant'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (the rules of a language)', NULL,
+        'Grammar', ARRAY['Grammer', 'Gramar', 'Grammor', 'Gramer'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (a place to eat out)', NULL,
+        'Restaurant', ARRAY['Restaraunt', 'Resturant', 'Restaurent', 'Restraunt'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (to vanish)', NULL,
+        'Disappear', ARRAY['Dissapear', 'Disapear', 'Dissappear', 'Disappeer'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (it''s in your mouth)', NULL,
+        'Tongue', ARRAY['Tounge', 'Tonge', 'Tung', 'Tonuge'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (to make someone blush)', NULL,
@@ -16048,10 +16088,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Occasionally', ARRAY['Occasionaly', 'Ocassionally', 'Occassionally', 'Ocasionally'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (to make room for)', NULL,
-        'Accommodate', ARRAY['Acommodate', 'Accomodate', 'Acomodate', 'Accommadate'], 200, 'It''s big enough to accommodate two c''s and two m''s, a handy way to remember it.');
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (happened)', NULL,
         'Occurred', ARRAY['Occured', 'Ocurred', 'Occurd', 'Ocured'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -16060,20 +16096,8 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Rhythm', ARRAY['Rythm', 'Rhythym', 'Rhythem', 'Rythym'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (a special right)', NULL,
-        'Privilege', ARRAY['Privelege', 'Priviledge', 'Privilage', 'Privelige'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (to suggest)', NULL,
         'Recommend', ARRAY['Reccommend', 'Recomend', 'Reccomend', 'Recommmend'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (upkeep)', NULL,
-        'Maintenance', ARRAY['Maintainance', 'Maintenence', 'Maintanance', 'Maintenanse'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (how a word is said)', NULL,
-        'Pronunciation', ARRAY['Pronounciation', 'Pronunciaton', 'Pronunsiation', 'Pronounsiation'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (on your own)', NULL,
@@ -16100,14 +16124,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Immediately', ARRAY['Immediatly', 'Imediately', 'Immediatley', 'Immedietly'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (easy to see)', NULL,
-        'Noticeable', ARRAY['Noticable', 'Noticible', 'Notecable', 'Noticeible'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (out in the open)', NULL,
-        'Publicly', ARRAY['Publically', 'Publicaly', 'Publiclly', 'Publicley'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (a timetable)', NULL,
         'Schedule', ARRAY['Schedual', 'Scedule', 'Schedjule', 'Shedule'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -16122,10 +16138,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (how hot or cold)', NULL,
         'Temperature', ARRAY['Temperture', 'Tempature', 'Temprature', 'Temperatur'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (a temperature scale)', NULL,
-        'Fahrenheit', ARRAY['Farenheit', 'Fahrenhiet', 'Farenheight', 'Fahrenheight'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (a promise you keep)', NULL,
@@ -16168,10 +16180,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Successful', ARRAY['Succesful', 'Successfull', 'Sucessful', 'Succesfull'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (a doorway)', NULL,
-        'Threshold', ARRAY['Threshhold', 'Threshould', 'Thresold', 'Treshold'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (after eleventh)', NULL,
         'Twelfth', ARRAY['Twelth', 'Twelveth', 'Twelf', 'Twelfeth'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -16212,10 +16220,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Desperate', ARRAY['Desparate', 'Desperite', 'Despirate', 'Desprate'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (a tough choice)', NULL,
-        'Dilemma', ARRAY['Dilemna', 'Dillema', 'Dilema', 'Dillemma'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (gear)', NULL,
         'Equipment', ARRAY['Equiptment', 'Equipmint', 'Equippment', 'Equpment'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -16248,12 +16252,32 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Millionaire', ARRAY['Millionnaire', 'Millionare', 'Milionaire', 'Millionaier'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which of these music words is misspelled?', NULL,
-        'Orchastra', ARRAY['Symphony', 'Trumpet', 'Clarinet', 'Saxophone'], 200, NULL);
+        'Which is spelled correctly? (proof you paid)', NULL,
+        'Receipt', ARRAY['Reciept', 'Receit', 'Recipt', 'Resceipt'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which of these vegetable words is misspelled?', NULL,
-        'Potatoe', ARRAY['Cabbage', 'Lettuce', 'Spinach', 'Cauliflower'], 200, NULL);
+        'Which is spelled correctly? (cat and hat do it)', NULL,
+        'Rhyme', ARRAY['Rhym', 'Ryme', 'Rhymme', 'Ryhme'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (a river and a state)', NULL,
+        'Mississippi', ARRAY['Missisippi', 'Mississipi', 'Missisipi', 'Misssissippi'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (long, thin pasta)', NULL,
+        'Spaghetti', ARRAY['Spagetti', 'Spaghettti', 'Spahgetti', 'Spagheti'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which of these kitchen words is misspelled?', NULL,
+        'Refridgerator', ARRAY['Microwave', 'Dishwasher', 'Toaster', 'Blender'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which of these pet words is misspelled?', NULL,
+        'Tortise', ARRAY['Hamster', 'Parakeet', 'Rabbit', 'Guinea pig'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which of these music words is misspelled?', NULL,
+        'Orchastra', ARRAY['Symphony', 'Trumpet', 'Clarinet', 'Saxophone'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which of these geography words is misspelled?', NULL,
@@ -16280,16 +16304,8 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Souvenier', ARRAY['Itinerary', 'Luggage', 'Passport', 'Tourist'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which of these job words is misspelled?', NULL,
-        'Plummer', ARRAY['Electrician', 'Carpenter', 'Mechanic', 'Pharmacist'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which of these animal words is misspelled?', NULL,
         'Rhinocerous', ARRAY['Hippopotamus', 'Crocodile', 'Chimpanzee', 'Kangaroo'], 200, '"Rhinoceros" is Greek for "nose horn."');
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Fill in the blank: ba__oon', NULL,
-        'll', ARRAY['l', 'le', 'ul'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Fill in the blank: colle_e', NULL,
@@ -16328,12 +16344,16 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'a', ARRAY['e', 'i', 'u'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Fill in the blank: vani__a', NULL,
-        'll', ARRAY['l', 'le', 'lla'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Fill in the blank: car__r', NULL,
         'ee', ARRAY['ea', 'ie', 'e'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Fill in the blank: courag_ous', NULL,
+        'e', ARRAY['i', 'a', 'o'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
+        'Which is spelled correctly? (the flash in a thunderstorm)', NULL,
+        'Lightning', ARRAY['Litening', 'Lightnin', 'Lightnning'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
         'Which is spelled correctly? (to succeed at a goal)', NULL,
@@ -16354,10 +16374,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
         'Which is spelled correctly? (well known to you)', NULL,
         'Familiar', ARRAY['Familier', 'Famillar', 'Fimiliar'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
-        'Which is spelled correctly? (at last)', NULL,
-        'Finally', ARRAY['Finaly', 'Finnaly', 'Finnally'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
         'Which is spelled correctly? (completely worn out)', NULL,
@@ -16392,44 +16408,12 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Mosqueto', ARRAY['Cricket', 'Hornet', 'Termite', 'Caterpillar'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
-        'Which of these office words is misspelled?', NULL,
-        'Stapeler', ARRAY['Envelope', 'Folder', 'Paperclip', 'Printer'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
-        'Which of these health words is misspelled?', NULL,
-        'Vitamen', ARRAY['Protein', 'Exercise', 'Calorie', 'Muscle'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
-        'Which of these Thanksgiving words is misspelled?', NULL,
-        'Cranbery', ARRAY['Turkey', 'Pilgrim', 'Stuffing', 'Pumpkin'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
         'Which of these car words is misspelled?', NULL,
         'Windsheild', ARRAY['Engine', 'Bumper', 'Mirror', 'Headlight'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
-        'Which of these camping words is misspelled?', NULL,
-        'Lanturn', ARRAY['Tent', 'Campfire', 'Compass', 'Flashlight'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
-        'Fill in the blank: a_cident', NULL,
-        'c', ARRAY['s', 'k', 'x'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
-        'Fill in the blank: mys_ery', NULL,
-        't', ARRAY['s', 'th', 'd'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
-        'Fill in the blank: bal_nce', NULL,
-        'a', ARRAY['e', 'i', 'o'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
         'Fill in the blank: cal_ulator', NULL,
         'c', ARRAY['k', 'cc', 's'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
-        'Fill in the blank: dang_rous', NULL,
-        'e', ARRAY['o', 'u', 'a'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
         'Fill in the blank: guar_ian', NULL,
@@ -16438,8 +16422,60 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
         'Fill in the blank: ty_ical', NULL,
         'p', ARRAY['pp', 'b', 'ph'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
+        'Which of these state words is misspelled?', NULL,
+        'Illinios', ARRAY['Kentucky', 'Nebraska', 'Oregon', 'Delaware'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
+        'Which of these reptile words is misspelled?', NULL,
+        'Allegator', ARRAY['Lizard', 'Iguana', 'Gecko', 'Python'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
+        'Which of these storm words is misspelled?', NULL,
+        'Huricane', ARRAY['Blizzard', 'Thunder', 'Cyclone', 'Drizzle'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
+        'Fill in the blank: dor_itory', NULL,
+        'm', ARRAY['n', 'mm', 'rm'], 200, NULL);
 
 -- 300 points
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (to make room for)', NULL,
+        'Accommodate', ARRAY['Acommodate', 'Accomodate', 'Acomodate', 'Accommadate'], 300, 'It''s big enough to accommodate two c''s and two m''s, a handy way to remember it.');
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (a special right)', NULL,
+        'Privilege', ARRAY['Privelege', 'Priviledge', 'Privilage', 'Privelige'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (upkeep)', NULL,
+        'Maintenance', ARRAY['Maintainance', 'Maintenence', 'Maintanance', 'Maintenanse'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (how a word is said)', NULL,
+        'Pronunciation', ARRAY['Pronounciation', 'Pronunciaton', 'Pronunsiation', 'Pronounsiation'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (easy to see)', NULL,
+        'Noticeable', ARRAY['Noticable', 'Noticible', 'Notecable', 'Noticeible'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (out in the open)', NULL,
+        'Publicly', ARRAY['Publically', 'Publicaly', 'Publiclly', 'Publicley'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (a temperature scale)', NULL,
+        'Fahrenheit', ARRAY['Farenheit', 'Fahrenhiet', 'Farenheight', 'Fahrenheight'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (a doorway)', NULL,
+        'Threshold', ARRAY['Threshhold', 'Threshould', 'Thresold', 'Treshold'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (a tough choice)', NULL,
+        'Dilemma', ARRAY['Dilemna', 'Dillema', 'Dilema', 'Dillemma'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (a thousand years)', NULL,
@@ -16462,16 +16498,8 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Hierarchy', ARRAY['Heirarchy', 'Hierachy', 'Hierarchey', 'Hirearchy'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (a kind of glowing light)', NULL,
-        'Fluorescent', ARRAY['Flourescent', 'Florescent', 'Fluorescant', 'Fluoresent'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (a skillful move)', NULL,
         'Maneuver', ARRAY['Manuever', 'Manuver', 'Manouver', 'Maneaver'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (a go-between)', NULL,
-        'Liaison', ARRAY['Liason', 'Liasion', 'Liaisan', 'Laison'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (someone you know a little)', NULL,
@@ -16498,14 +16526,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Handkerchief', ARRAY['Handkercheif', 'Hankerchief', 'Handkerchif', 'Handkershief'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (can''t do without it)', NULL,
-        'Indispensable', ARRAY['Indispensible', 'Indespensable', 'Indispensibel', 'Indispensabel'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (to vaccinate)', NULL,
-        'Inoculate', ARRAY['Innoculate', 'Inocculate', 'Innocculate', 'Inoculat'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (too good to pass up)', NULL,
         'Irresistible', ARRAY['Irresistable', 'Iresistible', 'Irrisistible', 'Irresistibel'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -16526,24 +16546,12 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Occurrence', ARRAY['Occurence', 'Ocurrence', 'Occurrance', 'Ocurrance'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (a hobby)', NULL,
-        'Pastime', ARRAY['Passtime', 'Pasttime', 'Pastimme', 'Pastyme'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (sticking with it)', NULL,
         'Perseverance', ARRAY['Perseverence', 'Perserverance', 'Persevereance', 'Perseveranse'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (someone who writes plays)', NULL,
         'Playwright', ARRAY['Playwrite', 'Playright', 'Plawright', 'Playwrigt'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (proof you paid)', NULL,
-        'Receipt', ARRAY['Reciept', 'Receit', 'Recipt', 'Resceipt'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (cat and hat do it)', NULL,
-        'Rhyme', ARRAY['Rhym', 'Ryme', 'Rhymme', 'Ryhme'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (surrounding a castle)', NULL,
@@ -16568,10 +16576,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (the Bay State)', NULL,
         'Massachusetts', ARRAY['Massachusets', 'Massachussetts', 'Massachussets', 'Masachusetts'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (a river and a state)', NULL,
-        'Mississippi', ARRAY['Missisippi', 'Mississipi', 'Missisipi', 'Misssissippi'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (an Ohio city)', NULL,
@@ -16606,14 +16610,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Silhouette', ARRAY['Silhouete', 'Silouette', 'Silhoutte', 'Sillhouette'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (red tape)', NULL,
-        'Bureaucracy', ARRAY['Beaurocracy', 'Bureacracy', 'Bureaucrasy', 'Buraucracy'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (long, thin pasta)', NULL,
-        'Spaghetti', ARRAY['Spagetti', 'Spaghettti', 'Spahgetti', 'Spagheti'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (a promise it will work)', NULL,
         'Guarantee', ARRAY['Garantee', 'Guarentee', 'Gaurantee', 'Guarrantee'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -16624,6 +16620,18 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (to pull back, like a tide)', NULL,
         'Recede', ARRAY['Receede', 'Receed', 'Reacede', 'Resede'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (you play it with mallets)', NULL,
+        'Xylophone', ARRAY['Zylophone', 'Xylaphone', 'Xylophon', 'Xilophone'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (a fancy boat)', NULL,
+        'Yacht', ARRAY['Yatch', 'Yaht', 'Yahct', 'Yachte'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (matching halves)', NULL,
+        'Symmetry', ARRAY['Symetry', 'Symmetery', 'Simmetry', 'Symmettry'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which of these dinosaur words is misspelled?', NULL,
@@ -16670,6 +16678,10 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Armadilo', ARRAY['Platypus', 'Chameleon', 'Porcupine', 'Iguana'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which of these medical words is misspelled?', NULL,
+        'Diabeties', ARRAY['Bronchitis', 'Arthritis', 'Laryngitis', 'Tonsillitis'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Fill in the blank: burgl_r', NULL,
         'a', ARRAY['e', 'o', 'u'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -16684,10 +16696,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Fill in the blank: sci__ors', NULL,
         'ss', ARRAY['s', 'z', 'sz'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Fill in the blank: courag_ous', NULL,
-        'e', ARRAY['i', 'a', 'o'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Fill in the blank: defend_nt', NULL,
@@ -16762,16 +16770,8 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Supposedly', ARRAY['Supposidly', 'Suposedly', 'Supposedley'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
-        'Which of these state words is misspelled?', NULL,
-        'Illinios', ARRAY['Kentucky', 'Nebraska', 'Oregon', 'Delaware'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
         'Which of these European country words is misspelled?', NULL,
         'Lichtenstein', ARRAY['Belgium', 'Ireland', 'Hungary', 'Denmark'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
-        'Which of these reptile words is misspelled?', NULL,
-        'Allegator', ARRAY['Lizard', 'Iguana', 'Gecko', 'Python'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
         'Which of these dentist words is misspelled?', NULL,
@@ -16798,10 +16798,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Attourney', ARRAY['Verdict', 'Witness', 'Judge', 'Jury'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
-        'Which of these storm words is misspelled?', NULL,
-        'Huricane', ARRAY['Blizzard', 'Thunder', 'Cyclone', 'Drizzle'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
         'Fill in the blank: acco_plish', NULL,
         'm', ARRAY['mm', 'n', 'mn'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -16812,10 +16808,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
         'Fill in the blank: kin_ergarten', NULL,
         'd', ARRAY['t', 'dd', 'n'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
-        'Fill in the blank: dor_itory', NULL,
-        'm', ARRAY['n', 'mm', 'rm'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
         'Fill in the blank: manag_able', NULL,
@@ -16840,8 +16832,40 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
         'Fill in the blank: extr_ordinary', NULL,
         'a', ARRAY['e', 'o', 'i'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
+        'Which of these German food words is misspelled?', NULL,
+        'Sourkraut', ARRAY['Pretzel', 'Bratwurst', 'Strudel', 'Schnitzel'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
+        'Fill in the blank: gr_ffiti', NULL,
+        'a', ARRAY['i', 'e', 'o'], 300, NULL);
 
 -- 400 points
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (a kind of glowing light)', NULL,
+        'Fluorescent', ARRAY['Flourescent', 'Florescent', 'Fluorescant', 'Fluoresent'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (a go-between)', NULL,
+        'Liaison', ARRAY['Liason', 'Liasion', 'Liaisan', 'Laison'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (can''t do without it)', NULL,
+        'Indispensable', ARRAY['Indispensible', 'Indespensable', 'Indispensibel', 'Indispensabel'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (to vaccinate)', NULL,
+        'Inoculate', ARRAY['Innoculate', 'Inocculate', 'Innocculate', 'Inoculat'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (a hobby)', NULL,
+        'Pastime', ARRAY['Passtime', 'Pasttime', 'Pastimme', 'Pastyme'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
+        'Which is spelled correctly? (red tape)', NULL,
+        'Bureaucracy', ARRAY['Beaurocracy', 'Bureacracy', 'Bureaucrasy', 'Buraucracy'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (up to no good)', NULL,
@@ -16952,14 +16976,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Vacillate', ARRAY['Vaccilate', 'Vacilate', 'Vaccillate', 'Vacilliate'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (you play it with mallets)', NULL,
-        'Xylophone', ARRAY['Zylophone', 'Xylaphone', 'Xylophon', 'Xilophone'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (a fancy boat)', NULL,
-        'Yacht', ARRAY['Yatch', 'Yaht', 'Yahct', 'Yachte'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (a hired driver)', NULL,
         'Chauffeur', ARRAY['Chauffer', 'Chaufeur', 'Chauffuer', 'Shofer'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -16988,10 +17004,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Succinct', ARRAY['Succint', 'Sucinct', 'Succinkt', 'Suckinct'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which is spelled correctly? (matching halves)', NULL,
-        'Symmetry', ARRAY['Symetry', 'Symmetery', 'Simmetry', 'Symmettry'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which is spelled correctly? (a tangy sauce)', NULL,
         'Worcestershire', ARRAY['Worchestershire', 'Worcestshire', 'Worchestshire', 'Worcestorshire'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -17018,10 +17030,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which of these French words is misspelled?', NULL,
         'Boquet', ARRAY['Croissant', 'Plateau', 'Ballet', 'Beige'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
-        'Which of these medical words is misspelled?', NULL,
-        'Diabeties', ARRAY['Bronchitis', 'Arthritis', 'Laryngitis', 'Tonsillitis'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'ORIGINAL', NULL,
         'Which of these Italian food words is misspelled?', NULL,
@@ -17144,10 +17152,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Zealous', ARRAY['Zelous', 'Zealious', 'Zealus'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
-        'Which of these German food words is misspelled?', NULL,
-        'Sourkraut', ARRAY['Pretzel', 'Bratwurst', 'Strudel', 'Schnitzel'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
         'Which of these Italian music words is misspelled?', NULL,
         'Cresendo', ARRAY['Allegro', 'Soprano', 'Piccolo', 'Vibrato'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -17226,10 +17230,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
         'Fill in the blank: ap_cryphal', NULL,
         'o', ARRAY['a', 'e', 'i'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
-        'Fill in the blank: gr_ffiti', NULL,
-        'a', ARRAY['i', 'e', 'o'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'SPELLBOUND', 'SPELLBOUND_BATCH_2', NULL,
         'Fill in the blank: rh_barb', NULL,
