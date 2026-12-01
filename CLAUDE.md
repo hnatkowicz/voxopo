@@ -1396,7 +1396,7 @@ and forth until we both agree the idea is good **and** worth the effort. So:
   Randy: "we're not good at identifying art... over time we might learn
   something"; most paintings already had one), Logo My Eggo (22) and
   The Great State of... (44; a capital sits at one tier as text or on
-  the map); Randy ran their SQL the morning of Dec 2. Still to
+  the map); their SQL is live (Randy ran it Dec 2, all five counts right). Still to
   go: Wish You Were Here (its difficulty lives in `landmarks_source.py`
   and is shared with Pin Drop and Country Monkey -- better judged from
   game stats once they've built up) and the niche four. Then more Letter
