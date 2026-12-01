@@ -1391,9 +1391,24 @@ and forth until we both agree the idea is good **and** worth the effort. So:
   300 on the universe's age), then Word Nerd and Geography (Nov 25: 40
   and 47 moves), then Cell Mates (Nov 25: 26 moves, plus 120 new), then Pop
   Quiz and Extra Lives (Nov 25: 64 and 49 moves, plus 80 new each, to
-  200). Still to go: College Athletics, the picture sets (Brush
-  With Greatness, The Great State of..., Wish You Were Here, Logo My
-  Eggo), Spellbound and the niche four. Then more Letter Rip phrases.
+  200). Then (Dec 1-2) College Athletics (18 moves), Spellbound (56),
+  Brush With Greatness (18, plus two "Which painting is this?" tiles --
+  Randy: "we're not good at identifying art... over time we might learn
+  something"; most paintings already had one), Logo My Eggo (22) and
+  The Great State of... (44; a capital sits at one tier as text or on
+  the map). **Run in Neon (Randy):** `content/sql/` college_athletics,
+  spellbound, art_gallery, logos, great_state (tested locally). Still to
+  go: Wish You Were Here (its difficulty lives in `landmarks_source.py`
+  and is shared with Pin Drop and Country Monkey -- better judged from
+  game stats once they've built up) and the niche four. Then more Letter
+  Rip phrases.
+- **Spring Grove Pin Drop map** (Randy, Dec 2: the family's been
+  begging; a "guess where I was" photo game from their town, P. Joseph
+  Raab Park in the south to the Thomasville flea market / Morning Sun
+  Marketplace in the north): the Overpass query is
+  `content/maps/spring-grove-query.txt` (a generous box; it also pulls
+  both places by name so the 4:3 frame can be cropped from them).
+  Waiting on Randy's export.
 - **Category depth: done** (Nov 22). Every general category is at 200
   and built to the benchmarks. Next content ideas are Randy's call (more
   Letter Rip phrases is the standing top need).
@@ -1465,8 +1480,8 @@ and forth until we both agree the idea is good **and** worth the effort. So:
 - **Pinned (Randy, Nov 28):** phone full screen (iPhones can't; Android
   could on Join) while Randy watches how it behaves. (The "pub night
   stream" became the lineup, built Nov 29.)
-- **Run in Neon (Randy): `game_stats.sql`** (Dec 1; the stats start
-  counting once it's run). `access_codes_itinerary.sql` is live.
+- **`game_stats.sql` is live** (Randy ran it Dec 1), and so is
+  `access_codes_itinerary.sql`.
 - **Hanover's first family game (Nov 28): "WOW! The family loved it."**
   The line got used more at 25%. **Tomorrow's agenda (agreed Nov 28):**
   (1) **the Pin Drop pin editor** -- built Nov 28 (see Local Pin Drop
