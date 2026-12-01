@@ -231,10 +231,107 @@ SELECT COUNT(*) FROM letter_rip_puzzles;
     return out.join('\n');
 }
 
+// ---------------------------------------------------------------------------
+// Medium Rare (Randy, Dec 2026: "right and rare"). One sheet,
+// content/medium_rare.csv: difficulty (1-3), topic, question, right (5
+// answers, separated by |), wrong (3, separated by |), added, retired,
+// notes. Builds content/sql/medium_rare.sql, which replaces every question.
+// The writing rules (Randy, Dec 2026: "I don't want to start fights"):
+// facts that won't change, wrong answers that stay wrong forever (another
+// artist's real album, never a made-up title), and finished things only
+// ("the six stars of Friends", never "who's on the show now").
+export const MEDIUM_RARE_FILE = 'medium_rare.csv';
+const MR_COLUMNS = ['difficulty', 'topic', 'question', 'right', 'wrong', 'added', 'retired', 'notes'];
+const MR_RIGHT = 5, MR_WRONG = 3;
+// Eight buttons in two columns on a 360px phone, and two columns on the TV.
+const MR_MAX_ANSWER = 24, MR_MAX_QUESTION = 90;
+const MR_GAME = { 1: 4, 2: 4, 3: 4 }; // a game: 4 easy, 4 medium, 4 hard
+
+export function checkMediumRare(file, rows) {
+    const problems = [], warnings = [];
+    const [header, ...body] = rows;
+    const missing = MR_COLUMNS.filter(c => !header.map(h => h.trim().toLowerCase()).includes(c));
+    if (missing.length) return { problems: [`${file}: missing columns: ${missing.join(', ')}`], warnings, questions: [] };
+    const col = Object.fromEntries(header.map((h, i) => [h.trim().toLowerCase(), i]));
+    const get = (r, c) => (r[col[c]] || '').trim();
+    const list = v => v.split('|').map(a => a.trim().replace(/\s+/g, ' ')).filter(Boolean);
+    const norm = a => a.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const questions = [], seen = new Map();
+    body.forEach((r, i) => {
+        const line = i + 2;
+        const where = `${file} row ${line}`;
+        const difficulty = Number(get(r, 'difficulty'));
+        const topic = get(r, 'topic');
+        const question = get(r, 'question').replace(/\s+/g, ' ');
+        const right = list(get(r, 'right')), wrong = list(get(r, 'wrong'));
+        if (![1, 2, 3].includes(difficulty)) problems.push(`${where}: difficulty must be 1, 2 or 3`);
+        if (!topic) problems.push(`${where}: no topic`);
+        if (!question) { problems.push(`${where}: no question`); return; }
+        if (question.length > MR_MAX_QUESTION) problems.push(`${where}: the question is ${question.length} characters; ${MR_MAX_QUESTION} at most`);
+        if (right.length !== MR_RIGHT) problems.push(`${where}: needs exactly ${MR_RIGHT} right answers (has ${right.length}); separate them with |`);
+        if (wrong.length !== MR_WRONG) problems.push(`${where}: needs exactly ${MR_WRONG} wrong answers (has ${wrong.length}); separate them with |`);
+        const all = [...right, ...wrong];
+        all.forEach(a => { if (a.length > MR_MAX_ANSWER) problems.push(`${where}: "${a}" is ${a.length} characters; ${MR_MAX_ANSWER} at most fits a phone button`); });
+        const dup = all.find((a, k) => all.findIndex(b => norm(b) === norm(a)) !== k);
+        if (dup) problems.push(`${where}: "${dup}" is listed twice`);
+        // A question never gives away one of its own answers.
+        const qn = ' ' + question.toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ';
+        all.forEach(a => { const an = a.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); if (an.length > 3 && qn.includes(` ${an} `)) problems.push(`${where}: the question contains the answer "${a}"`); });
+        const key = norm(question);
+        if (seen.has(key)) problems.push(`${where}: the same question is already on row ${seen.get(key)}`);
+        seen.set(key, line);
+        if (isRetired(get(r, 'retired'))) return;
+        questions.push({ difficulty, topic, question, right, wrong });
+    });
+    for (const [d, n] of Object.entries(MR_GAME)) {
+        const have = questions.filter(q => q.difficulty === Number(d)).length;
+        if (have < n) problems.push(`${file}: a game needs at least ${n} live questions at difficulty ${d} (has ${have})`);
+    }
+    return { problems, warnings, questions };
+}
+
+export function mediumRareSql(file, questions) {
+    const arr = a => `ARRAY[${a.map(sq).join(', ')}]`;
+    const counts = [1, 2, 3].map(d => `${d}: ${questions.filter(q => q.difficulty === d).length}`).join(', ');
+    const out = [`-- ============================================================================
+-- content/sql/medium_rare.sql -- GENERATED, don't edit by hand.
+-- Made by content/build.mjs from content/${file}, the master copy of Medium
+-- Rare's questions. To change a question, change the spreadsheet and rebuild.
+--
+-- Replaces EVERY Medium Rare question with the spreadsheet's ${questions.length} live ones
+-- (difficulty ${counts}), inside a transaction. Creates the table if
+-- needed. Safe to re-run. Touches nothing else.
+-- ============================================================================
+
+BEGIN;
+
+CREATE TABLE IF NOT EXISTS medium_rare_questions (
+    id             SERIAL PRIMARY KEY,
+    difficulty     INT  NOT NULL,
+    topic          TEXT NOT NULL,
+    question       TEXT NOT NULL UNIQUE,
+    right_answers  TEXT[] NOT NULL,
+    wrong_answers  TEXT[] NOT NULL
+);
+
+DELETE FROM medium_rare_questions;
+`];
+    questions.forEach(q => {
+        out.push(`INSERT INTO medium_rare_questions (difficulty, topic, question, right_answers, wrong_answers) VALUES (${q.difficulty}, ${sq(q.topic)}, ${sq(q.question)}, ${arr(q.right)}, ${arr(q.wrong)});`);
+    });
+    out.push(`
+COMMIT;
+
+-- Check: should return ${questions.length}.
+SELECT COUNT(*) FROM medium_rare_questions;
+`);
+    return out.join('\n');
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
     // Not Thinking Pants sheets: Letter Rip has its own check above, and Pin
     // Drop's city list is read by content/pin_drop_source.py.
-    const NOT_CATEGORIES = new Set([LETTER_RIP_FILE, 'pin_drop_cities.csv']);
+    const NOT_CATEGORIES = new Set([LETTER_RIP_FILE, MEDIUM_RARE_FILE, 'pin_drop_cities.csv']);
     const files = fs.readdirSync(DIR).filter(f => f.endsWith('.csv') && !NOT_CATEGORIES.has(f)).sort();
     let failed = false;
     if (fs.existsSync(path.join(DIR, LETTER_RIP_FILE))) {
@@ -248,6 +345,19 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
             fs.mkdirSync(path.join(DIR, 'sql'), { recursive: true });
             fs.writeFileSync(path.join(DIR, 'sql', 'letter_rip.sql'), letterRipSql(LETTER_RIP_FILE, puzzles, counts));
             console.log(`${LETTER_RIP_FILE}: ${puzzles.length} live puzzles in ${counts.size} categories -> content/sql/letter_rip.sql`);
+        }
+    }
+    if (fs.existsSync(path.join(DIR, MEDIUM_RARE_FILE))) {
+        const { problems, warnings, questions } = checkMediumRare(MEDIUM_RARE_FILE, parseCsv(fs.readFileSync(path.join(DIR, MEDIUM_RARE_FILE), 'utf8')));
+        warnings.forEach(w => console.log(`  note: ${w}`));
+        if (problems.length) {
+            failed = true;
+            problems.forEach(p => console.log(`  PROBLEM: ${p}`));
+            console.log(`${MEDIUM_RARE_FILE}: NOT built -- fix the problems above.`);
+        } else {
+            fs.mkdirSync(path.join(DIR, 'sql'), { recursive: true });
+            fs.writeFileSync(path.join(DIR, 'sql', 'medium_rare.sql'), mediumRareSql(MEDIUM_RARE_FILE, questions));
+            console.log(`${MEDIUM_RARE_FILE}: ${questions.length} live questions -> content/sql/medium_rare.sql`);
         }
     }
     for (const file of files) {

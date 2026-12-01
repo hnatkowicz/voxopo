@@ -629,14 +629,44 @@ the emoji as a fallback until a file exists.
 
 Mode keys are used in room votes and in `gameEngine.js`:
 
-- **Game length: 16 rounds for every quick quiz mode** (Randy, Nov 29
-  2026: "a clean rule to govern all"; four at each difficulty, enough to
-  build a wagerable score, short enough to try other modes, and Play Again
-  is there for more): Trivi-yeah! (4 per tier), Country Monkey, Flag Me
-  Down (6 easy, 5 medium, 5 hard -- three difficulties don't split 16
-  evenly) and Pin Drop (world 5/6/5 with a landmark photo every third
-  round; local maps 4 per difficulty, and a local map needs 16 places to
-  be offered). Profiler keeps its 12 rounds (Randy: no change there).
+- **Game length: 12 rounds for every quick quiz mode** (Randy, Nov 29
+  2026: "a clean rule to govern all"; it was 16 for two days, then Dec 1:
+  "I was wrong about 16 being the perfect number... 12 is the right
+  number" -- he'd been chasing more Pin Drop photos, and 16 made the quick
+  modes feel "LOOONG"; don't move it again without him): Trivi-yeah! (3
+  per tier), Country Monkey, Flag Me Down (4 easy, 4 medium, 4 hard),
+  Medium Rare (4/4/4) and Pin Drop (world 4/4/4 with a landmark photo
+  every third round; local maps 3 per difficulty, and a local map needs 12
+  places to be offered). Profiler plays 12 too.
+- **MEDIUM_RARE** (Medium Rare, no hyphen; built Dec 1 2026; Randy:
+  "Social meets trivia?! Lovely"): right, and rare. A question with many
+  right answers ("Name a country that borders Germany") shows **8 answers,
+  5 right and 3 wrong** (Randy chose 8 over 10 or 12: it reads on the TV
+  and a phone, and three good traps a question keeps the writing honest),
+  and everyone taps one, locked in. **Scoring: the rarer, the riskier.**
+  A right answer is worth 1,000 split among everyone who picked it; a
+  wrong answer costs -1,000 split the same way (Randy: "I like punishing
+  wrong answers. It keeps us honest. If you want to just play trivia, we
+  have Trivi-yeah!"); no answer scores 0; scores can go below zero. A
+  30s backstop, and the round ends 1s after everyone has picked (Randy).
+  The reveal (8s): the wrong ones dim with a red edge, the right ones show
+  who picked them and their points, and a lone find gets a gold line
+  ("Only Bea found Kumquat"). 12 rounds, 4 per difficulty, unseen
+  questions first (`room.mediumRareSeen`, room memory only so far). The
+  lobby offers it once every difficulty has 4 questions
+  (`src/services/mediumRare.js`). **Content:** `content/medium_rare.csv`
+  (difficulty, topic, question, right and wrong separated by `|`, added,
+  retired, notes), checked by `content/build.mjs` (exactly 5 and 3,
+  answers up to 24 characters, no answer in its question) into
+  `content/sql/medium_rare.sql` (its own table). **Writing rules**
+  (Randy: "I don't want to start fights"): facts that won't change; wrong
+  answers that stay wrong forever (another artist's real album -- the
+  Gorillaz question's traps are Damon Albarn's Blur and solo albums --
+  never a made-up title); finished things only ("the six stars of
+  Friends"); no water borders or contested records. Titles, names and cast
+  lists are facts (no album art, photos of people or lyrics). Later: map
+  rounds from the maps already drawn. Bylined "Right, and rare, pays most";
+  no icon yet (🥩 until `public/modes/mode-medium-rare.svg` exists).
 - **TRIVI_YEAH** (Trivi-yeah!): **pick a topic, 12 questions** (Randy,
   Nov 2026: "the module that started it all" had been lost; revived, with
   the house set folded in). The topics are the Thinking Pants categories
@@ -1383,19 +1413,21 @@ and forth until we both agree the idea is good **and** worth the effort. So:
 - **`on_the_spectrum_affirmative.sql` is live** (Randy ran it Nov 29).
   Randy kept the subject's average with a miss counting 0 ("Good call")
   and the winner's phone keeps its big avatar above the Champion card.
-- **Pinned (Randy, Dec 1 2026): back to 12 rounds.** "I was wrong about
-  16 being the perfect number... 12 is the right number" -- he wanted more
-  Pin Drop photos, and 16 made the quick modes feel "LOOONG". Do it with
-  the next engine change: Trivi-yeah! 3 per tier, Country Monkey 12, Flag
-  Me Down 4/4/4, Pin Drop world 12 (a landmark every third round), local
-  maps 3 per difficulty (a map needs 12 places), plus the how-to, /info
-  and byline copy. Profiler already plays 12.
+- **Medium Rare is built (Dec 1)**, with its first 20 questions for Randy
+  to check (tone, traps; ILLIT and Gorillaz are in). **Run in Neon
+  (Randy), once he's happy with them:** `content/sql/medium_rare.sql`
+  (makes the table; the lobby shows Medium Rare from then on). Then 80
+  more to reach 100 (a third pop culture, a third geography and history,
+  a third everything else), then Letter Rip phrases before it grows
+  further. Back to 12 rounds is done (same update).
 - **Paused indefinitely (Randy, Dec 1): the room-called bingo** (a shared
   board on the TV, secret goals on phones, the room's most-picked square
   is called). Bring it up if Randy is hankering for a new mode; test it
-  on paper first. **Next modes being designed:** Medium Rare (right and
-  rare: score more the fewer picked your right answer) and a betting
-  mode (working title "Put Your Money"; a shared pot on trivia answers).
+  on paper first. **Parked: the betting mode** ("Put Your Money" / "Hold
+  or Fold": a shared pot on Thinking Pants questions, a stack that grows
+  with winnings, half-stack cap, carry-over jackpots, a free chip for the
+  busted, two-stage raise or fold). Randy: "repackaging Thinking Pants...
+  I'm indifferent".
 - **Pinned (Randy, Nov 30: "I'm going to think on it"): region/topic
   votes and bias.** The in-game vote (Country Monkey's region,
   Trivi-yeah!'s topic) felt like "a breath of fresh air" in a lineup

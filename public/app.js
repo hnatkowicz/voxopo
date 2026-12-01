@@ -102,6 +102,7 @@ if (btnSubmitSpectate) {
         let roomAllowedModes = null;
         // A night's lineup (Nov 29 2026): { modes, index, playing, next, done }.
         let roomLineup = null;
+        let mediumRareKey = null;
         // After the lineup's finale the rail's tally is "After hours".
         let afterHours = false;
         // body.tv-lobby drives the pub lobby look (banner + big QR code); every
@@ -943,6 +944,24 @@ if (btnSubmitSpectate) {
                     if (Number(data.secondsLeft) === 3) playAudioTrack('answer-warning-sound');
                 }
 
+                // ---------- Medium Rare ----------
+                if (data.type === 'MEDIUM_RARE_STATE') {
+                    // A new question clears the rail's "picked" dots.
+                    const key = `${data.round}-${data.mrPhase}`;
+                    if (data.mrPhase === 'PICK' && !data.pickedCount && mediumRareKey !== key) {
+                        playerAnswerStatus = {};
+                        updateLeaderboardUI(cachedPlayersSnapshot);
+                    }
+                    mediumRareKey = key;
+                    renderMediumRareTV(data);
+                    if (data.mrPhase === 'PICK') setClock(data.secondsLeft);
+                    else setClock('');
+                }
+                if (data.type === 'MEDIUM_RARE_TICK') {
+                    setClock(data.secondsLeft);
+                    if (Number(data.secondsLeft) === 3) playAudioTrack('answer-warning-sound');
+                }
+
                 // ---------- Pin Drop ----------
                 if (data.type === 'PIN_DROP_STATE') renderPinDropTV(data);
                 if (data.type === 'PIN_DROP_TICK') {
@@ -1109,7 +1128,7 @@ if (btnSubmitSpectate) {
         // ROOM_VENUE first, and a mid-game join's STATE_CATCH_UP follows.
         // Country Monkey and Trivi-yeah! too (Nov 2026): their region/deck
         // vote and their questions.
-        const TP_LAYOUT_ON = new Set(['ROOM_CLOSED', 'ROOM_VENUE', 'RETURN_TO_LOBBY', 'TRANSITION_TO_CATEGORY_VOTE', 'TRIVIA_TOPIC_CHOSEN', 'TRANSITION_TO_QUESTION', 'FLAG_ME_DOWN_ROUND', 'PROFILER_QUESTION', 'EMPOSSDURR_ROUND_START', 'ON_THE_SPECTRUM_ROUND_START', 'LETTER_RIP_STATE', 'DOUBLE_TAKE_STATE', 'PIN_DROP_STATE', 'GAME_OVER', 'LINEUP_FINALE']);
+        const TP_LAYOUT_ON = new Set(['ROOM_CLOSED', 'ROOM_VENUE', 'RETURN_TO_LOBBY', 'TRANSITION_TO_CATEGORY_VOTE', 'TRIVIA_TOPIC_CHOSEN', 'TRANSITION_TO_QUESTION', 'FLAG_ME_DOWN_ROUND', 'PROFILER_QUESTION', 'EMPOSSDURR_ROUND_START', 'ON_THE_SPECTRUM_ROUND_START', 'LETTER_RIP_STATE', 'DOUBLE_TAKE_STATE', 'PIN_DROP_STATE', 'MEDIUM_RARE_STATE', 'GAME_OVER', 'LINEUP_FINALE']);
         // Every screen uses the new layout now (Nov 2026); kept for any
         // future screen that isn't ready for it.
         const TP_LAYOUT_OFF = new Set([]);
@@ -1117,7 +1136,7 @@ if (btnSubmitSpectate) {
             let on = null;
             if (data.type === 'TRANSITION_TO_TRIVI_YEAH_II' || /^TRIVI_YEAH_II_(?!FINAL_)/.test(data.type) || TP_LAYOUT_ON.has(data.type)) on = true;
             else if (TP_LAYOUT_OFF.has(data.type)) on = false;
-            else if (data.type === 'STATE_CATCH_UP') on = ['TRIVI_YEAH_II_ROUND', 'CATEGORY_VOTE', 'TRIVIA_TOPIC_SPLASH', 'GAME_ROUND', 'ROUND_REVEAL', 'FLAG_ME_DOWN_ROUND', 'PROFILER_ROUND', 'EMPOSSDURR_ROUND', 'ON_THE_SPECTRUM_ROUND', 'LETTER_RIP_ROUND', 'DOUBLE_TAKE_ROUND', 'PIN_DROP_ROUND'].includes(data.gameState);
+            else if (data.type === 'STATE_CATCH_UP') on = ['TRIVI_YEAH_II_ROUND', 'CATEGORY_VOTE', 'TRIVIA_TOPIC_SPLASH', 'GAME_ROUND', 'ROUND_REVEAL', 'FLAG_ME_DOWN_ROUND', 'PROFILER_ROUND', 'EMPOSSDURR_ROUND', 'ON_THE_SPECTRUM_ROUND', 'LETTER_RIP_ROUND', 'DOUBLE_TAKE_ROUND', 'PIN_DROP_ROUND', 'MEDIUM_RARE_ROUND'].includes(data.gameState);
             if (on === null || on === document.body.classList.contains('tp-layout')) return;
             document.body.classList.toggle('tp-layout', on);
             railMoves = {};
@@ -2196,6 +2215,34 @@ function letterRipFreshKeys(data) {
     const fresh = new Set([...showing].filter(i => !letterRipShown.keys.has(i)));
     letterRipShown.keys = showing;
     return fresh;
+}
+
+// Medium Rare (Dec 2026): the question and its eight answers; at the reveal
+// the wrong ones drop back (red only on the edge: green and red mean right
+// and wrong), the right ones show who found them and what each was worth,
+// and a lone find gets its moment ("Only Bea found Kumquat").
+function renderMediumRareTV(data) {
+    const panel = document.getElementById('active-content-stage');
+    currentGamePhase = 'MEDIUM_RARE';
+    setStatusMessage('');
+    const reveal = data.mrPhase === 'REVEAL';
+    const answers = data.choices.map(c => {
+        if (!reveal) return `<div class="tp-ans mr-ans"><span>${escapeHtml(c.text)}</span></div>`;
+        const pts = c.points ? `<span class="mr-pts">${c.points > 0 ? '+' : ''}${c.points.toLocaleString('en-US')}</span>` : '';
+        const who = (c.pickers || []).slice(0, 6).map(p => `<span class="mr-who">${avatarHtml(p.emoji, 1)}</span>`).join('')
+            + ((c.pickers || []).length > 6 ? `<span class="mr-more">+${c.pickers.length - 6}</span>` : '');
+        return `<div class="tp-ans mr-ans ${c.right ? 'mr-right' : 'mr-wrong'}${c.count ? '' : ' mr-none'}">
+            <span class="mr-text">${escapeHtml(c.text)}</span><span class="mr-who-row">${who}</span>${pts}</div>`;
+    }).join('');
+    const lone = reveal && data.loneFinds && data.loneFinds.length
+        ? `<div class="mr-lone">${data.loneFinds.slice(0, 2).map(f => `Only ${escapeHtml(f.name)} found ${escapeHtml(f.text)}`).join(' &middot; ')}</div>`
+        : `<div class="mr-lone"></div>`;
+    panel.innerHTML = tpStage('mr-stage', `
+        <div class="tp-eyebrow">${escapeHtml(data.topic)} &middot; ${data.round} / ${data.total}</div>
+        ${tpQuestion(escapeHtml(data.question))}
+        <div class="tp-answers mr-answers">${answers}</div>
+        ${lone}
+    `);
 }
 
 function renderLetterRipTV(data) {

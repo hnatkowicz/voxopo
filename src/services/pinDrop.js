@@ -4,7 +4,7 @@
 // only loads the places and says whether there are enough to play.
 import pool from '../config/database.js';
 
-export const PIN_DROP_MIN_PLACES = 16; // a game's worth (16 rounds since Nov 29 2026)
+export const PIN_DROP_MIN_PLACES = 12; // a game's worth (12 rounds, Dec 1 2026)
 
 // Every active place, on every map. map_key, radius_miles and prompt come
 // with pin_drop_local.sql (local maps, Nov 27 2026); before it runs, every

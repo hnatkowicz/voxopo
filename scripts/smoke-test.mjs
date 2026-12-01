@@ -112,6 +112,7 @@ const ROOMS = [
     { mode: 'COUNTRY_MONKEY', code: 'SMOKE-PUB', label: 'COUNTRY_MONKEY (pub, tally)' },
     { mode: 'FLAG_ME_DOWN', code: 'SMOKE-HOME' },
     { mode: 'LETTER_RIP', code: 'SMOKE-HOME' },
+    { mode: 'MEDIUM_RARE', code: 'SMOKE-HOME' },
     { mode: 'DOUBLE_TAKE', code: 'SMOKE-DT' },
     { mode: 'PIN_DROP', code: 'SMOKE-HOME' },
     { mode: 'EMPOSSDURR', code: 'SMOKE-HOME' },
@@ -201,8 +202,9 @@ const wrongLetter = right => (right === 'A' ? 'B' : 'A');
 const act = (room, code, name, text) => { try { return handleIncomingMessage(name, text, code); } catch (e) { problems.push(`bot ${name} "${text}": ${e.stack}`); } };
 
 function sigOf(room) {
+    const mr = room.mediumRare;
     const ty2 = room.triviYeahII, lr = room.letterRip, pf = room.profiler, ed = room.empossdurr, ots = room.onTheSpectrum, fmd = room.flagMeDown, fw = room.finalWager, dt = room.doubleTake, pd = room.pinDrop;
-    return [pd && pd.index, pd && pd.phase, dt && dt.index, dt && dt.phase, dt && dt.spots && dt.spots.filter(s => s.by).length, room.gameState, room.currentQuestionIndex, ty2 && ty2.phase, ty2 && ty2.activeCellIndex, ty2 && ty2.round,
+    return [mr && mr.index, mr && mr.phase, pd && pd.index, pd && pd.phase, dt && dt.index, dt && dt.phase, dt && dt.spots && dt.spots.filter(s => s.by).length, room.gameState, room.currentQuestionIndex, ty2 && ty2.phase, ty2 && ty2.activeCellIndex, ty2 && ty2.round,
         lr && lr.index, lr && lr.round, lr && lr.phase, pf && pf.round, pf && pf.phase, ed && ed.currentRound, ed && ed.phase, ed && ed.secretWord,
         ots && ots.phase, ots && ots.namedPlayerName, fmd && fmd.phase, fmd && fmd.stage, fmd && fmd.index, fw && fw.phase].join('|');
 }
@@ -299,6 +301,20 @@ function drive(r) {
         // One bot locks in at each clue stage, so every stage is scored.
         const n = live[fmd.stage % live.length];
         if (n && !(n in fmd.lockIns)) act(room, code, n, `FLAGLOCK ${'ABCD'[(fmd.stage + fmd.index) % 4]}`);
+    }
+
+    // Medium Rare: Ace finds a right answer alone, Bea and Cy share one
+    // (or Cy falls for a trap on odd rounds), and Di picks only on even
+    // rounds, so both endings run (everyone in, and the clock).
+    const mrs = room.mediumRare;
+    if (room.gameState === 'MEDIUM_RARE_ROUND' && mrs && mrs.phase === 'PICK' && waited && !r.acted) {
+        r.acted = true;
+        const rights = mrs.choices.map((c, i) => c.right ? i : -1).filter(i => i >= 0);
+        const wrongs = mrs.choices.map((c, i) => c.right ? -1 : i).filter(i => i >= 0);
+        if (live.includes('Ace')) act(room, code, 'Ace', `MRPICK ${rights[0]}`);
+        if (live.includes('Bea')) act(room, code, 'Bea', `MRPICK ${rights[1]}`);
+        if (live.includes('Cy')) act(room, code, 'Cy', `MRPICK ${mrs.index % 2 ? wrongs[0] : rights[1]}`);
+        if (live.includes('Di') && mrs.index % 2 === 0) act(room, code, 'Di', `MRPICK ${wrongs[0]}`);
     }
 
     // Letter Rip and the Spotlight

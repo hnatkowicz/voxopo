@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { listPhotoPairs, doubleTakeReadyCount } from './doubleTake.js';
 import { loadPinDropPlaces, pinDropReadyCount, PIN_DROP_MIN_PLACES } from './pinDrop.js';
+import { loadMediumRareQuestions, mediumRareReady, MEDIUM_RARE_TIERS } from './mediumRare.js';
 import { milesBetween } from './pinMap.js';
 import { pinDropMap, PIN_DROP_MAPS } from './localMaps.js';
 
@@ -187,7 +188,7 @@ export function clearAllRoomTimers(roomCode) {
 
 // Every votable game mode. The display side (names, blurbs, icons) lives in
 // public/modes.js -- keep the keys in step when adding a mode.
-export const GAME_MODE_KEYS = ['TRIVI_YEAH', 'TRIVI_YEAH_II', 'COUNTRY_MONKEY', 'FLAG_ME_DOWN', 'LETTER_RIP', 'PIN_DROP', 'DOUBLE_TAKE', 'EMPOSSDURR', 'ON_THE_SPECTRUM', 'PROFILER'];
+export const GAME_MODE_KEYS = ['TRIVI_YEAH', 'TRIVI_YEAH_II', 'COUNTRY_MONKEY', 'FLAG_ME_DOWN', 'MEDIUM_RARE', 'LETTER_RIP', 'PIN_DROP', 'DOUBLE_TAKE', 'EMPOSSDURR', 'ON_THE_SPECTRUM', 'PROFILER'];
 // A venue's access code can limit which modes its rooms offer (a pub shows
 // only a few) -- the vote tally only ever has those keys, so a vote for any
 // other mode simply never counts.
@@ -208,6 +209,7 @@ export function allowedModesFor(room) {
     // and Pin Drop once its places are in the database.
     const offered = GAME_MODE_KEYS.filter(key =>
         (key !== 'DOUBLE_TAKE' || doubleTakeReadyCount() > 0) &&
+        (key !== 'MEDIUM_RARE' || mediumRareReady()) &&
         (key !== 'PIN_DROP' || pinDropReadyCount() >= PIN_DROP_MIN_PLACES));
     const venue = room && room.venue;
     const ticked = venue && venue.allowedModes && venue.allowedModes.length ? venue.allowedModes : null;
@@ -605,6 +607,7 @@ const LINEUP_DEFAULT_BREAK_MINUTES = 10; // a ticked break when the code's break
 function lineupPlayable(mode) {
     return GAME_MODE_KEYS.includes(mode)
         && (mode !== 'DOUBLE_TAKE' || doubleTakeReadyCount() > 0)
+        && (mode !== 'MEDIUM_RARE' || mediumRareReady())
         && (mode !== 'PIN_DROP' || pinDropReadyCount() >= PIN_DROP_MIN_PLACES);
 }
 // Steps past any game that can't be played tonight.
@@ -710,6 +713,15 @@ function startGameForMode(roomCode, winningModule) {
         startProfilerGame(roomCode).catch(error => {
             console.error(`❌ [Profiler] Failed to start Room ${roomCode}:`, error.message);
             broadcastContentUnavailable(roomCode, 'Profiler', error);
+            resetRoomToLobby(roomCode);
+        });
+        return;
+    }
+
+    if (winningModule === 'MEDIUM_RARE') {
+        startMediumRareGame(roomCode).catch(error => {
+            console.error(`❌ [Medium Rare] Failed to start Room ${roomCode}:`, error.message);
+            broadcastContentUnavailable(roomCode, 'Medium Rare', error);
             resetRoomToLobby(roomCode);
         });
         return;
@@ -1088,17 +1100,18 @@ function buildHouseTriviaBank(room, shuffledRows) {
 // brain on it. Topics are the Thinking Pants categories (the venue's house
 // set first), so it grows whenever a category does. The phones vote from a
 // list; the TV shows only the topics someone picked, then the winner big.
-// 16 questions, four from each tier, easy to hard; no finale (Randy: a
+// 12 questions, three from each tier, easy to hard; no finale (Randy: a
 // quick round -- Thinking Pants owns the big finish).
 const TRIVIA_SURPRISE_KEY = 'SURPRISE';
 const TRIVIA_TOPIC_PICK_SECONDS = 40; // was 20 (Randy, Nov 28 2026: "We need more time"); it still closes 2s after everyone has picked
 const TRIVIA_ALL_PICKED_MS = 2000; // a beat once everyone has picked, to change their mind
 const TRIVIA_TOPIC_SPLASH_MS = 3000; // "Up next: Science & Nature"
-// x 4 tiers = 16 questions. Was 3 (12 questions, Randy, Nov 2026: "Twelve,
-// please"); 16 since Nov 29 2026, the one round count for every quick quiz
-// mode (Randy: four at each difficulty, enough to build a wagerable score,
-// short enough to try other modes; Play Again is there for more).
-const TRIVIA_PER_TIER = 4;
+// x 4 tiers = 12 questions, the one round count for every quick quiz mode.
+// History: 12 (Randy, Nov 2026: "Twelve, please"), then 16 on Nov 29 2026,
+// then back to 12 on Dec 1 (Randy: "I was wrong about 16 being the perfect
+// number... 12 is the right number" -- 16 made the quick modes feel
+// "LOOONG"). Don't move it again without him.
+const TRIVIA_PER_TIER = 3;
 
 export function isHouseTopic(room) {
     const houseSet = room && room.venue && room.venue.houseSet;
@@ -1193,11 +1206,12 @@ function buildTopicTriviaBank(room, shuffledRows) {
 // landmark photos (Randy, Oct 2026: "20 questions with a similar ratio"):
 // maps stay the backbone, a second landmark slot, a third flag and water.
 // The game's length is simply the sum of this mix.
-// Back to maps only, 16 a game (Randy, Nov 29 2026: "Family wanted a
-// certain thing, and I messed it up with 'upgrades'"; 16 is the one round
-// count for the quick quiz modes). Flags, water and landmarks still live in
-// Thinking Pants; the Final Wager is a map or a body of water.
-const COUNTRY_MONKEY_MIX = { COUNTRY: 16 };
+// Back to maps only (Randy, Nov 29 2026: "Family wanted a certain thing,
+// and I messed it up with 'upgrades'"), 12 a game, the quick quiz modes'
+// round count (16 for two days; Randy, Dec 1: 12 "is the right number").
+// Flags, water and landmarks still live in Thinking Pants; the Final Wager
+// is a map or a body of water.
+const COUNTRY_MONKEY_MIX = { COUNTRY: 12 };
 const COUNTRY_MONKEY_FINAL_WAGER_TYPES = ['COUNTRY', 'WATER'];
 const COUNTRY_MONKEY_TYPE_LABELS = { COUNTRY: 'Maps', FLAG: 'Flags', LANDMARK: 'Landmarks', WATER: 'Water' };
 const countryMonkeyType = row => ['FLAG', 'LANDMARK', 'WATER'].includes(row.subcategory) ? row.subcategory : 'COUNTRY';
@@ -3876,6 +3890,185 @@ export function letterRipStatusFor(room, playerName) {
 }
 
 // ==========================================
+// MEDIUM RARE (Randy, Dec 2026): right, and rare
+// ==========================================
+// "Name a country that borders Germany": eight answers on the TV and every
+// phone, five right and three wrong, and everyone taps one at once. A right
+// answer is worth 1,000 points split among everyone who picked it, so the
+// one only you knew pays the most. A wrong answer costs the same way (-1,000
+// split among its pickers): the rarer, the riskier (Randy: "I like punishing
+// wrong answers. It keeps us honest. If you want to just play trivia, we
+// have Trivi-yeah!"). Falling for a trap with half the room costs a little;
+// falling alone costs a lot. No answer scores 0. Scores can go below zero,
+// like a Thinking Pants Doubler. 12 rounds, 4 easy, 4 medium, 4 hard.
+// 8 answers (5 right, 3 wrong), not 12: it reads on the TV and a phone, and
+// three good traps a question keeps the writing honest (Randy, Dec 2026).
+const MEDIUM_RARE_POT = 1000;
+const MEDIUM_RARE_PICK_SECONDS = 30; // a backstop: the round ends once everyone has picked (Randy)
+const MEDIUM_RARE_ALL_IN_MS = 1000;  // the beat after the last pick
+const MEDIUM_RARE_REVEAL_MS = 8000;  // the wrong ones drop away, then who found what
+
+async function startMediumRareGame(roomCode) {
+    const room = activeRooms[roomCode];
+    if (!room) return;
+    const all = await loadMediumRareQuestions();
+    // Questions this room hasn't played first (room memory only); start over
+    // once a difficulty runs dry.
+    room.mediumRareSeen = room.mediumRareSeen || new Set();
+    const rounds = [];
+    for (const tier of [1, 2, 3]) {
+        const need = MEDIUM_RARE_TIERS.filter(t => t === tier).length;
+        const pool_ = all.filter(q => q.difficulty === tier);
+        let fresh = pool_.filter(q => !room.mediumRareSeen.has(q.id));
+        if (fresh.length < need) { pool_.forEach(q => room.mediumRareSeen.delete(q.id)); fresh = pool_; }
+        if (fresh.length < need) throw new Error(`Medium Rare needs ${need} questions at difficulty ${tier}, found ${fresh.length}.`);
+        rounds.push(...shuffleArray(fresh).slice(0, need));
+    }
+    room.gameState = 'MEDIUM_RARE_ROUND';
+    room.mediumRare = { rounds, index: -1, total: rounds.length, phase: 'PICK', picks: {}, choices: [], reveal: null };
+    console.log(`[Medium Rare] Room ${roomCode} starting ${rounds.length} rounds.`);
+    startMediumRareRound(roomCode);
+}
+
+function startMediumRareRound(roomCode) {
+    const room = activeRooms[roomCode];
+    if (!room || !room.mediumRare) return;
+    const mr = room.mediumRare;
+    mr.index++;
+    if (mr.index >= mr.total) { endGame(roomCode); return; }
+    const q = mr.rounds[mr.index];
+    room.mediumRareSeen.add(q.id);
+    mr.question = q;
+    mr.choices = shuffleArray([...q.right.map(text => ({ text, right: true })), ...q.wrong.map(text => ({ text, right: false }))]);
+    mr.picks = {};
+    mr.reveal = null;
+    mr.phase = 'PICK';
+    Object.values(room.players).filter(p => !p.left).forEach(p => { p.questionsFaced = (p.questionsFaced || 0) + 1; });
+    if (room.timerInterval) { clearInterval(room.timerInterval); room.timerInterval = null; }
+    if (room.revealTimeout) { clearTimeout(room.revealTimeout); room.revealTimeout = null; }
+    room.gameSecondsLeft = MEDIUM_RARE_PICK_SECONDS;
+    broadcastMediumRareState(roomCode);
+    room.timerInterval = setInterval(() => {
+        room.gameSecondsLeft--;
+        if (room.gameSecondsLeft > 0) broadcastToRoom(roomCode, { type: 'MEDIUM_RARE_TICK', secondsLeft: room.gameSecondsLeft });
+        else revealMediumRareRound(roomCode);
+    }, 1000);
+}
+
+// MRPICK <n>, from a phone: one tap, locked in.
+function handleMediumRareAction(roomCode, room, playerName, cleanText) {
+    const mr = room.mediumRare;
+    const m = /^MRPICK\s+(\d+)$/.exec(cleanText);
+    if (!m) return null;
+    if (mr.phase !== 'PICK') return `⚠️ Wait for the next question.`;
+    const i = Number(m[1]);
+    if (!mr.choices[i]) return `⚠️ That answer isn't on the board.`;
+    if (playerName in mr.picks) return `You're locked in.`;
+    mr.picks[playerName] = i;
+    broadcastToRoom(roomCode, { type: 'ANSWER_SUBMITTED', playerName });
+    broadcastMediumRareState(roomCode);
+    checkMediumRareAllPicked(roomCode);
+    return `Locked in: ${mr.choices[i].text}.`;
+}
+
+function checkMediumRareAllPicked(roomCode) {
+    const room = activeRooms[roomCode];
+    const mr = room && room.mediumRare;
+    if (!mr || mr.phase !== 'PICK' || mr.allInTimer) return;
+    const active = Object.values(room.players).filter(p => !p.left);
+    if (!active.length || !active.every(p => p.name in mr.picks)) return;
+    mr.allInTimer = setTimeout(() => { mr.allInTimer = null; revealMediumRareRound(roomCode); }, MEDIUM_RARE_ALL_IN_MS);
+}
+
+function revealMediumRareRound(roomCode) {
+    const room = activeRooms[roomCode];
+    const mr = room && room.mediumRare;
+    if (!mr || mr.phase !== 'PICK') return;
+    if (room.timerInterval) { clearInterval(room.timerInterval); room.timerInterval = null; }
+    if (mr.allInTimer) { clearTimeout(mr.allInTimer); mr.allInTimer = null; }
+    mr.phase = 'REVEAL';
+    room.gameSecondsLeft = 0;
+    // Who picked what, and each answer's share of the pot (+ right, - wrong).
+    const pickers = mr.choices.map(() => []);
+    Object.entries(mr.picks).forEach(([name, i]) => { if (room.players[name]) pickers[i].push(name); });
+    const points = {};
+    mr.choices.forEach((c, i) => {
+        if (!pickers[i].length) return;
+        const share = Math.round(MEDIUM_RARE_POT / pickers[i].length);
+        pickers[i].forEach(name => {
+            const p = room.players[name];
+            points[name] = c.right ? share : -share;
+            p.score = (p.score || 0) + points[name];
+            if (c.right) p.correctAnswers = (p.correctAnswers || 0) + 1;
+        });
+    });
+    // The lone finds: a right answer only one person picked.
+    const loneFinds = mr.choices.map((c, i) => c.right && pickers[i].length === 1 ? { name: pickers[i][0], text: c.text } : null).filter(Boolean);
+    mr.reveal = {
+        choices: mr.choices.map((c, i) => ({
+            text: c.text, right: c.right, count: pickers[i].length,
+            points: pickers[i].length ? (c.right ? 1 : -1) * Math.round(MEDIUM_RARE_POT / pickers[i].length) : null,
+            pickers: pickers[i].map(name => ({ name, emoji: room.players[name].emoji || null }))
+        })),
+        points,
+        loneFinds
+    };
+    const answered = Object.keys(mr.picks);
+    setPhoneRecap(room, {
+        label: `Question ${mr.index + 1} · ${mr.question.topic}`,
+        answer: mr.question.right.join(' · '),
+        answered,
+        right: answered.filter(name => mr.choices[mr.picks[name]].right),
+        best: loneFinds.length ? { name: loneFinds[0].name, points: MEDIUM_RARE_POT } : null
+    });
+    broadcastMediumRareState(roomCode);
+    broadcastToRoom(roomCode, { type: 'LEADERBOARD_UPDATE', players: Object.values(room.players).filter(p => !p.left) });
+    room.revealTimeout = setTimeout(() => { room.revealTimeout = null; startMediumRareRound(roomCode); }, MEDIUM_RARE_REVEAL_MS);
+}
+
+// What the TV shows: the question and the eight answers; which are right,
+// and who picked what, only at the reveal.
+export function mediumRareTvState(room) {
+    const mr = room.mediumRare;
+    if (!mr || !mr.question) return null;
+    const active = Object.values(room.players).filter(p => !p.left);
+    const reveal = mr.phase === 'REVEAL' ? mr.reveal : null;
+    return {
+        type: 'MEDIUM_RARE_STATE',
+        round: mr.index + 1,
+        total: mr.total,
+        topic: mr.question.topic,
+        question: mr.question.question,
+        mrPhase: mr.phase,
+        choices: reveal ? reveal.choices : mr.choices.map(c => ({ text: c.text })),
+        loneFinds: reveal ? reveal.loneFinds : [],
+        pickedCount: Object.keys(mr.picks).filter(n => active.some(p => p.name === n)).length,
+        playerCount: active.length,
+        secondsLeft: mr.phase === 'PICK' ? room.gameSecondsLeft : null
+    };
+}
+
+function broadcastMediumRareState(roomCode) {
+    const room = activeRooms[roomCode];
+    if (room && room.mediumRare) broadcastToRoom(roomCode, mediumRareTvState(room));
+}
+
+// What one phone sees: the board, its own pick, and its own points at the reveal.
+export function mediumRareStatusFor(room, playerName) {
+    const mr = room.mediumRare;
+    if (!mr || !mr.question) return null;
+    const pub = mediumRareTvState(room);
+    return {
+        ...pub,
+        type: undefined,
+        // Phones don't need everyone's names on every answer.
+        choices: pub.choices.map(({ pickers, ...c }) => c),
+        myPick: playerName in mr.picks ? mr.picks[playerName] : null,
+        myPoints: mr.phase === 'REVEAL' && mr.reveal && playerName in mr.reveal.points ? mr.reveal.points[playerName] : null
+    };
+}
+
+// ==========================================
 // DOUBLE TAKE (Randy, Nov 2026): spot the difference, everyone at once
 // ==========================================
 // The TV shows the original and the altered photo side by side; each phone
@@ -4143,17 +4336,18 @@ export function doubleTakeStatusFor(room, playerName) {
 // All the numbers are first guesses (Nov 24 2026), to tune in play. Clues
 // (a zoom box, a line through your pin) were discussed and parked: "the game
 // itself should be fun out of the box" (Randy).
-// 16 rounds on every map (Randy, Nov 29 2026: one round count for every quick
-// quiz mode, four at each difficulty; it was 12 on the world and 8 on a
-// local map until it had 60 places). The world has three difficulties, so
-// its extra round is a middle one; a landmark photo comes every third round.
-const PIN_DROP_WORLD_TIERS = [1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3];
-const PIN_DROP_WORLD_LANDMARK_ROUNDS = [1, 4, 7, 10, 13];
-const PIN_DROP_LOCAL_TIERS = [1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4];
+// 12 rounds on every map, the quick quiz modes' round count (16 for two
+// days, Nov 29 2026, chasing more landmark photos; Randy, Dec 1: "My desire
+// made the mini-games feel LOOONG. Back to 12"). The world: 4 at each
+// difficulty, a landmark photo every third round; a local map: 3 at each of
+// its 4 difficulties.
+const PIN_DROP_WORLD_TIERS = [1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3];
+const PIN_DROP_WORLD_LANDMARK_ROUNDS = [1, 4, 7, 10];
+const PIN_DROP_LOCAL_TIERS = [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4];
 function pinDropTiersFor(mapKey) {
     return PIN_DROP_MAPS[mapKey] && PIN_DROP_MAPS[mapKey].local ? PIN_DROP_LOCAL_TIERS : PIN_DROP_WORLD_TIERS;
 }
-const PIN_DROP_INTRO_MS = 2500; // "Round 2 of 16", then the prompt
+const PIN_DROP_INTRO_MS = 2500; // "Round 2 of 12", then the prompt
 const PIN_DROP_PLACE_SECONDS = 40; // drop and move your pin (was 25; Thanksgiving 2026: people rushed and lost points. Lock in still ends it early)
 const PIN_DROP_SHOW_MS = 4000; // everyone's first pins, before the second chance
 const PIN_DROP_MOVE_SECONDS = 35; // stay for the bonus, or move (was 15; Thanksgiving 2026, same reason)
@@ -4500,10 +4694,9 @@ export function pinDropStatusFor(room, playerName) {
     };
 }
 
-// 16 flags (Randy, Nov 29 2026: one round count for every quick quiz mode;
-// was 5 of each = 15). Three difficulties don't split 16 evenly, so the extra
-// one is an easy flag.
-const FLAG_ME_DOWN_ROUNDS_BY_DIFFICULTY = { 1: 6, 2: 5, 3: 5 };
+// 12 flags, 4 of each, the quick quiz modes' round count (was 15, then 16
+// for two days; Randy, Dec 1 2026: 12 "is the right number").
+const FLAG_ME_DOWN_ROUNDS_BY_DIFFICULTY = { 1: 4, 2: 4, 3: 4 };
 // How long each stage shows before the next clue: flag only, +region,
 // +capital, +map. First guesses -- tune by feel in play.
 const FLAG_ME_DOWN_STAGE_MS = [7000, 6000, 6000, 6000];
@@ -5472,6 +5665,7 @@ function announcementGoodMoment(room) {
         case 'FLAG_ME_DOWN_ROUND': return !fmd || fmd.phase !== 'CLUES';
         case 'DOUBLE_TAKE_ROUND': return !room.doubleTake || room.doubleTake.phase !== 'HUNT';
         case 'PIN_DROP_ROUND': return !room.pinDrop || !['PLACE', 'SHOW', 'MOVE'].includes(room.pinDrop.phase);
+        case 'MEDIUM_RARE_ROUND': return !room.mediumRare || room.mediumRare.phase !== 'PICK';
         default: return true;
     }
 }
@@ -6081,6 +6275,7 @@ function clearRoomForFreshGame(room) {
     room.profilerOnExpire = null;
     room.flagMeDown = null;
     room.letterRip = null;
+    room.mediumRare = null;
     room.doubleTake = null;
     room.pinDrop = null;
 
@@ -7610,6 +7805,8 @@ function handleIncomingMessageInRoom(fromPhone, bodyText, explicitRoomCode, pres
                 checkFlagMeDownAllLocked(associatedRoomCode);
             } else if (currentRoom.gameState === 'PIN_DROP_ROUND' && currentRoom.pinDrop) {
                 checkPinDropAllLocked(associatedRoomCode);
+            } else if (currentRoom.gameState === 'MEDIUM_RARE_ROUND' && currentRoom.mediumRare) {
+                checkMediumRareAllPicked(associatedRoomCode);
             } else if (currentRoom.gameState === 'LETTER_RIP_ROUND' && currentRoom.letterRip) {
                 checkLetterRipAllPicked(associatedRoomCode);
                 checkSpotlightAfterLeave(associatedRoomCode);
@@ -8132,6 +8329,12 @@ function handleIncomingMessageInRoom(fromPhone, bodyText, explicitRoomCode, pres
     // 5.55. Profiler round messages
     if (currentRoom.gameState === 'PROFILER_ROUND') {
         return handleProfilerAction(associatedRoomCode, currentRoom, actingPlayerName, cleanText);
+    }
+
+    // 5.554. Medium Rare picks
+    if (currentRoom.gameState === 'MEDIUM_RARE_ROUND' && currentRoom.mediumRare) {
+        const reply = handleMediumRareAction(associatedRoomCode, currentRoom, actingPlayerName, cleanText);
+        if (reply) return reply;
     }
 
     // 5.555. Letter Rip round messages
