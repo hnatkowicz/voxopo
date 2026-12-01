@@ -16,6 +16,7 @@ import {
 } from './services/accessControl.js';
 import { healthMiddleware, attachHealthTracking, healthSnapshot } from './services/serverHealth.js';
 import { attachVenueMemory } from './services/venueMemory.js';
+import { gameStatsReport, gameStatsCsv } from './services/gameStats.js';
 import { LOCAL_MAP_KEYS, PIN_DROP_MAPS } from './services/localMaps.js';
 import { listPhotoPairs, readSavedPairs, savePairSpots } from './services/doubleTake.js';
 import { listMapPlaces, checkEditedPlace, saveMapPlace } from './services/pinDrop.js';
@@ -238,6 +239,26 @@ function requireAdmin(req, res, next) {
 app.get('/api/admin/health', requireAdmin, (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     return res.json({ success: true, ...healthSnapshot(activeRooms) });
+});
+
+// /admin "Game stats" (gameStats.js): counts about the content, never who.
+app.get('/api/admin/stats', requireAdmin, async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    try {
+        return res.json({ success: true, ...(await gameStatsReport()) });
+    } catch (error) {
+        return res.status(500).json({ success: false, error: "Couldn't read the stats right now. Try again in a minute." });
+    }
+});
+app.get('/api/admin/stats.csv', requireAdmin, async (req, res) => {
+    try {
+        const csv = await gameStatsCsv();
+        res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+        res.setHeader('Content-Disposition', `attachment; filename="randomania-stats-${new Date().toISOString().slice(0, 10)}.csv"`);
+        return res.send(csv);
+    } catch (error) {
+        return res.status(500).send(error.code === '42P01' ? 'Run game_stats.sql in Neon first.' : "Couldn't read the stats right now.");
+    }
 });
 
 // Per-venue Thinking Pants category dial (access_code_category_settings.sql).
@@ -884,6 +905,7 @@ app.get('/info', (req, res) => { res.sendFile(path.resolve('public/info.html'));
 app.get('/admin', (req, res) => { res.sendFile(path.resolve('public/admin.html')); });
 app.get('/admin/double-take', (req, res) => { res.sendFile(path.resolve('public/admin-double-take.html')); });
 app.get('/admin/pin-drop', (req, res) => { res.sendFile(path.resolve('public/admin-pin-drop.html')); });
+app.get('/admin/stats', (req, res) => { res.sendFile(path.resolve('public/admin-stats.html')); });
 
 // What a TV needs when it (re)joins a room: the venue look, the scoreboard
 // and, mid-game, a catch-up of the current phase. Shared by the live

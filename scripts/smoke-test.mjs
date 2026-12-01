@@ -300,7 +300,7 @@ function drive(r) {
     if (room.gameState === 'FLAG_ME_DOWN_ROUND' && fmd && fmd.phase === 'CLUES' && fresh) {
         // One bot locks in at each clue stage, so every stage is scored.
         const n = live[fmd.stage % live.length];
-        if (n && !(n in fmd.lockIns)) act(room, code, n, `FLAGLOCK ${'ABCD'[(fmd.stage + fmd.index) % 4]}`);
+        if (n && !(n in fmd.lockIns)) act(room, code, n, `FLAGLOCK ${'ABCD'[(fmd.stage + fmd.roundIndex) % 4]}`);
     }
 
     // Medium Rare: Ace finds a right answer alone, Bea and Cy share one
