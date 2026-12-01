@@ -3390,8 +3390,8 @@ SELECT COUNT(*) FROM questions WHERE game_mode = 'TRIVI_YEAH_II' AND category = 
 -- Thinking Pants category COLLEGE_ATHLETICS. To change a question, change the
 -- spreadsheet and rebuild.
 --
--- Replaces the WHOLE category with the spreadsheet's 120 live questions
--- (100: 30, 200: 30, 300: 30, 400: 30), inside a transaction. Safe to re-run.
+-- Replaces the WHOLE category with the spreadsheet's 200 live questions
+-- (100: 50, 200: 50, 300: 50, 400: 50), inside a transaction. Safe to re-run.
 -- ============================================================================
 
 -- The facts column (shown on the TV after the answer) is added the first
@@ -3450,7 +3450,7 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Notre Dame', ARRAY['Michigan', 'USC', 'Boston College', 'Penn State', 'Ohio State', 'Navy'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
-        'In 2024, which Iowa star passed Pete Maravich to become the top scorer in NCAA Division I basketball history?', NULL,
+        'In 2024, which Hawkeyes star passed Pete Maravich to become the top scorer in NCAA Division I basketball history?', NULL,
         'Caitlin Clark', ARRAY['Paige Bueckers', 'Angel Reese', 'Sabrina Ionescu', 'Kelsey Plum', 'Breanna Stewart', 'A''ja Wilson'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
@@ -3524,6 +3524,86 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'Before the College Football Playoff, what did "BCS" stand for?', NULL,
         'Bowl Championship Series', ARRAY['Bowl Coalition System', 'Best College Standings', 'Bowl Computer Standings', 'Big Conference Schedule', 'Bowl Champions Selection', 'Ballot of College Sportswriters'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Predicting the winner of every game in the NCAA basketball tournament means filling out a what?', NULL,
+        'A bracket', ARRAY['A ballot', 'A scorecard', 'A roster', 'A playbook', 'A lineup card', 'A box score'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'The Army–Navy football game is traditionally played in which month?', NULL,
+        'December', ARRAY['November', 'January', 'October', 'September', 'February', 'March'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which school''s teams are the Fighting Illini?', NULL,
+        'Illinois', ARRAY['Indiana', 'Iowa', 'Idaho', 'Ohio', 'Oregon', 'Nebraska'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'When fans pour onto the court after a big upset win, what are they said to do?', NULL,
+        'Storm the court', ARRAY['Pack the house', 'Raise the roof', 'Paint the town', 'Take a knee', 'Ring the bell', 'Clear the bench'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'What are the University of Washington''s teams in Seattle called?', NULL,
+        'Huskies', ARRAY['Cougars', 'Ducks', 'Beavers', 'Trojans', 'Wolverines', 'Cardinal'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which New Year''s bowl game, played near Miami, is named after a fruit?', NULL,
+        'The Orange Bowl', ARRAY['The Citrus Bowl', 'The Peach Bowl', 'The Sugar Bowl', 'The Cotton Bowl', 'The Fiesta Bowl', 'The Gator Bowl'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'The Peach Bowl is played in which city?', NULL,
+        'Atlanta', ARRAY['Savannah', 'Charlotte', 'Nashville', 'Birmingham', 'Orlando', 'Memphis'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'At the Duke''s Mayo Bowl, what gets dumped on the winning coach?', NULL,
+        'Mayonnaise', ARRAY['Ketchup', 'Mustard', 'Ranch dressing', 'Sweet tea', 'Barbecue sauce', 'Pickle juice'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'In college basketball, what is a "one-and-done" player?', NULL,
+        'A star who plays one college season before turning pro', ARRAY['A player who transfers after one year', 'A walk-on who plays one game', 'A player suspended after one foul', 'A senior in his final season', 'A player who scores in only one game', 'A coach fired after one season'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'In college sports, what does "SEC" stand for?', NULL,
+        'Southeastern Conference', ARRAY['Southern Elite Conference', 'South Eastern Collegiate', 'Southern Empire Conference', 'Sports Entertainment Conference', 'Southeast Collegiate Circuit', 'Southern Eastern Coalition'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'In which 1998 Adam Sandler comedy does Bobby Boucher become a fearsome college linebacker?', NULL,
+        'The Waterboy', ARRAY['The Longest Yard', 'Happy Gilmore', 'Big Daddy', 'Billy Madison', 'The Wedding Singer', 'Little Nicky'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'What are Florida State''s teams called?', NULL,
+        'Seminoles', ARRAY['Hurricanes', 'Gators', 'Bulldogs', 'Tigers', 'Gamecocks', 'Volunteers'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'What are Nebraska''s teams called?', NULL,
+        'Cornhuskers', ARRAY['Jayhawks', 'Hawkeyes', 'Wildcats', 'Badgers', 'Buffaloes', 'Cowboys'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'What is it called when fans cook out and party from the backs of their cars before a game?', NULL,
+        'Tailgating', ARRAY['Bumpering', 'Hatchbacking', 'Lot-hopping', 'Truck-sitting', 'Trunk-or-treating', 'Curbing'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which NBA superstar skipped college, going straight from high school to be the No. 1 pick in 2003?', NULL,
+        'LeBron James', ARRAY['Kevin Durant', 'Dwyane Wade', 'Carmelo Anthony', 'Stephen Curry', 'Chris Paul', 'Tim Duncan'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'What do you call a school''s official rally tune, like Notre Dame''s "Victory March"?', NULL,
+        'A fight song', ARRAY['An alma mater', 'An anthem', 'A cadence', 'A war cry', 'A march-out', 'A chant'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'In the NCAA basketball tournament, what seed number do the four top-ranked teams get?', NULL,
+        '1', ARRAY['16', '4', '10', '64', '68', '0'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'In the NCAA basketball tournament, what is the round with 16 teams left called?', NULL,
+        'The Sweet Sixteen', ARRAY['The Elite Eight', 'The Final Sixteen', 'The Super Sixteen', 'The Big Sixteen', 'The Sixteen Strong', 'The Round Robin'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'The NCAA basketball tournament field is revealed on TV on which day?', NULL,
+        'Selection Sunday', ARRAY['Bracket Monday', 'Seeding Saturday', 'Super Sunday', 'Draft Day', 'Tip-Off Tuesday', 'Madness Monday'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Normally, how many seasons can a college athlete compete?', NULL,
+        'Four', ARRAY['Three', 'Five', 'Six', 'Two', 'Seven', 'Eight'], 100, NULL);
 
 -- 200 points
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -3646,6 +3726,86 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'Oregon''s Duck mascot is based on which cartoon character, thanks to a handshake deal with Walt Disney?', NULL,
         'Donald Duck', ARRAY['Daffy Duck', 'Daisy Duck', 'Scrooge McDuck', 'Darkwing Duck', 'Howard the Duck', 'Launchpad McQuack'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'College football''s oldest bowl game is played every New Year''s in which California city?', NULL,
+        'Pasadena', ARRAY['Los Angeles', 'San Diego', 'Anaheim', 'Palo Alto', 'Santa Monica', 'Long Beach'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'What does "NCAA" stand for?', NULL,
+        'National Collegiate Athletic Association', ARRAY['National College Athletics Alliance', 'North American Collegiate Athletic Association', 'National Council of Amateur Athletics', 'National Collegiate Athletes Association', 'National Conference of American Athletics', 'National College Athletic Agency'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which Big Ten school''s teams are the Spartans?', NULL,
+        'Michigan State', ARRAY['Penn State', 'Ohio State', 'Iowa State', 'Northwestern', 'Purdue', 'Rutgers'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which future NBA MVP led tiny Davidson on a run to the 2008 Elite Eight?', NULL,
+        'Stephen Curry', ARRAY['Kevin Durant', 'Kemba Walker', 'Steve Nash', 'Damian Lillard', 'Ja Morant', 'Trae Young'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which freshman led his team to the 2003 NCAA title before a long NBA career with the Nuggets and Knicks?', NULL,
+        'Carmelo Anthony', ARRAY['LeBron James', 'Dwyane Wade', 'Chris Bosh', 'Kevin Garnett', 'Amar''e Stoudemire', 'Kemba Walker'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which star, nicknamed "Bayou Barbie," flashed John Cena''s "You can''t see me" gesture while winning the 2023 women''s title?', NULL,
+        'Angel Reese', ARRAY['Paige Bueckers', 'A''ja Wilson', 'Aliyah Boston', 'Breanna Stewart', 'Cameron Brink', 'JuJu Watkins'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which coach won women''s NCAA titles with South Carolina in 2017, 2022 and 2024?', NULL,
+        'Dawn Staley', ARRAY['Kim Mulkey', 'Muffet McGraw', 'Vivian Stringer', 'Sylvia Hatchell', 'Pat Summitt', 'Lisa Bluder'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'In college sports, what is a "redshirt" year?', NULL,
+        'A year a player practices but sits out games, saving a season of eligibility', ARRAY['A player''s final season', 'A year as team captain', 'A season on probation after a rules violation', 'A first year with a full scholarship', 'An all-conference season', 'A year spent playing two sports'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Since 2021, college athletes can be paid for their "NIL." What does NIL stand for?', NULL,
+        'Name, image and likeness', ARRAY['National incentive licensing', 'Name, insignia and logo', 'Net income limit', 'Non-institutional licensing', 'National Invitational League', 'Notice of intent to leave'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which quarterback won the 2019 Heisman after throwing 60 touchdown passes, then went first in the NFL draft?', NULL,
+        'Joe Burrow', ARRAY['Justin Fields', 'Trevor Lawrence', 'Kyler Murray', 'Jalen Hurts', 'Tua Tagovailoa', 'Patrick Mahomes'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which quarterback won the 2017 Heisman and famously planted his team''s flag at midfield after a win at Ohio State?', NULL,
+        'Baker Mayfield', ARRAY['Kyler Murray', 'Sam Bradford', 'Jalen Hurts', 'Johnny Manziel', 'Lamar Jackson', 'Josh Allen'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which coach won the national title with his alma mater in January 2024, then left to coach the Los Angeles Chargers?', NULL,
+        'Jim Harbaugh', ARRAY['John Harbaugh', 'Kirby Smart', 'Dabo Swinney', 'Ryan Day', 'Lincoln Riley', 'Pete Carroll'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'What nickname do fans give the giant mural of Christ that looks out over a famous Catholic university''s football stadium?', NULL,
+        'Touchdown Jesus', ARRAY['Field Goal Jesus', 'Hail Mary Jesus', 'Goal Line Jesus', 'Victory Jesus', 'First Down Moses', 'The Golden Christ'], 200, 'Its real name is "The Word of Life," a 134-foot mosaic on the library wall.');
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'At which school''s football games does the crowd turn and wave to children in the hospital next door after the first quarter?', NULL,
+        'Iowa', ARRAY['Iowa State', 'Nebraska', 'Wisconsin', 'Minnesota', 'Ohio State', 'Purdue'], 200, 'The Wave began in 2017 after a fan''s Facebook post; the hospital''s top floor overlooks the stadium.');
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which Georgetown center, a 1984 national champion, later starred for the New York Knicks?', NULL,
+        'Patrick Ewing', ARRAY['Alonzo Mourning', 'Dikembe Mutombo', 'Hakeem Olajuwon', 'David Robinson', 'Bill Russell', 'Allen Iverson'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which school did Shaquille O''Neal play college basketball for?', NULL,
+        'LSU', ARRAY['Kentucky', 'Florida', 'Georgia Tech', 'Arizona', 'Kansas', 'Texas'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'How many teams make the men''s NCAA basketball tournament field?', NULL,
+        '68', ARRAY['64', '65', '72', '48', '96', '32'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which 98-year-old team chaplain became a celebrity during Loyola Chicago''s 2018 Final Four run?', NULL,
+        'Sister Jean', ARRAY['Sister Mary Joseph', 'Father Bob', 'Sister Agnes', 'Brother Tom', 'Sister Rose', 'Mother Angelica'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Bill, the U.S. Naval Academy''s mascot, is what kind of animal?', NULL,
+        'A goat', ARRAY['A mule', 'A ram', 'A bulldog', 'An eagle', 'A falcon', 'A dolphin'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which 2006 film tells how Marshall University rebuilt its football team after a 1970 plane crash?', NULL,
+        'We Are Marshall', ARRAY['Remember the Titans', 'Rudy', 'The Express', 'Friday Night Lights', 'Invincible', 'Facing the Giants'], 200, NULL);
 
 -- 300 points
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -3768,6 +3928,86 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'In 1924, sportswriter Grantland Rice nicknamed a famous college backfield after what?', NULL,
         'The Four Horsemen', ARRAY['The Three Musketeers', 'The Seven Blocks of Granite', 'The Galloping Ghosts', 'The Iron Men', 'The Thundering Herd', 'The Four Kings'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which small Jesuit school in Spokane, Washington, became a perennial NCAA tournament power under coach Mark Few?', NULL,
+        'Gonzaga', ARRAY['Gonzaga Prep', 'Seattle U', 'Saint Mary''s', 'Santa Clara', 'Portland', 'Butler'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which college gymnast became one of the highest-paid college athletes through social media deals after the 2021 rule change?', NULL,
+        'Olivia Dunne', ARRAY['Simone Biles', 'Suni Lee', 'Katelyn Ohashi', 'Aly Raisman', 'Gabby Douglas', 'Jordan Chiles'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Ivy League schools, unlike most top programs, don''t give out what?', NULL,
+        'Athletic scholarships', ARRAY['Varsity letters', 'Team captaincies', 'Conference titles', 'Home games', 'Coaching contracts', 'Game uniforms'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Patrick Mahomes played college football, and a season of baseball, at which school?', NULL,
+        'Texas Tech', ARRAY['Texas A&M', 'TCU', 'Baylor', 'Houston', 'Oklahoma State', 'Kansas State'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Whose fight song begins "I''m a Ramblin'' Wreck"?', NULL,
+        'Georgia Tech', ARRAY['Virginia Tech', 'Texas Tech', 'Louisiana Tech', 'Georgia', 'MIT', 'Purdue'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Since 2011, which round of the men''s NCAA tournament is played in Dayton, Ohio, before the round of 64?', NULL,
+        'The First Four', ARRAY['The Opening Eight', 'The Play-In Pair', 'The Dayton Dozen', 'The Last Chance', 'The Sweet Sixteen', 'The Wild Card Round'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'In 1985, which No. 8 seed shot nearly 79 percent in the title game to stun Georgetown?', NULL,
+        'Villanova', ARRAY['Syracuse', 'St. John''s', 'Louisville', 'NC State', 'Providence', 'Memphis State'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Kyler Murray, the 2018 Heisman winner, was also a first-round draft pick in which other sport?', NULL,
+        'Baseball', ARRAY['Basketball', 'Hockey', 'Soccer', 'Lacrosse', 'Track and field', 'Golf'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which coach won back-to-back college football national titles in the 2021 and 2022 seasons?', NULL,
+        'Kirby Smart', ARRAY['Dabo Swinney', 'Ryan Day', 'Lincoln Riley', 'Jimbo Fisher', 'Brian Kelly', 'Mike Leach'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'At the end of the Pop-Tarts Bowl, what happens to the giant Pop-Tart mascot?', NULL,
+        'It''s lowered into a giant toaster', ARRAY['It''s thrown into the crowd', 'It''s frosted by the winning coach', 'It dunks itself in a giant glass of milk', 'It''s crowned king of the bowl', 'It sprints a victory lap', 'It gets doused in sprinkles'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Hakeem Olajuwon and Clyde Drexler starred for which school''s high-flying "Phi Slama Jama" teams?', NULL,
+        'Houston', ARRAY['Louisville', 'UNLV', 'Georgetown', 'Memphis State', 'Oklahoma', 'Kansas'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'In 2023, which No. 16 seed became only the second ever to beat a No. 1 seed in the men''s tournament?', NULL,
+        'Fairleigh Dickinson', ARRAY['Saint Peter''s', 'Oral Roberts', 'Florida Gulf Coast', 'Norfolk State', 'Princeton', 'Vermont'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which "Fab Five" star called a timeout his team didn''t have in the closing seconds of the 1993 NCAA final?', NULL,
+        'Chris Webber', ARRAY['Jalen Rose', 'Juwan Howard', 'Jimmy King', 'Ray Jackson', 'Grant Hill', 'Bobby Hurley'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'In 2007, which small-division school from Boone, up in the Blue Ridge Mountains, stunned a top-five Big Ten team on the road?', NULL,
+        'Appalachian State', ARRAY['James Madison', 'Georgia Southern', 'North Dakota State', 'Montana', 'East Carolina', 'Western Carolina'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which quarterback scored the winning touchdown in the 2006 national title game, ending USC''s 34-game winning streak?', NULL,
+        'Vince Young', ARRAY['Matt Leinart', 'Reggie Bush', 'Colt McCoy', 'Major Applewhite', 'Chris Simms', 'Ricky Williams'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which coach, father of coaches Terry and Tommy, won college football national titles in 1993 and 1999?', NULL,
+        'Bobby Bowden', ARRAY['Joe Paterno', 'Tom Osborne', 'Lou Holtz', 'Steve Spurrier', 'Barry Switzer', 'Frank Beamer'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Harvard and Yale''s annual football meeting is known simply as what?', NULL,
+        'The Game', ARRAY['The Big Game', 'The Classic', 'The Ivy Bowl', 'The Showdown', 'The Old Rivalry', 'The Border War'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Utah''s "Holy War" rivalry pits the Utes against which school?', NULL,
+        'BYU', ARRAY['Utah State', 'Boise State', 'Colorado', 'Wyoming', 'Air Force', 'Weber State'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'The forward pass was made legal in 1906 after which president pushed to make football safer?', NULL,
+        'Theodore Roosevelt', ARRAY['Woodrow Wilson', 'William Howard Taft', 'Grover Cleveland', 'William McKinley', 'Franklin D. Roosevelt', 'Calvin Coolidge'], 300, 'Eighteen players died on the field in 1905, the year Roosevelt called the colleges to the White House.');
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Since 2015, women''s college basketball has been played in what format?', NULL,
+        'Four 10-minute quarters', ARRAY['Two 20-minute halves', 'Three 15-minute periods', 'Four 12-minute quarters', 'Two 24-minute halves', 'Four 8-minute quarters', 'Three 20-minute periods'], 300, NULL);
 
 -- 400 points
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -3890,10 +4130,90 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'Which 1970s box-office star was a college running back until injuries ended his football career?', NULL,
         'Burt Reynolds', ARRAY['Clint Eastwood', 'Steve McQueen', 'Robert Redford', 'Paul Newman', 'Charles Bronson', 'Jack Nicholson'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Who hit the buzzer-beating 3-pointer that won the 2016 men''s NCAA title?', NULL,
+        'Kris Jenkins', ARRAY['Marcus Paige', 'Ryan Arcidiacono', 'Josh Hart', 'Luke Maye', 'Grayson Allen', 'Jalen Brunson'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Army''s "Mr. Inside" and "Mr. Outside" both won the Heisman in the 1940s. Who were they?', NULL,
+        'Doc Blanchard and Glenn Davis', ARRAY['Doak Walker and Bobby Layne', 'Johnny Lujack and Leon Hart', 'Tom Harmon and Forest Evashevski', 'Glenn Davis and Arnold Tucker', 'Leon Hart and Doak Walker', 'Frank Sinkwich and Charley Trippi'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'UNLV''s 1990 title-game win over Duke is still the biggest margin in a final. By how many points?', NULL,
+        '30', ARRAY['20', '25', '35', '40', '17', '12'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'In 1950, which New York school won both the NCAA and NIT titles, the only team ever to do so?', NULL,
+        'CCNY (City College of New York)', ARRAY['NYU', 'St. John''s', 'Columbia', 'Fordham', 'Manhattan College', 'Long Island University'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which university for deaf students is credited with inventing football''s huddle, to hide its sign language?', NULL,
+        'Gallaudet', ARRAY['Galveston', 'Gettysburg', 'Gonzaga', 'Georgetown', 'Grinnell', 'Gannon'], 400, 'Gallaudet''s quarterback Paul Hubbard started the huddle in 1894 so rivals couldn''t read his team''s signs.');
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which Grambling coach won 408 games, and now has the award for the top FCS coach named after him?', NULL,
+        'Eddie Robinson', ARRAY['Doug Williams', 'Steve McNair', 'Bill Walsh', 'John Merritt', 'Jake Gaither', 'Willie Jeffries'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which two Pennsylvania schools play college football''s most-played rivalry, known simply as "The Rivalry"?', NULL,
+        'Lafayette and Lehigh', ARRAY['Bucknell and Lafayette', 'Penn and Penn State', 'Villanova and Temple', 'Pitt and Penn State', 'Lehigh and Bucknell', 'Swarthmore and Haverford'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which wrestler lost only once in college, in his final match, then won 1972 Olympic gold without giving up a single point?', NULL,
+        'Dan Gable', ARRAY['Cael Sanderson', 'John Smith', 'Kurt Angle', 'Bruce Baumgartner', 'Rulon Gardner', 'Jordan Burroughs'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Stanford and Cal play their "Big Game" for what trophy?', NULL,
+        'The Axe', ARRAY['The Victory Bell', 'The Golden Hat', 'The Old Oaken Bucket', 'The Jeweled Shillelagh', 'The Iron Skillet', 'The Golden Egg'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'College football''s Doak Walker Award goes to the nation''s best what?', NULL,
+        'Running back', ARRAY['Quarterback', 'Wide receiver', 'Linebacker', 'Kicker', 'Center', 'Punter'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'The Biletnikoff Award goes to college football''s best what?', NULL,
+        'Wide receiver', ARRAY['Running back', 'Quarterback', 'Tight end', 'Cornerback', 'Kick returner', 'Punter'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'What does college basketball''s NIT stand for?', NULL,
+        'National Invitation Tournament', ARRAY['National Intercollegiate Tournament', 'National Independent Tournament', 'National Indoor Tournament', 'National Interstate Tournament', 'National Inaugural Tournament', 'National Individual Tournament'], 400, 'The NIT began in 1938, a year before the NCAA tournament.');
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which UNLV coach was famous for chewing on a towel on the sideline during games?', NULL,
+        'Jerry Tarkanian', ARRAY['Jim Valvano', 'Rollie Massimino', 'John Thompson', 'Denny Crum', 'Lou Carnesecca', 'Bobby Cremins'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'After the Army–Navy game, both teams'' players face the crowd and sing what?', NULL,
+        'Their alma maters', ARRAY['The national anthem', '"Anchors Aweigh"', '"God Bless America"', '"America the Beautiful"', 'Their fight songs', 'Taps'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which future president played football for Army and took part in a 1912 game against Jim Thorpe?', NULL,
+        'Dwight D. Eisenhower', ARRAY['Ulysses S. Grant', 'Gerald Ford', 'Herbert Hoover', 'Harry Truman', 'John F. Kennedy', 'Calvin Coolidge'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'The Victory Bell goes to the winner of which crosstown rivalry?', NULL,
+        'USC vs. UCLA', ARRAY['Stanford vs. Cal', 'Arizona vs. Arizona State', 'Miami vs. Florida State', 'Georgia vs. Georgia Tech', 'Pitt vs. Penn State', 'TCU vs. SMU'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'College football''s Fiesta Bowl is played in which Arizona city?', NULL,
+        'Glendale', ARRAY['Tempe', 'Phoenix', 'Tucson', 'Scottsdale', 'Mesa', 'Flagstaff'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Whose joyful, perfect-10 college floor routine went viral in January 2019?', NULL,
+        'Katelyn Ohashi', ARRAY['Olivia Dunne', 'Suni Lee', 'Simone Biles', 'Kyla Ross', 'Maggie Nichols', 'Jordan Chiles'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which coach won three women''s NCAA titles at Baylor, then another at a new school in 2023?', NULL,
+        'Kim Mulkey', ARRAY['Dawn Staley', 'Geno Auriemma', 'Tara VanDerveer', 'Muffet McGraw', 'Vivian Stringer', 'Pat Summitt'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_2', NULL,
+        'Which 1982 Heisman winner left college early to sign with the USFL''s New Jersey Generals?', NULL,
+        'Herschel Walker', ARRAY['Bo Jackson', 'Doug Flutie', 'Marcus Allen', 'Earl Campbell', 'Tony Dorsett', 'Eric Dickerson'], 400, NULL);
 
 COMMIT;
 
--- Check: should return 120.
+-- Check: should return 200.
 SELECT COUNT(*) FROM questions WHERE game_mode = 'TRIVI_YEAH_II' AND category = 'COLLEGE_ATHLETICS';
 
 -- ============================================================================
@@ -4758,16 +5078,12 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Saturday Night Live', ARRAY['The Tonight Show', 'Late Night', 'MADtv', 'In Living Color', 'The Daily Show', 'Last Week Tonight'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'ORIGINAL', NULL,
-        'Which basketball coach, famous (and infamous) for leading Indiana University, shares his surname with a chess piece that moves in an L-shape?', NULL,
-        'Bobby Knight', ARRAY['Bobby Cremins', 'Bobby Hurley', 'Jim Boeheim', 'Mike Krzyzewski', 'Dean Smith', 'John Wooden'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'ORIGINAL', NULL,
-        'Which Motown singer, known for "Midnight Train to Georgia," shares her surname with a chess piece?', NULL,
-        'Gladys Knight', ARRAY['Diana Ross', 'Aretha Franklin', 'Patti LaBelle', 'Tina Turner', 'Donna Summer', 'Chaka Khan'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'ORIGINAL', NULL,
         'Which English musician, former Beatle, was knighted in 1997 for services to music?', NULL,
         'Sir Paul McCartney', ARRAY['Sir Elton John', 'Sir Mick Jagger', 'Sir Ray Davies', 'Sir Rod Stewart', 'Sir Tom Jones', 'Sir Cliff Richard'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'ORIGINAL', NULL,
+        'Which British naturalist and broadcaster, famous for decades of nature documentaries, was knighted for services to television and conservation?', NULL,
+        'Sir David Attenborough', ARRAY['Sir Richard Attenborough', 'Sir David Suzuki', 'Sir Peter Scott', 'Sir Ranulph Fiennes', 'Sir Bear Grylls', 'Sir Chris Packham'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
         'What is the name of the legendary sword Arthur received from the Lady of the Lake?', NULL,
@@ -4780,10 +5096,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
         'Obi-Wan Kenobi and Yoda belong to which order of knights in "Star Wars"?', NULL,
         'The Jedi', ARRAY['The Sith', 'The Mandalorians', 'The Clone Troopers', 'The Rebels', 'The Inquisitors', 'The Knights of Ren'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
-        'In the British honours system, what title does a woman receive as the equivalent of a knighthood?', NULL,
-        'Dame', ARRAY['Lady', 'Duchess', 'Baroness', 'Countess', 'Madam', 'Marchioness'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
         'In which medieval sport did two mounted knights charge at each other with lances?', NULL,
@@ -4802,10 +5114,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Sir Mick Jagger', ARRAY['Sir Keith Richards', 'Sir Rod Stewart', 'Sir Roger Daltrey', 'Sir Ray Davies', 'Sir Tom Jones', 'Sir Cliff Richard'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
-        'Which actor, the first to play James Bond in the official film series, was knighted in 2000?', NULL,
-        'Sir Sean Connery', ARRAY['Sir Roger Moore', 'Sir Michael Gambon', 'Sir Christopher Lee', 'Sir Ian Holm', 'Sir Tom Courtenay', 'Sir Derek Jacobi'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
         'Which actress, with a knightly ring to her surname, played Elizabeth Swann in "Pirates of the Caribbean"?', NULL,
         'Keira Knightley', ARRAY['Natalie Portman', 'Kate Winslet', 'Emma Watson', 'Rachel Weisz', 'Anne Hathaway', 'Kate Beckinsale'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -4814,22 +5122,42 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Night at the Museum', ARRAY['Jumanji', 'Zathura', 'The Pagemaster', 'Mrs. Doubtfire', 'Ghostbusters II', 'Toy Story'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
-        'In Britain, what is the 5th of November, with its fireworks and Guy Fawkes effigies, called?', NULL,
-        'Bonfire Night', ARRAY['Boxing Day', 'Burns Night', 'Hogmanay', 'Remembrance Day', 'May Day', 'Twelfth Night'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
         'Which nurse, "the Lady with the Lamp," made her name tending soldiers in the Crimean War?', NULL,
         'Florence Nightingale', ARRAY['Mary Seacole', 'Clara Barton', 'Edith Cavell', 'Elizabeth Fry', 'Grace Darling', 'Marie Curie'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
-        'Which actor, later of "Baywatch," played crime-fighter Michael Knight alongside a talking car?', NULL,
-        'David Hasselhoff', ARRAY['Tom Selleck', 'Lee Majors', 'Erik Estrada', 'Richard Dean Anderson', 'Don Johnson', 'Mr. T'], 100, NULL);
+        'Which Christmas carol, first performed in Austria in 1818, was originally "Stille Nacht"?', NULL,
+        'Silent Night', ARRAY['O Holy Night', 'O Christmas Tree', 'Away in a Manger', 'The First Noel', 'O Little Town of Bethlehem', 'Hark! The Herald Angels Sing'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
+        'Which Van Gogh painting shows a swirling sky over a sleeping village?', NULL,
+        'The Starry Night', ARRAY['Sunflowers', 'Café Terrace at Night', 'The Potato Eaters', 'Wheatfield with Crows', 'Irises', 'The Bedroom'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
+        'Which actor, Captain Picard on "Star Trek: The Next Generation," was knighted in 2010?', NULL,
+        'Sir Patrick Stewart', ARRAY['Sir Ian McKellen', 'Sir Ben Kingsley', 'Sir Derek Jacobi', 'Sir Michael Gambon', 'Sir Kenneth Branagh', 'Sir Christopher Lee'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
+        'Which actor, Gandalf in "The Lord of the Rings" and Magneto in "X-Men," was knighted in 1991?', NULL,
+        'Sir Ian McKellen', ARRAY['Sir Patrick Stewart', 'Sir Michael Gambon', 'Sir Christopher Lee', 'Sir Derek Jacobi', 'Sir Ian Holm', 'Sir John Hurt'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
+        'Which actor, Hannibal Lecter in "The Silence of the Lambs," was knighted in 1993?', NULL,
+        'Sir Anthony Hopkins', ARRAY['Sir Ben Kingsley', 'Sir Michael Caine', 'Sir Ian McKellen', 'Sir Patrick Stewart', 'Sir Derek Jacobi', 'Sir Tom Courtenay'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'ORIGINAL', NULL,
         'Which 1993 stop-motion film follows Jack Skellington, the Pumpkin King of Halloween Town?', NULL,
         'The Nightmare Before Christmas', ARRAY['Corpse Bride', 'Coraline', 'Frankenweenie', 'James and the Giant Peach', 'Beetlejuice', 'ParaNorman'], 100, NULL);
 
 -- 200 points
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'ORIGINAL', NULL,
+        'Which basketball coach, famous (and infamous) for leading Indiana University, shares his surname with a chess piece that moves in an L-shape?', NULL,
+        'Bobby Knight', ARRAY['Bobby Cremins', 'Bobby Hurley', 'Jim Boeheim', 'Mike Krzyzewski', 'Dean Smith', 'John Wooden'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'ORIGINAL', NULL,
+        'Which Motown singer, known for "Midnight Train to Georgia," shares her surname with a chess piece?', NULL,
+        'Gladys Knight', ARRAY['Diana Ross', 'Aretha Franklin', 'Patti LaBelle', 'Tina Turner', 'Donna Summer', 'Chaka Khan'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'ORIGINAL', NULL,
         'In Arthurian legend, which knight was famous for his doomed love affair with Arthur''s wife, Guinevere?', NULL,
@@ -4848,32 +5176,32 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'St. George', ARRAY['St. Andrew', 'St. Patrick', 'St. David', 'St. Michael', 'St. Christopher', 'St. Sebastian'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'ORIGINAL', NULL,
-        'Which British naturalist and broadcaster, famous for decades of nature documentaries, was knighted for services to television and conservation?', NULL,
-        'Sir David Attenborough', ARRAY['Sir Richard Attenborough', 'Sir David Suzuki', 'Sir Peter Scott', 'Sir Ranulph Fiennes', 'Sir Bear Grylls', 'Sir Chris Packham'], 200, NULL);
+        'Which 2008 Batman film, in which Heath Ledger played the Joker, takes its title from the hero''s own nickname?', NULL,
+        'The Dark Knight', ARRAY['Batman Begins', 'The Dark Knight Rises', 'Batman Returns', 'Batman Forever', 'Man of Steel', 'Justice League'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'ORIGINAL', NULL,
+        'Which fictional Spanish knight, created by Miguel de Cervantes, famously tilts at windmills he mistakes for giants?', NULL,
+        'Don Quixote', ARRAY['El Cid', 'Don Juan', 'Sancho Panza', 'El Zorro', 'Amadis of Gaul', 'Roland'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
+        'In the British honours system, what title does a woman receive as the equivalent of a knighthood?', NULL,
+        'Dame', ARRAY['Lady', 'Duchess', 'Baroness', 'Countess', 'Madam', 'Marchioness'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
+        'Which actor, the first to play James Bond in the official film series, was knighted in 2000?', NULL,
+        'Sir Sean Connery', ARRAY['Sir Roger Moore', 'Sir Michael Gambon', 'Sir Christopher Lee', 'Sir Ian Holm', 'Sir Tom Courtenay', 'Sir Derek Jacobi'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
+        'Which actor, later of "Baywatch," played crime-fighter Michael Knight alongside a talking car?', NULL,
+        'David Hasselhoff', ARRAY['Tom Selleck', 'Lee Majors', 'Erik Estrada', 'Richard Dean Anderson', 'Don Johnson', 'Mr. T'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
         'In "Monty Python and the Holy Grail," what do the Knights Who Say "Ni!" demand from Arthur?', NULL,
         'A shrubbery', ARRAY['A herring', 'A coconut', 'A swallow', 'A grail', 'A goose', 'A crown'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
-        'Which 2001 film starred Heath Ledger as a peasant posing as a nobleman to compete in tournaments, to a classic-rock soundtrack?', NULL,
-        'A Knight''s Tale', ARRAY['Ella Enchanted', 'First Knight', 'Robin Hood', 'Kingdom of Heaven', 'Ivanhoe', 'The Musketeer'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
-        'In "Harry Potter and the Prisoner of Azkaban," what does Harry summon by sticking out his wand hand at the roadside?', NULL,
-        'The Knight Bus', ARRAY['The Hogwarts Express', 'The flying Ford Anglia', 'A Thestral carriage', 'The Beauxbatons carriage', 'The Floo Network', 'A Portkey'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
         'Which 1964 Beatles film and album took its title from a slip of the tongue by the band''s drummer?', NULL,
         'A Hard Day''s Night', ARRAY['Help!', 'Yellow Submarine', 'Magical Mystery Tour', 'Let It Be', 'Rubber Soul', 'Revolver'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
-        'Which Christmas carol, first performed in Austria in 1818, was originally "Stille Nacht"?', NULL,
-        'Silent Night', ARRAY['O Holy Night', 'O Christmas Tree', 'Away in a Manger', 'The First Noel', 'O Little Town of Bethlehem', 'Hark! The Herald Angels Sing'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
-        'Which Van Gogh painting shows a swirling sky over a sleeping village?', NULL,
-        'The Starry Night', ARRAY['Sunflowers', 'Café Terrace at Night', 'The Potato Eaters', 'Wheatfield with Crows', 'Irises', 'The Bedroom'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
         'In "Game of Thrones," which sworn brotherhood guards the Wall?', NULL,
@@ -4884,18 +5212,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'A Night Fury', ARRAY['A Deadly Nadder', 'A Monstrous Nightmare', 'A Gronckle', 'A Hideous Zippleback', 'A Skrill', 'A Thunderdrum'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
-        'Which actor, Captain Picard on "Star Trek: The Next Generation," was knighted in 2010?', NULL,
-        'Sir Patrick Stewart', ARRAY['Sir Ian McKellen', 'Sir Ben Kingsley', 'Sir Derek Jacobi', 'Sir Michael Gambon', 'Sir Kenneth Branagh', 'Sir Christopher Lee'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
-        'Which actor, Gandalf in "The Lord of the Rings" and Magneto in "X-Men," was knighted in 1991?', NULL,
-        'Sir Ian McKellen', ARRAY['Sir Patrick Stewart', 'Sir Michael Gambon', 'Sir Christopher Lee', 'Sir Derek Jacobi', 'Sir Ian Holm', 'Sir John Hurt'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
-        'Which actor, Hannibal Lecter in "The Silence of the Lambs," was knighted in 1993?', NULL,
-        'Sir Anthony Hopkins', ARRAY['Sir Ben Kingsley', 'Sir Michael Caine', 'Sir Ian McKellen', 'Sir Patrick Stewart', 'Sir Derek Jacobi', 'Sir Tom Courtenay'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
         'Which creator of Sherlock Holmes was knighted in 1902?', NULL,
         'Sir Arthur Conan Doyle', ARRAY['Sir Walter Scott', 'Sir H. Rider Haggard', 'Sir J. M. Barrie', 'Sir Arthur Quiller-Couch', 'Sir Hugh Walpole', 'Sir P. G. Wodehouse'], 200, 'He was knighted for writing in defense of Britain''s role in the Boer War, not for Sherlock Holmes.');
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -4903,31 +5219,43 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Which New Zealand beekeeper was knighted in 1953, weeks after he and Tenzing Norgay reached the top of Everest?', NULL,
         'Sir Edmund Hillary', ARRAY['Sir Ernest Shackleton', 'Sir Chris Bonington', 'Sir Ranulph Fiennes', 'Sir Francis Chichester', 'Sir Vivian Fuchs', 'Sir John Hunt'], 200, 'They reached the top on May 29, 1953; the news broke in London on Coronation Day.');
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
+        'Which physicist, famous for his laws of motion and gravity, was knighted in 1705?', NULL,
+        'Sir Isaac Newton', ARRAY['Sir Humphry Davy', 'Sir Joseph Banks', 'Sir Francis Bacon', 'Sir William Herschel', 'Sir Christopher Wren', 'Sir Hans Sloane'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
+        'Which TV sports broadcast began on ABC in 1970 and moved to ESPN in 2006?', NULL,
+        'Monday Night Football', ARRAY['Sunday Night Football', 'Thursday Night Football', 'NFL Primetime', 'Inside the NFL', 'ABC''s Wide World of Sports', 'NFL Countdown'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'ORIGINAL', NULL,
         'Which director made "The Sixth Sense" (1999) and "Signs" (2002)?', NULL,
         'M. Night Shyamalan', ARRAY['Christopher Nolan', 'Sam Raimi', 'Guillermo del Toro', 'Robert Zemeckis', 'Ron Howard', 'Darren Aronofsky'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'ORIGINAL', NULL,
-        'Which 1980s NBC sitcom starred Harry Anderson as a judge working the late shift in a Manhattan courtroom?', NULL,
-        'Night Court', ARRAY['Barney Miller', 'Cheers', 'Taxi', 'Wings', 'Murphy Brown', 'Head of the Class'], 200, NULL);
 
 -- 300 points
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'ORIGINAL', NULL,
-        'Which 2008 Batman film, in which Heath Ledger played the Joker, takes its title from the hero''s own nickname?', NULL,
-        'The Dark Knight', ARRAY['Batman Begins', 'The Dark Knight Rises', 'Batman Returns', 'Batman Forever', 'Man of Steel', 'Justice League'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'ORIGINAL', NULL,
         'Which medieval Spanish knight, born Rodrigo Diaz de Vivar, earned the honorary Arabic-derived title meaning "The Lord" or "The Master"?', NULL,
         'El Cid', ARRAY['Don Quixote', 'El Greco', 'El Caudillo', 'El Conquistador', 'Don Juan', 'El Capitan'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'ORIGINAL', NULL,
-        'Which fictional Spanish knight, created by Miguel de Cervantes, famously tilts at windmills he mistakes for giants?', NULL,
-        'Don Quixote', ARRAY['El Cid', 'Don Juan', 'Sancho Panza', 'El Zorro', 'Amadis of Gaul', 'Roland'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'ORIGINAL', NULL,
         'Which 1980s TV series starred a crime-fighting ex-cop and his artificially intelligent, talking car named KITT?', NULL,
         'Knight Rider', ARRAY['The A-Team', 'MacGyver', 'Airwolf', 'Magnum, P.I.', 'Miami Vice', 'CHiPs'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'ORIGINAL', NULL,
+        'Sir Toby Belch and Sir Andrew Aguecheek are comic knights in which Shakespeare play?', NULL,
+        'Twelfth Night', ARRAY['A Midsummer Night''s Dream', 'As You Like It', 'The Merchant of Venice', 'Much Ado About Nothing', 'The Taming of the Shrew', 'Measure for Measure'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
+        'In Britain, what is the 5th of November, with its fireworks and Guy Fawkes effigies, called?', NULL,
+        'Bonfire Night', ARRAY['Boxing Day', 'Burns Night', 'Hogmanay', 'Remembrance Day', 'May Day', 'Twelfth Night'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
+        'Which 2001 film starred Heath Ledger as a peasant posing as a nobleman to compete in tournaments, to a classic-rock soundtrack?', NULL,
+        'A Knight''s Tale', ARRAY['Ella Enchanted', 'First Knight', 'Robin Hood', 'Kingdom of Heaven', 'Ivanhoe', 'The Musketeer'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
+        'In "Harry Potter and the Prisoner of Azkaban," what does Harry summon by sticking out his wand hand at the roadside?', NULL,
+        'The Knight Bus', ARRAY['The Hogwarts Express', 'The flying Ford Anglia', 'A Thestral carriage', 'The Beauxbatons carriage', 'The Floo Network', 'A Portkey'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
         'Which Walter Scott novel is named for a Saxon knight who returns from the Crusades in disguise?', NULL,
@@ -4938,10 +5266,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'The Black Knight', ARRAY['The Green Knight', 'The Red Knight', 'The White Knight', 'Sir Robin', 'Sir Bedevere', 'Sir Galahad'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
-        'Britain''s most senior order of chivalry, founded by Edward III in the 1340s, is named after what?', NULL,
-        'A garter', ARRAY['A bath', 'A thistle', 'A golden fleece', 'A glove', 'A sash', 'A spur'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
         'Which jazz great is the subject of Stevie Wonder''s 1977 tribute "Sir Duke"?', NULL,
         'Duke Ellington', ARRAY['Count Basie', 'Louis Armstrong', 'Ella Fitzgerald', 'Glenn Miller', 'Benny Goodman', 'Cab Calloway'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -4950,16 +5274,8 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Nighthawks', ARRAY['Automat', 'Early Sunday Morning', 'Chop Suey', 'American Gothic', 'Christina''s World', 'Gas'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
-        'In "One Thousand and One Nights," which storyteller keeps herself alive by leaving each tale unfinished?', NULL,
-        'Scheherazade', ARRAY['Shahryar', 'Dunyazad', 'Sinbad', 'Aladdin', 'Ali Baba', 'Jasmine'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
         'What name was given to Hitler''s violent 1934 purge of the SA leadership?', NULL,
         'The Night of the Long Knives', ARRAY['Kristallnacht', 'The Beer Hall Putsch', 'The Reichstag Fire', 'Operation Valkyrie', 'The Anschluss', 'Operation Barbarossa'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
-        'Which actor played Newman, Jerry''s nemesis on "Seinfeld"?', NULL,
-        'Wayne Knight', ARRAY['Jason Alexander', 'Michael Richards', 'Larry David', 'Patrick Warburton', 'Jerry Stiller', 'Len Lesser'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
         'Which Oregon businessman co-founded Nike with his running coach, Bill Bowerman?', NULL,
@@ -4970,14 +5286,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Knight and Day', ARRAY['Mr. & Mrs. Smith', 'Killers', 'Date Night', 'The Tourist', 'This Means War', 'Vanilla Sky'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
-        'What is the act of making someone a knight by touching their shoulders with a sword called?', NULL,
-        'Dubbing', ARRAY['Anointing', 'Crowning', 'Ordaining', 'Christening', 'Saluting', 'Blessing'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
-        'Which physicist, famous for his laws of motion and gravity, was knighted in 1705?', NULL,
-        'Sir Isaac Newton', ARRAY['Sir Humphry Davy', 'Sir Joseph Banks', 'Sir Francis Bacon', 'Sir William Herschel', 'Sir Christopher Wren', 'Sir Hans Sloane'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
         'Which British computer scientist, inventor of the World Wide Web, was knighted in 2004?', NULL,
         'Sir Tim Berners-Lee', ARRAY['Sir Clive Sinclair', 'Sir Jony Ive', 'Sir James Dyson', 'Sir Frank Whittle', 'Sir Alec Issigonis', 'Sir Christopher Cockerell'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -4986,12 +5294,24 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Sir Francis Drake', ARRAY['Sir Walter Raleigh', 'Sir John Hawkins', 'Sir Martin Frobisher', 'Sir Richard Grenville', 'Sir Humphrey Gilbert', 'Sir Henry Morgan'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
-        'Which Elizabethan courtier, legend says, spread his cloak over a puddle for Elizabeth I?', NULL,
-        'Sir Walter Raleigh', ARRAY['Sir Francis Drake', 'Sir Philip Sidney', 'Sir Thomas More', 'Sir Francis Walsingham', 'Sir Christopher Hatton', 'Sir John Hawkins'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
         'Which Chaucer collection of stories, told by pilgrims, opens with the tale told by a knight?', NULL,
         'The Canterbury Tales', ARRAY['Le Morte d''Arthur', 'Piers Plowman', 'The Decameron', 'The Faerie Queene', 'Troilus and Criseyde', 'The Book of the Duchess'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
+        'Which American tech founder received an honorary British knighthood in 2005 for his charity work?', NULL,
+        'Bill Gates', ARRAY['Steve Jobs', 'Mark Zuckerberg', 'Warren Buffett', 'Jeff Bezos', 'Steve Wozniak', 'Larry Page'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
+        'Which medieval military order took its name from King Solomon''s Temple in Jerusalem?', NULL,
+        'The Knights Templar', ARRAY['The Knights Hospitaller', 'The Teutonic Knights', 'The Order of Santiago', 'The Knights of Columbus', 'The Order of the Garter', 'The Order of Calatrava'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
+        'Who hosted NBC''s "Late Night" from 1982 to 1993 before moving to CBS?', NULL,
+        'David Letterman', ARRAY['Conan O''Brien', 'Jay Leno', 'Johnny Carson', 'Arsenio Hall', 'Craig Kilborn', 'Jimmy Fallon'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'ORIGINAL', NULL,
+        'Which 1980s NBC sitcom starred Harry Anderson as a judge working the late shift in a Manhattan courtroom?', NULL,
+        'Night Court', ARRAY['Barney Miller', 'Cheers', 'Taxi', 'Wings', 'Murphy Brown', 'Head of the Class'], 300, NULL);
 
 -- 400 points
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -5000,16 +5320,32 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'William Marshal', ARRAY['Richard the Lionheart', 'Simon de Montfort', 'Thomas Becket', 'Roger Mortimer', 'Hugh Despenser', 'John of Gaunt'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'ORIGINAL', NULL,
-        'Sir Toby Belch and Sir Andrew Aguecheek are comic knights in which Shakespeare play?', NULL,
-        'Twelfth Night', ARRAY['A Midsummer Night''s Dream', 'As You Like It', 'The Merchant of Venice', 'Much Ado About Nothing', 'The Taming of the Shrew', 'Measure for Measure'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'ORIGINAL', NULL,
         'Which Prime Minister declined Britain''s highest order of chivalry in 1945, after losing an election, but accepted it in 1953?', NULL,
         'Winston Churchill', ARRAY['Clement Attlee', 'Neville Chamberlain', 'Anthony Eden', 'Stanley Baldwin', 'Harold Macmillan', 'David Lloyd George'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'ORIGINAL', NULL,
         'Which alliterative Middle English poem follows a Round Table knight who accepts a beheading challenge from a mysterious green stranger?', NULL,
         'Sir Gawain and the Green Knight', ARRAY['Beowulf', 'Le Morte d''Arthur', 'The Canterbury Tales', 'The Mabinogion', 'Tristan and Iseult', 'The Song of Roland'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
+        'Britain''s most senior order of chivalry, founded by Edward III in the 1340s, is named after what?', NULL,
+        'A garter', ARRAY['A bath', 'A thistle', 'A golden fleece', 'A glove', 'A sash', 'A spur'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
+        'In "One Thousand and One Nights," which storyteller keeps herself alive by leaving each tale unfinished?', NULL,
+        'Scheherazade', ARRAY['Shahryar', 'Dunyazad', 'Sinbad', 'Aladdin', 'Ali Baba', 'Jasmine'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
+        'Which actor played Newman, Jerry''s nemesis on "Seinfeld"?', NULL,
+        'Wayne Knight', ARRAY['Jason Alexander', 'Michael Richards', 'Larry David', 'Patrick Warburton', 'Jerry Stiller', 'Len Lesser'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
+        'What is the act of making someone a knight by touching their shoulders with a sword called?', NULL,
+        'Dubbing', ARRAY['Anointing', 'Crowning', 'Ordaining', 'Christening', 'Saluting', 'Blessing'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
+        'Which Elizabethan courtier, legend says, spread his cloak over a puddle for Elizabeth I?', NULL,
+        'Sir Walter Raleigh', ARRAY['Sir Francis Drake', 'Sir Philip Sidney', 'Sir Thomas More', 'Sir Francis Walsingham', 'Sir Christopher Hatton', 'Sir John Hawkins'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
         'Who wrote "Le Morte d''Arthur," printed by William Caxton in 1485?', NULL,
@@ -5032,10 +5368,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'The Queen of the Night', ARRAY['Pamina', 'Papagena', 'Sarastro', 'Tamino', 'Monostatos', 'Papageno'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
-        'Which American tech founder received an honorary British knighthood in 2005 for his charity work?', NULL,
-        'Bill Gates', ARRAY['Steve Jobs', 'Mark Zuckerberg', 'Warren Buffett', 'Jeff Bezos', 'Steve Wozniak', 'Larry Page'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
         'Which author of the Discworld novels was knighted in 2009?', NULL,
         'Sir Terry Pratchett', ARRAY['Sir Salman Rushdie', 'Sir Kazuo Ishiguro', 'Sir Philip Pullman', 'Sir Michael Morpurgo', 'Sir P. G. Wodehouse', 'Sir Kingsley Amis'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -5054,18 +5386,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
         'Which architect of St Paul''s Cathedral was knighted in 1673?', NULL,
         'Sir Christopher Wren', ARRAY['Sir John Vanbrugh', 'Sir John Soane', 'Sir Charles Barry', 'Sir Edwin Lutyens', 'Sir George Gilbert Scott', 'Sir Robert Smirke'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
-        'Which TV sports broadcast began on ABC in 1970 and moved to ESPN in 2006?', NULL,
-        'Monday Night Football', ARRAY['Sunday Night Football', 'Thursday Night Football', 'NFL Primetime', 'Inside the NFL', 'ABC''s Wide World of Sports', 'NFL Countdown'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
-        'Which medieval military order took its name from King Solomon''s Temple in Jerusalem?', NULL,
-        'The Knights Templar', ARRAY['The Knights Hospitaller', 'The Teutonic Knights', 'The Order of Santiago', 'The Knights of Columbus', 'The Order of the Garter', 'The Order of Calatrava'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'FAMOUS_KNIGHTS_BATCH_1', NULL,
-        'Who hosted NBC''s "Late Night" from 1982 to 1993 before moving to CBS?', NULL,
-        'David Letterman', ARRAY['Conan O''Brien', 'Jay Leno', 'Johnny Carson', 'Arsenio Hall', 'Craig Kilborn', 'Jimmy Fallon'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FAMOUS_KNIGHTS', 'ORIGINAL', NULL,
         'In Malory''s "Le Morte d''Arthur," which knight, the purest of all, achieves the Holy Grail?', NULL,
@@ -5116,6 +5436,14 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
         'What is the name of the undersea city, home to SpongeBob SquarePants, located in the Pacific Ocean?', NULL,
         'Bikini Bottom', ARRAY['Atlantis', 'Coral City', 'Shell City', 'Kelp Harbor', 'Reef Town', 'Seaweed Springs'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
+        'What is the name of Superman''s home city, where he works as a reporter for the Daily Planet?', NULL,
+        'Metropolis', ARRAY['Gotham City', 'Central City', 'Smallville', 'Star City', 'Coast City', 'National City'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
+        'What is the name of the magical kingdom that Dorothy visits after a tornado in "The Wizard of Oz"?', NULL,
+        'Oz', ARRAY['Narnia', 'Wonderland', 'Neverland', 'Fantasia', 'Equestria', 'Candyland'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
         'Where do Winnie-the-Pooh and his friends live?', NULL,
@@ -5169,23 +5497,11 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'From which rocky outcrop does Simba''s family rule in "The Lion King"?', NULL,
         'Pride Rock', ARRAY['The Elephant Graveyard', 'Skull Rock', 'Castle Rock', 'Thunder Rock', 'Lion''s Crest', 'Sunset Ridge'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
-        'In "Shrek 2," what is the name of the kingdom ruled by Fiona''s parents?', NULL,
-        'Far Far Away', ARRAY['Duloc', 'Arendelle', 'Corona', 'Agrabah', 'Neverland', 'Auradon'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
-        'In "Monsters, Inc.," what is the name of the monsters'' city?', NULL,
-        'Monstropolis', ARRAY['Monster Island', 'Scaretown', 'Zootopia', 'Halloween Town', 'Fearville', 'Ghoulsburg'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
         'In "The Wizard of Oz," what does Dorothy follow to find the Wizard?', NULL,
         'The Yellow Brick Road', ARRAY['The Rainbow Road', 'The Golden Highway', 'The Silver Path', 'The Ruby Trail', 'The Cobblestone Lane', 'The Poppy Path'], 100, NULL);
 
 -- 200 points
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
-        'What is the name of Superman''s home city, where he works as a reporter for the Daily Planet?', NULL,
-        'Metropolis', ARRAY['Gotham City', 'Central City', 'Smallville', 'Star City', 'Coast City', 'National City'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
         'What is the name of the fictional African nation, home to Black Panther, famous for its advanced technology made from vibranium?', NULL,
@@ -5200,12 +5516,32 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'The Shire', ARRAY['Rivendell', 'Rohan', 'Gondor', 'Mordor', 'Bree', 'Lothlorien'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
-        'What is the name of the magical kingdom that Dorothy visits after a tornado in "The Wizard of Oz"?', NULL,
-        'Oz', ARRAY['Narnia', 'Wonderland', 'Neverland', 'Fantasia', 'Equestria', 'Candyland'], 200, NULL);
+        'What is the continent on which most of HBO''s "Game of Thrones" takes place, home to the Seven Kingdoms?', NULL,
+        'Westeros', ARRAY['Essos', 'Narnia', 'Middle-earth', 'Azeroth', 'The Shire', 'Valyria'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
+        'What is the name of the lush alien moon, home to the Na''vi, in James Cameron''s "Avatar"?', NULL,
+        'Pandora', ARRAY['Arrakis', 'Endor', 'Vulcan', 'Krypton', 'Namek', 'LV-426'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
+        'What is Superman''s home planet, destroyed just before he was sent to Earth as an infant?', NULL,
+        'Krypton', ARRAY['Vulcan', 'Namek', 'Oa', 'Apokolips', 'New Genesis', 'Thanagar'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
+        'What is the name of the home planet of Mr. Spock in "Star Trek," known for its people''s logical, unemotional culture?', NULL,
+        'Vulcan', ARRAY['Bajor', 'Romulus', 'Andoria', 'Betazed', 'Risa', 'Qo''noS'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
+        'What is the name of the legendary medieval castle and court of King Arthur?', NULL,
+        'Camelot', ARRAY['Avalon', 'Tintagel', 'Winchester', 'Caerleon', 'Cadbury Castle', 'Glastonbury'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
         'What is the name of the fictional town where Homer, Marge, Bart, Lisa, and Maggie Simpson live, famously left unnamed as to which U.S. state it''s in?', NULL,
         'Springfield', ARRAY['Shelbyville', 'Ogdenville', 'North Haverbrook', 'Capital City', 'Quahog', 'Arlen'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
+        'In "Shrek 2," what is the name of the kingdom ruled by Fiona''s parents?', NULL,
+        'Far Far Away', ARRAY['Duloc', 'Arendelle', 'Corona', 'Agrabah', 'Neverland', 'Auradon'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
         'In Disney''s "Aladdin," what is the name of the desert city?', NULL,
@@ -5218,10 +5554,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
         'In Harry Potter, which hidden London street, reached through the Leaky Cauldron, sells wizarding supplies?', NULL,
         'Diagon Alley', ARRAY['Knockturn Alley', 'Hogsmeade', 'Grimmauld Place', 'Spinner''s End', 'Godric''s Hollow', 'Privet Drive'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
-        'In "Stranger Things," what is the name of the Indiana town where the strange events happen?', NULL,
-        'Hawkins', ARRAY['Hill Valley', 'Derry', 'Castle Rock', 'Twin Peaks', 'Sunnydale', 'Haddonfield'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
         'In "The Lord of the Rings," into which volcano must the One Ring be thrown?', NULL,
@@ -5240,18 +5572,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Privet Drive', ARRAY['Grimmauld Place', 'Spinner''s End', 'Wisteria Lane', 'Evergreen Terrace', 'Diagon Alley', 'Magnolia Crescent'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
-        'On which street do the "Desperate Housewives" live?', NULL,
-        'Wisteria Lane', ARRAY['Privet Drive', 'Elm Street', 'Evergreen Terrace', 'Melrose Place', 'Ramsay Street', 'Coronation Street'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
-        'On which uncharted island is King Kong found in the 1933 film?', NULL,
-        'Skull Island', ARRAY['Isla Nublar', 'Monster Island', 'Treasure Island', 'Craggy Island', 'Amity Island', 'Fantasy Island'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
-        'What is the name of the O''Hara family plantation in "Gone with the Wind"?', NULL,
-        'Tara', ARRAY['Twelve Oaks', 'Manderley', 'Pemberley', 'Belle Reve', 'Sutpen''s Hundred', 'Southfork'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
         'In Pixar''s "Cars," in which Route 66 town does Lightning McQueen get stranded?', NULL,
         'Radiator Springs', ARRAY['Thunder Hollow', 'Monstropolis', 'Tailpipe Town', 'Motor City', 'Hubcap Hill', 'Gasket Gulch'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -5266,24 +5586,36 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
 -- 300 points
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
-        'What is the continent on which most of HBO''s "Game of Thrones" takes place, home to the Seven Kingdoms?', NULL,
-        'Westeros', ARRAY['Essos', 'Narnia', 'Middle-earth', 'Azeroth', 'The Shire', 'Valyria'], 300, NULL);
+        'In "The Lord of the Rings," in what hidden Elvish valley, home to Elrond, is the Fellowship of the Ring formed?', NULL,
+        'Rivendell', ARRAY['Lothlorien', 'The Grey Havens', 'Mirkwood', 'Fangorn', 'Isengard', 'Dol Guldur'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
-        'What is the name of the lush alien moon, home to the Na''vi, in James Cameron''s "Avatar"?', NULL,
-        'Pandora', ARRAY['Arrakis', 'Endor', 'Vulcan', 'Krypton', 'Namek', 'LV-426'], 300, NULL);
+        'In James Hilton''s 1933 novel "Lost Horizon," what is the hidden Himalayan valley where people age incredibly slowly?', NULL,
+        'Shangri-La', ARRAY['Avalon', 'Eldorado', 'Atlantis', 'Xanadu', 'Lemuria', 'Agartha'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
-        'What is Superman''s home planet, destroyed just before he was sent to Earth as an infant?', NULL,
-        'Krypton', ARRAY['Vulcan', 'Namek', 'Oa', 'Apokolips', 'New Genesis', 'Thanagar'], 300, NULL);
+        'What is the name of the legendary lost city of gold that lured many Spanish conquistadors into the South American jungle?', NULL,
+        'El Dorado', ARRAY['Atlantis', 'Shangri-La', 'Cibola', 'Paititi', 'Zerzura', 'Lemuria'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
-        'What is the name of the home planet of Mr. Spock in "Star Trek," known for its people''s logical, unemotional culture?', NULL,
-        'Vulcan', ARRAY['Bajor', 'Romulus', 'Andoria', 'Betazed', 'Risa', 'Qo''noS'], 300, NULL);
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
+        'In "Monsters, Inc.," what is the name of the monsters'' city?', NULL,
+        'Monstropolis', ARRAY['Monster Island', 'Scaretown', 'Zootopia', 'Halloween Town', 'Fearville', 'Ghoulsburg'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
-        'What is the name of the legendary medieval castle and court of King Arthur?', NULL,
-        'Camelot', ARRAY['Avalon', 'Tintagel', 'Winchester', 'Caerleon', 'Cadbury Castle', 'Glastonbury'], 300, NULL);
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
+        'In "Stranger Things," what is the name of the Indiana town where the strange events happen?', NULL,
+        'Hawkins', ARRAY['Hill Valley', 'Derry', 'Castle Rock', 'Twin Peaks', 'Sunnydale', 'Haddonfield'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
+        'On which street do the "Desperate Housewives" live?', NULL,
+        'Wisteria Lane', ARRAY['Privet Drive', 'Elm Street', 'Evergreen Terrace', 'Melrose Place', 'Ramsay Street', 'Coronation Street'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
+        'On which uncharted island is King Kong found in the 1933 film?', NULL,
+        'Skull Island', ARRAY['Isla Nublar', 'Monster Island', 'Treasure Island', 'Craggy Island', 'Amity Island', 'Fantasy Island'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
+        'What is the name of the O''Hara family plantation in "Gone with the Wind"?', NULL,
+        'Tara', ARRAY['Twelve Oaks', 'Manderley', 'Pemberley', 'Belle Reve', 'Sutpen''s Hundred', 'Southfork'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
         'Which planet, Princess Leia''s home, is destroyed by the Death Star?', NULL,
@@ -5306,24 +5638,12 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Bedford Falls', ARRAY['Pottersville', 'Grover''s Corners', 'Mayberry', 'Hill Valley', 'Pleasantville', 'River City'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
-        'In "The Handmaid''s Tale," what is the name of the regime that replaced the United States?', NULL,
-        'Gilead', ARRAY['Panem', 'Oceania', 'Airstrip One', 'Eastasia', 'Mega-City One', 'Galt''s Gulch'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
-        'What is the name of the Doctor''s home planet in "Doctor Who"?', NULL,
-        'Gallifrey', ARRAY['Skaro', 'Mondas', 'Trenzalore', 'Telos', 'Krypton', 'Vulcan'], 300, NULL);
+        'Which 1516 book by Thomas More named an imaginary island with an ideal society, adding a word to English?', NULL,
+        'Utopia', ARRAY['Atlantis', 'Erewhon', 'Arcadia', 'Oceana', 'Elysium', 'Shangri-La'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
         'What is the Simpson family''s street address?', NULL,
         '742 Evergreen Terrace', ARRAY['31 Spooner Street', '1313 Mockingbird Lane', '0001 Cemetery Lane', '124 Conch Street', '4 Privet Drive', '12 Grimmauld Place'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
-        'In "Jaws," which island resort town is terrorized by a great white shark?', NULL,
-        'Amity Island', ARRAY['Craggy Island', 'Summerisle', 'Fantasy Island', 'Isla Sorna', 'Kirrin Island', 'Cabot Cove'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
-        'In "Pride and Prejudice," what is the name of Mr. Darcy''s grand estate?', NULL,
-        'Pemberley', ARRAY['Netherfield', 'Longbourn', 'Thornfield Hall', 'Manderley', 'Mansfield Park', 'Rosings Park'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
         'Which flat world, carried on four elephants on the back of a giant turtle, is the setting of dozens of Terry Pratchett novels?', NULL,
@@ -5348,24 +5668,24 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
 -- 400 points
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
-        'In "The Lord of the Rings," in what hidden Elvish valley, home to Elrond, is the Fellowship of the Ring formed?', NULL,
-        'Rivendell', ARRAY['Lothlorien', 'The Grey Havens', 'Mirkwood', 'Fangorn', 'Isengard', 'Dol Guldur'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
         'What is the name of the fictional Pacific island where the dinosaur theme park in "Jurassic Park" is located?', NULL,
         'Isla Nublar', ARRAY['Isla Sorna', 'Skull Island', 'Isla de Muerta', 'Monster Island', 'Isla Matanceros', 'Isla Pena'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
-        'In James Hilton''s 1933 novel "Lost Horizon," what is the hidden Himalayan valley where people age incredibly slowly?', NULL,
-        'Shangri-La', ARRAY['Avalon', 'Eldorado', 'Atlantis', 'Xanadu', 'Lemuria', 'Agartha'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
-        'What is the name of the legendary lost city of gold that lured many Spanish conquistadors into the South American jungle?', NULL,
-        'El Dorado', ARRAY['Atlantis', 'Shangri-La', 'Cibola', 'Paititi', 'Zerzura', 'Lemuria'], 400, NULL);
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
+        'In "The Handmaid''s Tale," what is the name of the regime that replaced the United States?', NULL,
+        'Gilead', ARRAY['Panem', 'Oceania', 'Airstrip One', 'Eastasia', 'Mega-City One', 'Galt''s Gulch'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
-        'Which 1516 book by Thomas More named an imaginary island with an ideal society, adding a word to English?', NULL,
-        'Utopia', ARRAY['Atlantis', 'Erewhon', 'Arcadia', 'Oceana', 'Elysium', 'Shangri-La'], 400, NULL);
+        'What is the name of the Doctor''s home planet in "Doctor Who"?', NULL,
+        'Gallifrey', ARRAY['Skaro', 'Mondas', 'Trenzalore', 'Telos', 'Krypton', 'Vulcan'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
+        'In "Jaws," which island resort town is terrorized by a great white shark?', NULL,
+        'Amity Island', ARRAY['Craggy Island', 'Summerisle', 'Fantasy Island', 'Isla Sorna', 'Kirrin Island', 'Cabot Cove'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
+        'In "Pride and Prejudice," what is the name of Mr. Darcy''s grand estate?', NULL,
+        'Pemberley', ARRAY['Netherfield', 'Longbourn', 'Thornfield Hall', 'Manderley', 'Mansfield Park', 'Rosings Park'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
         'Which California town, built over a "Hellmouth," is home to Buffy the Vampire Slayer?', NULL,
@@ -8393,6 +8713,10 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Which country is most famous worldwide for its precision watchmaking industry?', NULL,
         'Switzerland', ARRAY['Germany', 'Japan', 'France', 'Italy', 'Austria', 'Belgium'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
+        'What is the name for the twice-yearly practice of setting clocks forward in spring and back in fall?', NULL,
+        'Daylight saving time', ARRAY['Standard time', 'Universal time', 'Leap time', 'Equinox adjustment', 'Solar time', 'Zone time'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'How many seconds are in an hour?', NULL,
         '3,600', ARRAY['360', '600', '1,200', '2,400', '6,000', '36,000'], 100, NULL);
@@ -8408,10 +8732,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'In which 1993 film does Bill Murray''s weatherman relive the same day over and over?', NULL,
         'Groundhog Day', ARRAY['Scrooged', 'Ghostbusters', 'Edge of Tomorrow', 'Palm Springs', 'Click', '50 First Dates'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
-        'How long is a fortnight?', NULL,
-        'Two weeks', ARRAY['Four nights', 'Ten days', 'Four weeks', 'One month', 'Fourteen hours', 'Forty days'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'In "Alice''s Adventures in Wonderland," which character is always late and checks a pocket watch?', NULL,
@@ -8430,16 +8750,12 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Hickory Dickory Dock', ARRAY['Three Blind Mice', 'Hey Diddle Diddle', 'Sing a Song of Sixpence', 'Pop Goes the Weasel', 'Ding Dong Bell', 'Little Miss Muffet'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
-        'Which 1954 Bill Haley & His Comets hit begins "One, two, three o''clock, four o''clock, rock"?', NULL,
-        '"Rock Around the Clock"', ARRAY['"Shake, Rattle and Roll"', '"See You Later, Alligator"', '"Johnny B. Goode"', '"Jailhouse Rock"', '"Great Balls of Fire"', '"Blue Suede Shoes"'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'By what time must Cinderella leave the royal ball?', NULL,
         'Midnight', ARRAY['9 p.m.', '10 p.m.', '11 p.m.', '1 a.m.', 'Sunset', 'Dawn'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
-        'The Black Forest, home of the cuckoo clock, is in which country?', NULL,
-        'Germany', ARRAY['Switzerland', 'Austria', 'France', 'Czech Republic', 'Poland', 'Belgium'], 100, NULL);
+        'What is one-thousandth of a second called?', NULL,
+        'A millisecond', ARRAY['A microsecond', 'A nanosecond', 'A centisecond', 'A picosecond', 'A decisecond', 'A kilosecond'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
         'In Disney''s "Beauty and the Beast," what has the Beast''s fussy head servant Cogsworth been turned into?', NULL,
@@ -8452,6 +8768,10 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
         'How many full weeks are in a year?', NULL,
         '52', ARRAY['48', '50', '51', '53', '54', '56'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
+        'A golden wedding anniversary celebrates how many years of marriage?', NULL,
+        '50', ARRAY['25', '30', '40', '60', '70', '75'], 100, NULL);
 
 -- 200 points
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -8468,16 +8788,28 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         '"Time After Time"', ARRAY['"Girls Just Want to Have Fun"', '"True Colors"', '"She Bop"', '"All Through the Night"', '"Money Changes Everything"', '"The Goonies ''R'' Good Enough"'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
-        'Which Green Day song, subtitled "(Time of Your Life)," became a graduation and prom staple?', NULL,
-        'Good Riddance', ARRAY['Basket Case', 'When I Come Around', 'Boulevard of Broken Dreams', 'Wake Me Up When September Ends', 'American Idiot', '21 Guns'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
-        'What is the name for the twice-yearly practice of setting clocks forward in spring and back in fall?', NULL,
-        'Daylight saving time', ARRAY['Standard time', 'Universal time', 'Leap time', 'Equinox adjustment', 'Solar time', 'Zone time'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
         'Which ancient monument in England, aligned with the solstices, is believed to have functioned partly as an astronomical calendar?', NULL,
         'Stonehenge', ARRAY['Avebury', 'The Ring of Brodgar', 'Newgrange', 'Callanish Stones', 'Carnac Stones', 'Silbury Hill'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
+        'What is the name of the London park and former royal observatory through which the Prime Meridian (0 degrees longitude) passes?', NULL,
+        'Greenwich', ARRAY['Hyde Park', 'Kew Gardens', 'Regent''s Park', 'Hampstead Heath', 'Richmond Park', 'Kensington Gardens'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
+        'What kind of clock is used to define the official length of a second?', NULL,
+        'An atomic clock', ARRAY['A quartz clock', 'A pendulum clock', 'A marine chronometer', 'A radio clock', 'A mechanical clock', 'A sidereal clock'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
+        'How long is a fortnight?', NULL,
+        'Two weeks', ARRAY['Four nights', 'Ten days', 'Four weeks', 'One month', 'Fourteen hours', 'Forty days'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
+        'Which 1954 Bill Haley & His Comets hit begins "One, two, three o''clock, four o''clock, rock"?', NULL,
+        '"Rock Around the Clock"', ARRAY['"Shake, Rattle and Roll"', '"See You Later, Alligator"', '"Johnny B. Goode"', '"Jailhouse Rock"', '"Great Balls of Fire"', '"Blue Suede Shoes"'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
+        'The Black Forest, home of the cuckoo clock, is in which country?', NULL,
+        'Germany', ARRAY['Switzerland', 'Austria', 'France', 'Czech Republic', 'Poland', 'Belgium'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'What is the name of the Doctor''s time-traveling police box in "Doctor Who"?', NULL,
@@ -8492,20 +8824,8 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         '525,600', ARRAY['525,000', '365,000', '8,760', '52,560', '5,256,000', '31,536,000'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
-        'What is the name of Salvador Dalí''s 1931 painting of melting clocks?', NULL,
-        'The Persistence of Memory', ARRAY['Time Transfixed', 'The Burning Giraffe', 'The Elephants', 'Metamorphosis of Narcissus', 'Swans Reflecting Elephants', 'The Son of Man'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
-        'What does Public Enemy''s Flavor Flav famously wear around his neck?', NULL,
-        'A giant clock', ARRAY['A giant gold chain', 'A giant whistle', 'A giant padlock', 'A giant dollar sign', 'A giant compass', 'A giant crucifix'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'How many minutes are in a day?', NULL,
         '1,440', ARRAY['1,044', '1,200', '1,240', '1,600', '2,400', '3,600'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
-        'What speed must Doc Brown''s DeLorean reach to travel through time?', NULL,
-        '88 mph', ARRAY['55 mph', '66 mph', '77 mph', '99 mph', '100 mph', '121 mph'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'How many hours are in a week?', NULL,
@@ -8527,19 +8847,19 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Who wrote the 1895 novel "The Time Machine"?', NULL,
         'H.G. Wells', ARRAY['Jules Verne', 'Mark Twain', 'Arthur Conan Doyle', 'Robert Louis Stevenson', 'Aldous Huxley', 'Edgar Rice Burroughs'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
+        'Which crystal keeps time in most modern battery-powered watches?', NULL,
+        'Quartz', ARRAY['Ruby', 'Sapphire', 'Diamond', 'Topaz', 'Amethyst', 'Garnet'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
         'Which singer had a 1989 hit with "If I Could Turn Back Time"?', NULL,
         'Cher', ARRAY['Tina Turner', 'Pat Benatar', 'Bonnie Tyler', 'Belinda Carlisle', 'Cyndi Lauper', 'Madonna'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
-        'A golden wedding anniversary celebrates how many years of marriage?', NULL,
-        '50', ARRAY['25', '30', '40', '60', '70', '75'], 200, NULL);
 
 -- 300 points
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
-        'What is the name of the London park and former royal observatory through which the Prime Meridian (0 degrees longitude) passes?', NULL,
-        'Greenwich', ARRAY['Hyde Park', 'Kew Gardens', 'Regent''s Park', 'Hampstead Heath', 'Richmond Park', 'Kensington Gardens'], 300, NULL);
+        'Which Green Day song, subtitled "(Time of Your Life)," became a graduation and prom staple?', NULL,
+        'Good Riddance', ARRAY['Basket Case', 'When I Come Around', 'Boulevard of Broken Dreams', 'Wake Me Up When September Ends', 'American Idiot', '21 Guns'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
         'Which 1973 Pink Floyd album includes "Time," the song that opens with a chorus of ringing alarm clocks?', NULL,
@@ -8549,17 +8869,21 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'What was the clepsydra, used to tell time in ancient Egypt and Greece?', NULL,
         'A water clock', ARRAY['A sundial', 'An hourglass', 'A candle clock', 'An astrolabe', 'An incense clock', 'A shadow clock'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
-        'What kind of clock is used to define the official length of a second?', NULL,
-        'An atomic clock', ARRAY['A quartz clock', 'A pendulum clock', 'A marine chronometer', 'A radio clock', 'A mechanical clock', 'A sidereal clock'], 300, NULL);
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
+        'What is the name of Salvador Dalí''s 1931 painting of melting clocks?', NULL,
+        'The Persistence of Memory', ARRAY['Time Transfixed', 'The Burning Giraffe', 'The Elephants', 'Metamorphosis of Narcissus', 'Swans Reflecting Elephants', 'The Son of Man'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
+        'What does Public Enemy''s Flavor Flav famously wear around his neck?', NULL,
+        'A giant clock', ARRAY['A giant gold chain', 'A giant whistle', 'A giant padlock', 'A giant dollar sign', 'A giant compass', 'A giant crucifix'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
+        'What speed must Doc Brown''s DeLorean reach to travel through time?', NULL,
+        '88 mph', ARRAY['55 mph', '66 mph', '77 mph', '99 mph', '100 mph', '121 mph'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'What do the letters "a.m." stand for?', NULL,
         'Ante meridiem', ARRAY['After midnight', 'Ante matutinum', 'Anno meridiem', 'Ad meridiem', 'Ante mane', 'Ab media'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
-        'On a sun clock, what is the name of the pointer that casts the shadow?', NULL,
-        'The gnomon', ARRAY['The obelisk', 'The dial plate', 'The meridian', 'The fulcrum', 'The arbor', 'The vane'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'London''s Great Clock of Westminster is housed in which tower, renamed in 2012 for the Diamond Jubilee?', NULL,
@@ -8568,14 +8892,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'The marine chronometer, perfected in the 1700s, solved which problem for sailors?', NULL,
         'Finding longitude at sea', ARRAY['Finding latitude at sea', 'Measuring water depth', 'Predicting the tides', 'Measuring a ship''s speed', 'Finding magnetic north', 'Forecasting storms'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
-        'Which crystal keeps time in most modern battery-powered watches?', NULL,
-        'Quartz', ARRAY['Ruby', 'Sapphire', 'Diamond', 'Topaz', 'Amethyst', 'Garnet'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
-        'At the Mad Hatter''s tea party in "Alice''s Adventures in Wonderland," what time is it always?', NULL,
-        'Six o''clock', ARRAY['Three o''clock', 'Four o''clock', 'Five o''clock', 'Seven o''clock', 'Noon', 'Teatime on Sunday'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'Which animal comes first in the 12-year cycle of the Chinese zodiac?', NULL,
@@ -8590,12 +8906,12 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         '20', ARRAY['10', '12', '25', '40', '50', '100'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
-        'What is one-thousandth of a second called?', NULL,
-        'A millisecond', ARRAY['A microsecond', 'A nanosecond', 'A centisecond', 'A picosecond', 'A decisecond', 'A kilosecond'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'How many official time zones does China use?', NULL,
         '1', ARRAY['2', '3', '4', '5', '6', '7'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
+        'What does the Latin phrase "tempus fugit" mean?', NULL,
+        'Time flies', ARRAY['Time heals', 'Time is money', 'Seize the day', 'Time will tell', 'Remember death', 'Time stands still'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
         'Which day of the week is named after Odin, the chief Norse god?', NULL,
@@ -8616,6 +8932,10 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
         'In 1883, which industry got the United States and Canada to adopt standard time zones?', NULL,
         'The railroads', ARRAY['The telegraph companies', 'The shipping lines', 'The banks', 'The newspapers', 'The postal service', 'The stock exchanges'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
+        'Before it was renamed for an emperor, which month did the Romans call Sextilis?', NULL,
+        'August', ARRAY['June', 'July', 'September', 'October', 'March', 'December'], 300, NULL);
 
 -- 400 points
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -8638,6 +8958,14 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
         'According to Albert Einstein''s theory of relativity, what is the term for time passing at different rates depending on relative velocity or gravity?', NULL,
         'Time dilation', ARRAY['Spacetime curvature', 'Length contraction', 'Redshift', 'Quantum tunneling', 'Gravitational lensing', 'Frame dragging'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
+        'On a sun clock, what is the name of the pointer that casts the shadow?', NULL,
+        'The gnomon', ARRAY['The obelisk', 'The dial plate', 'The meridian', 'The fulcrum', 'The arbor', 'The vane'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
+        'At the Mad Hatter''s tea party in "Alice''s Adventures in Wonderland," what time is it always?', NULL,
+        'Six o''clock', ARRAY['Three o''clock', 'Four o''clock', 'Five o''clock', 'Seven o''clock', 'Noon', 'Teatime on Sunday'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'Which 1960s band had a hit with "Time of the Season"?', NULL,
@@ -8679,17 +9007,9 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Which ancient civilization is credited with splitting the day into 24 hours?', NULL,
         'The Egyptians', ARRAY['The Babylonians', 'The Greeks', 'The Romans', 'The Sumerians', 'The Chinese', 'The Maya'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
-        'What does the Latin phrase "tempus fugit" mean?', NULL,
-        'Time flies', ARRAY['Time heals', 'Time is money', 'Seize the day', 'Time will tell', 'Remember death', 'Time stands still'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
         'Which composer wrote the "Clock" Symphony, nicknamed for the tick-tock rhythm of its slow movement?', NULL,
         'Joseph Haydn', ARRAY['Wolfgang Amadeus Mozart', 'Ludwig van Beethoven', 'Franz Schubert', 'Felix Mendelssohn', 'Johannes Brahms', 'Antonín Dvořák'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
-        'Before it was renamed for an emperor, which month did the Romans call Sextilis?', NULL,
-        'August', ARRAY['June', 'July', 'September', 'October', 'March', 'December'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
         'Under the Gregorian calendar''s rules, which of these years was NOT a leap year?', NULL,
@@ -10949,6 +11269,14 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Which Eagles song warns "you can check out any time you like, but you can never leave"?', NULL,
         '"Hotel California"', ARRAY['"Take It Easy"', '"Desperado"', '"Life in the Fast Lane"', '"New Kid in Town"', '"Witchy Woman"', '"Heartache Tonight"'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
+        'Which Journey song, a karaoke staple, urges listeners to "hold on to that feelin''" in its final chorus?', NULL,
+        '"Don''t Stop Believin''"', ARRAY['"Any Way You Want It"', '"Open Arms"', '"Faithfully"', '"Wheel in the Sky"', '"Separate Ways"', '"Lights"'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
+        'Which Simon & Garfunkel song begins "Hello darkness, my old friend"?', NULL,
+        '"The Sound of Silence"', ARRAY['"Mrs. Robinson"', '"Bridge over Troubled Water"', '"Scarborough Fair"', '"The Boxer"', '"America"', '"Cecilia"'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which ABBA song begins a verse with "Young and sweet, only seventeen"?', NULL,
         'Dancing Queen', ARRAY['Mamma Mia', 'Waterloo', 'Fernando', 'Take a Chance on Me', 'The Winner Takes It All', 'Super Trouper'], 100, NULL);
@@ -10960,10 +11288,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Michael Jackson song warns "Something evil''s lurking in the dark"?', NULL,
         'Thriller', ARRAY['Beat It', 'Billie Jean', 'Bad', 'Smooth Criminal', 'Black or White', 'Man in the Mirror'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'In "Over the Rainbow," troubles melt like what?', NULL,
-        'Lemon drops', ARRAY['Snowflakes', 'Ice cream', 'Butter', 'Candle wax', 'Raindrops', 'Chocolate'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Beatles song urges "Take a sad song and make it better"?', NULL,
@@ -10984,10 +11308,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which disco anthem opens "At first I was afraid, I was petrified"?', NULL,
         'I Will Survive', ARRAY['I''m Every Woman', 'Never Can Say Goodbye', 'It''s Raining Men', 'Last Dance', 'Hot Stuff', 'I Feel Love'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which Bob Marley song promises "every little thing gonna be all right"?', NULL,
-        'Three Little Birds', ARRAY['One Love', 'No Woman, No Cry', 'Redemption Song', 'Is This Love', 'Buffalo Soldier', 'Jamming'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'In "Jingle Bells," how many horses pull the open sleigh?', NULL,
@@ -11012,24 +11332,20 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
 -- 200 points
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
-        'Which Journey song, a karaoke staple, urges listeners to "hold on to that feelin''" in its final chorus?', NULL,
-        '"Don''t Stop Believin''"', ARRAY['"Any Way You Want It"', '"Open Arms"', '"Faithfully"', '"Wheel in the Sky"', '"Separate Ways"', '"Lights"'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
-        'According to the lyrics of Billy Joel''s "Piano Man," what specific object in the bar "smells like a beer"?', NULL,
-        'The microphone', ARRAY['The jukebox', 'The piano', 'The bartender''s rag', 'The carpet', 'The barstool', 'The ashtray'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
-        'Which Simon & Garfunkel song begins "Hello darkness, my old friend"?', NULL,
-        '"The Sound of Silence"', ARRAY['"Mrs. Robinson"', '"Bridge over Troubled Water"', '"Scarborough Fair"', '"The Boxer"', '"America"', '"Cecilia"'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
         'According to Taylor Swift''s hit song "Anti-Hero," who is explicitly named as "the problem"?', NULL,
         'Me (the singer herself)', ARRAY['You', 'Him', 'Her', 'We', 'They', 'It'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
         'Which Bob Dylan song asks "How many roads must a man walk down, before you call him a man?"', NULL,
         '"Blowin'' in the Wind"', ARRAY['"The Times They Are a-Changin''"', '"Like a Rolling Stone"', '"Mr. Tambourine Man"', '"Knockin'' on Heaven''s Door"', '"All Along the Watchtower"', '"Masters of War"'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
+        'In "Over the Rainbow," troubles melt like what?', NULL,
+        'Lemon drops', ARRAY['Snowflakes', 'Ice cream', 'Butter', 'Candle wax', 'Raindrops', 'Chocolate'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
+        'Which Bob Marley song promises "every little thing gonna be all right"?', NULL,
+        'Three Little Birds', ARRAY['One Love', 'No Woman, No Cry', 'Redemption Song', 'Is This Love', 'Buffalo Soldier', 'Jamming'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Bryan Adams song begins "I got my first real six-string"?', NULL,
@@ -11046,14 +11362,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Adele song laments "We could have had it all"?', NULL,
         'Rolling in the Deep', ARRAY['Someone Like You', 'Hello', 'Set Fire to the Rain', 'Skyfall', 'Easy on Me', 'Chasing Pavements'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which Toto song admits "It''s gonna take a lot to drag me away from you"?', NULL,
-        'Africa', ARRAY['Rosanna', 'Hold the Line', 'I''ll Be Over You', '99', 'Pamela', 'Georgy Porgy'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which Johnny Cash song begins "I keep a close watch on this heart of mine"?', NULL,
-        'I Walk the Line', ARRAY['Ring of Fire', 'Folsom Prison Blues', 'A Boy Named Sue', 'Man in Black', 'Jackson', 'Get Rhythm'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Dolly Parton song opens "Tumble outta bed and I stumble to the kitchen"?', NULL,
@@ -11090,16 +11398,24 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Louis Armstrong song begins "I see trees of green"?', NULL,
         'What a Wonderful World', ARRAY['Hello, Dolly!', 'La Vie en Rose', 'Mack the Knife', 'When the Saints Go Marching In', 'Moon River', 'Blueberry Hill'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
+        'Which OutKast song tells you to "Shake it like a Polaroid picture"?', NULL,
+        'Hey Ya!', ARRAY['Ms. Jackson', 'Roses', 'The Way You Move', 'So Fresh, So Clean', 'B.O.B.', 'Rosa Parks'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
+        'Which Michael Jackson song keeps asking "Annie, are you OK?"', NULL,
+        'Smooth Criminal', ARRAY['Dirty Diana', 'Bad', 'Beat It', 'Billie Jean', 'Black or White', 'The Way You Make Me Feel'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
+        'Which Bee Gees song begins "Well, you can tell by the way I use my walk"?', NULL,
+        'Stayin'' Alive', ARRAY['Night Fever', 'How Deep Is Your Love', 'You Should Be Dancing', 'Jive Talkin''', 'More Than a Woman', 'Tragedy'], 200, NULL);
 
 -- 300 points
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
-        'Which Queen song declares "Jaws was never my scene, and I don''t like Star Wars"?', NULL,
-        '"Bicycle Race"', ARRAY['"Fat Bottomed Girls"', '"I''m in Love with My Car"', '"Don''t Stop Me Now"', '"Crazy Little Thing Called Love"', '"Good Old-Fashioned Lover Boy"', '"Play the Game"'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
-        'In "American Pie," what was the young Don McLean delivering when "February made me shiver"?', NULL,
-        'Newspapers', ARRAY['Milk', 'Groceries', 'Mail', 'Pizzas', 'Flowers', 'Telegrams'], 300, NULL);
+        'According to the lyrics of Billy Joel''s "Piano Man," what specific object in the bar "smells like a beer"?', NULL,
+        'The microphone', ARRAY['The jukebox', 'The piano', 'The bartender''s rag', 'The carpet', 'The barstool', 'The ashtray'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
         'In Suzanne Vega''s "Tom''s Diner," what is the singer waiting at the counter for the man to pour?', NULL,
@@ -11113,9 +11429,17 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Which Queen song, co-written with David Bowie, repeats the line "This is our last dance" alongside the title phrase?', NULL,
         '"Under Pressure"', ARRAY['"Bohemian Rhapsody"', '"Radio Ga Ga"', '"Somebody to Love"', '"Killer Queen"', '"Don''t Stop Me Now"', '"We Are the Champions"'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
+        'Which Billy Joel song lists a rapid sequence of historical names and events from 1949 to 1989 in its chorus, titled after its own refrain?', NULL,
+        '"We Didn''t Start the Fire"', ARRAY['"Piano Man"', '"Uptown Girl"', '"Movin'' Out (Anthony''s Song)"', '"Only the Good Die Young"', '"My Life"', '"Allentown"'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which Prince song opens with the sermon "Dearly beloved, we are gathered here today"?', NULL,
-        'Let''s Go Crazy', ARRAY['Purple Rain', 'When Doves Cry', '1999', 'Kiss', 'Little Red Corvette', 'Raspberry Beret'], 300, NULL);
+        'Which Toto song admits "It''s gonna take a lot to drag me away from you"?', NULL,
+        'Africa', ARRAY['Rosanna', 'Hold the Line', 'I''ll Be Over You', '99', 'Pamela', 'Georgy Porgy'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
+        'Which Johnny Cash song begins "I keep a close watch on this heart of mine"?', NULL,
+        'I Walk the Line', ARRAY['Ring of Fire', 'Folsom Prison Blues', 'A Boy Named Sue', 'Man in Black', 'Jackson', 'Get Rhythm'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Elton John song predicts "I''m gonna be high as a kite by then"?', NULL,
@@ -11134,24 +11458,12 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Born to Run', ARRAY['Thunder Road', 'Born in the U.S.A.', 'Dancing in the Dark', 'Glory Days', 'The River', 'Badlands'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which Simon & Garfunkel song tells its subject "Jesus loves you more than you will know"?', NULL,
-        'Mrs. Robinson', ARRAY['The Boxer', 'Cecilia', 'America', 'Scarborough Fair', 'Homeward Bound', 'Bridge over Troubled Water'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Leonard Cohen song begins "I''ve heard there was a secret chord"?', NULL,
         'Hallelujah', ARRAY['Suzanne', 'So Long, Marianne', 'Bird on the Wire', 'Famous Blue Raincoat', 'Everybody Knows', 'Dance Me to the End of Love'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Radiohead song confesses "I wish I was special"?', NULL,
         'Creep', ARRAY['Karma Police', 'High and Dry', 'No Surprises', 'Fake Plastic Trees', 'Paranoid Android', 'Just'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which OutKast song tells you to "Shake it like a Polaroid picture"?', NULL,
-        'Hey Ya!', ARRAY['Ms. Jackson', 'Roses', 'The Way You Move', 'So Fresh, So Clean', 'B.O.B.', 'Rosa Parks'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which Michael Jackson song keeps asking "Annie, are you OK?"', NULL,
-        'Smooth Criminal', ARRAY['Dirty Diana', 'Bad', 'Beat It', 'Billie Jean', 'Black or White', 'The Way You Make Me Feel'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Rolling Stones song begins "Please allow me to introduce myself"?', NULL,
@@ -11162,18 +11474,34 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Sweet Home Alabama', ARRAY['Free Bird', 'Simple Man', 'Gimme Three Steps', 'Tuesday''s Gone', 'That Smell', 'Saturday Night Special'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which Bob Dylan song asks "How does it feel to be on your own"?', NULL,
-        'Like a Rolling Stone', ARRAY['Mr. Tambourine Man', 'Positively 4th Street', 'Subterranean Homesick Blues', 'It Ain''t Me Babe', 'Tangled Up in Blue', 'Just Like a Woman'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which 1982 hit chants "Too-ra-loo-ra, too-ra-loo-rye-ay"?', NULL,
         'Come On Eileen', ARRAY['Tainted Love', 'Don''t You Want Me', 'Karma Chameleon', 'The Safety Dance', 'Mickey', 'Our House'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which Bee Gees song begins "Well, you can tell by the way I use my walk"?', NULL,
-        'Stayin'' Alive', ARRAY['Night Fever', 'How Deep Is Your Love', 'You Should Be Dancing', 'Jive Talkin''', 'More Than a Woman', 'Tragedy'], 300, NULL);
+        'Which Joni Mitchell song complains "They paved paradise and put up a parking lot"?', NULL,
+        'Big Yellow Taxi', ARRAY['Both Sides Now', 'Woodstock', 'A Case of You', 'Help Me', 'River', 'Free Man in Paris'], 300, 'Joni Mitchell wrote it after seeing a sprawling parking lot from her hotel window in Hawaii.');
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
+        'Which 1985 Dire Straits hit opens with Sting singing "I want my MTV"?', NULL,
+        'Money for Nothing', ARRAY['Sultans of Swing', 'Walk of Life', 'Brothers in Arms', 'Romeo and Juliet', 'So Far Away', 'Private Investigations'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
+        'Which Elton John song originally bid "Goodbye, Norma Jean"?', NULL,
+        'Candle in the Wind', ARRAY['Tiny Dancer', 'Your Song', 'Daniel', 'Sacrifice', 'Don''t Let the Sun Go Down on Me', 'Nikita'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
+        'Which Harry Chapin song ends with a father realizing "He''d grown up just like me"?', NULL,
+        'Cat''s in the Cradle', ARRAY['Taxi', 'W*O*L*D', 'Circle', 'Sniper', 'Sequel', 'Better Place to Be'], 300, NULL);
 
 -- 400 points
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
+        'Which Queen song declares "Jaws was never my scene, and I don''t like Star Wars"?', NULL,
+        '"Bicycle Race"', ARRAY['"Fat Bottomed Girls"', '"I''m in Love with My Car"', '"Don''t Stop Me Now"', '"Crazy Little Thing Called Love"', '"Good Old-Fashioned Lover Boy"', '"Play the Game"'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
+        'In "American Pie," what was the young Don McLean delivering when "February made me shiver"?', NULL,
+        'Newspapers', ARRAY['Milk', 'Groceries', 'Mail', 'Pizzas', 'Flowers', 'Telegrams'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
         'Which Fleetwood Mac song, from the "Rumours" album, repeats the line "players only love you when they''re playing"?', NULL,
@@ -11184,12 +11512,20 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         '"It''s the End of the World as We Know It (And I Feel Fine)"', ARRAY['"Losing My Religion"', '"Man on the Moon"', '"Stand"', '"The One I Love"', '"Shiny Happy People"', '"Everybody Hurts"'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
-        'Which Billy Joel song lists a rapid sequence of historical names and events from 1949 to 1989 in its chorus, titled after its own refrain?', NULL,
-        '"We Didn''t Start the Fire"', ARRAY['"Piano Man"', '"Uptown Girl"', '"Movin'' Out (Anthony''s Song)"', '"Only the Good Die Young"', '"My Life"', '"Allentown"'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
         'Which Don McLean song opens with "Starry, starry night, paint your palette blue and grey"?', NULL,
         '"Vincent"', ARRAY['"American Pie"', '"Castles in the Air"', '"And I Love You So"', '"Crying"', '"Wonderful Baby"', '"Dreidel"'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
+        'Which Prince song opens with the sermon "Dearly beloved, we are gathered here today"?', NULL,
+        'Let''s Go Crazy', ARRAY['Purple Rain', 'When Doves Cry', '1999', 'Kiss', 'Little Red Corvette', 'Raspberry Beret'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
+        'Which Simon & Garfunkel song tells its subject "Jesus loves you more than you will know"?', NULL,
+        'Mrs. Robinson', ARRAY['The Boxer', 'Cecilia', 'America', 'Scarborough Fair', 'Homeward Bound', 'Bridge over Troubled Water'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
+        'Which Bob Dylan song asks "How does it feel to be on your own"?', NULL,
+        'Like a Rolling Stone', ARRAY['Mr. Tambourine Man', 'Positively 4th Street', 'Subterranean Homesick Blues', 'It Ain''t Me Babe', 'Tangled Up in Blue', 'Just Like a Woman'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Beatles song features "a barber showing photographs of every head he''s had the pleasure to know"?', NULL,
@@ -11198,10 +11534,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'In Queen''s operatic 1975 epic, who is asked "will you do the fandango?"', NULL,
         'Scaramouche', ARRAY['Galileo', 'Figaro', 'Beelzebub', 'Bismillah', 'Mama', 'Pagliacci'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which Joni Mitchell song complains "They paved paradise and put up a parking lot"?', NULL,
-        'Big Yellow Taxi', ARRAY['Both Sides Now', 'Woodstock', 'A Case of You', 'Help Me', 'River', 'Free Man in Paris'], 400, 'Joni Mitchell wrote it after seeing a sprawling parking lot from her hotel window in Hawaii.');
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Kinks song watches as "Terry meets Julie" every Friday night?', NULL,
@@ -11228,24 +11560,12 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Feeling Good', ARRAY['Sinnerman', 'I Put a Spell on You', 'My Baby Just Cares for Me', 'Wild Is the Wind', 'Ain''t Got No, I Got Life', 'Here Comes the Sun'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which 1985 Dire Straits hit opens with Sting singing "I want my MTV"?', NULL,
-        'Money for Nothing', ARRAY['Sultans of Swing', 'Walk of Life', 'Brothers in Arms', 'Romeo and Juliet', 'So Far Away', 'Private Investigations'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Gordon Lightfoot song says "The lake, it is said, never gives up her dead"?', NULL,
         'The Wreck of the Edmund Fitzgerald', ARRAY['If You Could Read My Mind', 'Sundown', 'Carefree Highway', 'Early Morning Rain', 'Rainy Day People', 'Canadian Railroad Trilogy'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which Elton John song originally bid "Goodbye, Norma Jean"?', NULL,
-        'Candle in the Wind', ARRAY['Tiny Dancer', 'Your Song', 'Daniel', 'Sacrifice', 'Don''t Let the Sun Go Down on Me', 'Nikita'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Coldplay song begins its chorus "Nobody said it was easy"?', NULL,
         'The Scientist', ARRAY['Fix You', 'Yellow', 'Clocks', 'Viva la Vida', 'Speed of Sound', 'In My Place'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
-        'Which Harry Chapin song ends with a father realizing "He''d grown up just like me"?', NULL,
-        'Cat''s in the Cradle', ARRAY['Taxi', 'W*O*L*D', 'Circle', 'Sniper', 'Sequel', 'Better Place to Be'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
         'Which Simon & Garfunkel song begins "I am just a poor boy"?', NULL,

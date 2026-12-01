@@ -39,6 +39,14 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Which Eagles song warns "you can check out any time you like, but you can never leave"?', NULL,
         '"Hotel California"', ARRAY['"Take It Easy"', '"Desperado"', '"Life in the Fast Lane"', '"New Kid in Town"', '"Witchy Woman"', '"Heartache Tonight"'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
+        'Which Journey song, a karaoke staple, urges listeners to "hold on to that feelin''" in its final chorus?', NULL,
+        '"Don''t Stop Believin''"', ARRAY['"Any Way You Want It"', '"Open Arms"', '"Faithfully"', '"Wheel in the Sky"', '"Separate Ways"', '"Lights"'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
+        'Which Simon & Garfunkel song begins "Hello darkness, my old friend"?', NULL,
+        '"The Sound of Silence"', ARRAY['"Mrs. Robinson"', '"Bridge over Troubled Water"', '"Scarborough Fair"', '"The Boxer"', '"America"', '"Cecilia"'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which ABBA song begins a verse with "Young and sweet, only seventeen"?', NULL,
         'Dancing Queen', ARRAY['Mamma Mia', 'Waterloo', 'Fernando', 'Take a Chance on Me', 'The Winner Takes It All', 'Super Trouper'], 100, NULL);
@@ -50,10 +58,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Michael Jackson song warns "Something evil''s lurking in the dark"?', NULL,
         'Thriller', ARRAY['Beat It', 'Billie Jean', 'Bad', 'Smooth Criminal', 'Black or White', 'Man in the Mirror'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'In "Over the Rainbow," troubles melt like what?', NULL,
-        'Lemon drops', ARRAY['Snowflakes', 'Ice cream', 'Butter', 'Candle wax', 'Raindrops', 'Chocolate'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Beatles song urges "Take a sad song and make it better"?', NULL,
@@ -74,10 +78,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which disco anthem opens "At first I was afraid, I was petrified"?', NULL,
         'I Will Survive', ARRAY['I''m Every Woman', 'Never Can Say Goodbye', 'It''s Raining Men', 'Last Dance', 'Hot Stuff', 'I Feel Love'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which Bob Marley song promises "every little thing gonna be all right"?', NULL,
-        'Three Little Birds', ARRAY['One Love', 'No Woman, No Cry', 'Redemption Song', 'Is This Love', 'Buffalo Soldier', 'Jamming'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'In "Jingle Bells," how many horses pull the open sleigh?', NULL,
@@ -102,24 +102,20 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
 -- 200 points
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
-        'Which Journey song, a karaoke staple, urges listeners to "hold on to that feelin''" in its final chorus?', NULL,
-        '"Don''t Stop Believin''"', ARRAY['"Any Way You Want It"', '"Open Arms"', '"Faithfully"', '"Wheel in the Sky"', '"Separate Ways"', '"Lights"'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
-        'According to the lyrics of Billy Joel''s "Piano Man," what specific object in the bar "smells like a beer"?', NULL,
-        'The microphone', ARRAY['The jukebox', 'The piano', 'The bartender''s rag', 'The carpet', 'The barstool', 'The ashtray'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
-        'Which Simon & Garfunkel song begins "Hello darkness, my old friend"?', NULL,
-        '"The Sound of Silence"', ARRAY['"Mrs. Robinson"', '"Bridge over Troubled Water"', '"Scarborough Fair"', '"The Boxer"', '"America"', '"Cecilia"'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
         'According to Taylor Swift''s hit song "Anti-Hero," who is explicitly named as "the problem"?', NULL,
         'Me (the singer herself)', ARRAY['You', 'Him', 'Her', 'We', 'They', 'It'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
         'Which Bob Dylan song asks "How many roads must a man walk down, before you call him a man?"', NULL,
         '"Blowin'' in the Wind"', ARRAY['"The Times They Are a-Changin''"', '"Like a Rolling Stone"', '"Mr. Tambourine Man"', '"Knockin'' on Heaven''s Door"', '"All Along the Watchtower"', '"Masters of War"'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
+        'In "Over the Rainbow," troubles melt like what?', NULL,
+        'Lemon drops', ARRAY['Snowflakes', 'Ice cream', 'Butter', 'Candle wax', 'Raindrops', 'Chocolate'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
+        'Which Bob Marley song promises "every little thing gonna be all right"?', NULL,
+        'Three Little Birds', ARRAY['One Love', 'No Woman, No Cry', 'Redemption Song', 'Is This Love', 'Buffalo Soldier', 'Jamming'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Bryan Adams song begins "I got my first real six-string"?', NULL,
@@ -136,14 +132,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Adele song laments "We could have had it all"?', NULL,
         'Rolling in the Deep', ARRAY['Someone Like You', 'Hello', 'Set Fire to the Rain', 'Skyfall', 'Easy on Me', 'Chasing Pavements'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which Toto song admits "It''s gonna take a lot to drag me away from you"?', NULL,
-        'Africa', ARRAY['Rosanna', 'Hold the Line', 'I''ll Be Over You', '99', 'Pamela', 'Georgy Porgy'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which Johnny Cash song begins "I keep a close watch on this heart of mine"?', NULL,
-        'I Walk the Line', ARRAY['Ring of Fire', 'Folsom Prison Blues', 'A Boy Named Sue', 'Man in Black', 'Jackson', 'Get Rhythm'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Dolly Parton song opens "Tumble outta bed and I stumble to the kitchen"?', NULL,
@@ -180,16 +168,24 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Louis Armstrong song begins "I see trees of green"?', NULL,
         'What a Wonderful World', ARRAY['Hello, Dolly!', 'La Vie en Rose', 'Mack the Knife', 'When the Saints Go Marching In', 'Moon River', 'Blueberry Hill'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
+        'Which OutKast song tells you to "Shake it like a Polaroid picture"?', NULL,
+        'Hey Ya!', ARRAY['Ms. Jackson', 'Roses', 'The Way You Move', 'So Fresh, So Clean', 'B.O.B.', 'Rosa Parks'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
+        'Which Michael Jackson song keeps asking "Annie, are you OK?"', NULL,
+        'Smooth Criminal', ARRAY['Dirty Diana', 'Bad', 'Beat It', 'Billie Jean', 'Black or White', 'The Way You Make Me Feel'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
+        'Which Bee Gees song begins "Well, you can tell by the way I use my walk"?', NULL,
+        'Stayin'' Alive', ARRAY['Night Fever', 'How Deep Is Your Love', 'You Should Be Dancing', 'Jive Talkin''', 'More Than a Woman', 'Tragedy'], 200, NULL);
 
 -- 300 points
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
-        'Which Queen song declares "Jaws was never my scene, and I don''t like Star Wars"?', NULL,
-        '"Bicycle Race"', ARRAY['"Fat Bottomed Girls"', '"I''m in Love with My Car"', '"Don''t Stop Me Now"', '"Crazy Little Thing Called Love"', '"Good Old-Fashioned Lover Boy"', '"Play the Game"'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
-        'In "American Pie," what was the young Don McLean delivering when "February made me shiver"?', NULL,
-        'Newspapers', ARRAY['Milk', 'Groceries', 'Mail', 'Pizzas', 'Flowers', 'Telegrams'], 300, NULL);
+        'According to the lyrics of Billy Joel''s "Piano Man," what specific object in the bar "smells like a beer"?', NULL,
+        'The microphone', ARRAY['The jukebox', 'The piano', 'The bartender''s rag', 'The carpet', 'The barstool', 'The ashtray'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
         'In Suzanne Vega''s "Tom''s Diner," what is the singer waiting at the counter for the man to pour?', NULL,
@@ -203,9 +199,17 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Which Queen song, co-written with David Bowie, repeats the line "This is our last dance" alongside the title phrase?', NULL,
         '"Under Pressure"', ARRAY['"Bohemian Rhapsody"', '"Radio Ga Ga"', '"Somebody to Love"', '"Killer Queen"', '"Don''t Stop Me Now"', '"We Are the Champions"'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
+        'Which Billy Joel song lists a rapid sequence of historical names and events from 1949 to 1989 in its chorus, titled after its own refrain?', NULL,
+        '"We Didn''t Start the Fire"', ARRAY['"Piano Man"', '"Uptown Girl"', '"Movin'' Out (Anthony''s Song)"', '"Only the Good Die Young"', '"My Life"', '"Allentown"'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which Prince song opens with the sermon "Dearly beloved, we are gathered here today"?', NULL,
-        'Let''s Go Crazy', ARRAY['Purple Rain', 'When Doves Cry', '1999', 'Kiss', 'Little Red Corvette', 'Raspberry Beret'], 300, NULL);
+        'Which Toto song admits "It''s gonna take a lot to drag me away from you"?', NULL,
+        'Africa', ARRAY['Rosanna', 'Hold the Line', 'I''ll Be Over You', '99', 'Pamela', 'Georgy Porgy'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
+        'Which Johnny Cash song begins "I keep a close watch on this heart of mine"?', NULL,
+        'I Walk the Line', ARRAY['Ring of Fire', 'Folsom Prison Blues', 'A Boy Named Sue', 'Man in Black', 'Jackson', 'Get Rhythm'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Elton John song predicts "I''m gonna be high as a kite by then"?', NULL,
@@ -224,24 +228,12 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Born to Run', ARRAY['Thunder Road', 'Born in the U.S.A.', 'Dancing in the Dark', 'Glory Days', 'The River', 'Badlands'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which Simon & Garfunkel song tells its subject "Jesus loves you more than you will know"?', NULL,
-        'Mrs. Robinson', ARRAY['The Boxer', 'Cecilia', 'America', 'Scarborough Fair', 'Homeward Bound', 'Bridge over Troubled Water'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Leonard Cohen song begins "I''ve heard there was a secret chord"?', NULL,
         'Hallelujah', ARRAY['Suzanne', 'So Long, Marianne', 'Bird on the Wire', 'Famous Blue Raincoat', 'Everybody Knows', 'Dance Me to the End of Love'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Radiohead song confesses "I wish I was special"?', NULL,
         'Creep', ARRAY['Karma Police', 'High and Dry', 'No Surprises', 'Fake Plastic Trees', 'Paranoid Android', 'Just'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which OutKast song tells you to "Shake it like a Polaroid picture"?', NULL,
-        'Hey Ya!', ARRAY['Ms. Jackson', 'Roses', 'The Way You Move', 'So Fresh, So Clean', 'B.O.B.', 'Rosa Parks'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which Michael Jackson song keeps asking "Annie, are you OK?"', NULL,
-        'Smooth Criminal', ARRAY['Dirty Diana', 'Bad', 'Beat It', 'Billie Jean', 'Black or White', 'The Way You Make Me Feel'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Rolling Stones song begins "Please allow me to introduce myself"?', NULL,
@@ -252,18 +244,34 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Sweet Home Alabama', ARRAY['Free Bird', 'Simple Man', 'Gimme Three Steps', 'Tuesday''s Gone', 'That Smell', 'Saturday Night Special'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which Bob Dylan song asks "How does it feel to be on your own"?', NULL,
-        'Like a Rolling Stone', ARRAY['Mr. Tambourine Man', 'Positively 4th Street', 'Subterranean Homesick Blues', 'It Ain''t Me Babe', 'Tangled Up in Blue', 'Just Like a Woman'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which 1982 hit chants "Too-ra-loo-ra, too-ra-loo-rye-ay"?', NULL,
         'Come On Eileen', ARRAY['Tainted Love', 'Don''t You Want Me', 'Karma Chameleon', 'The Safety Dance', 'Mickey', 'Our House'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which Bee Gees song begins "Well, you can tell by the way I use my walk"?', NULL,
-        'Stayin'' Alive', ARRAY['Night Fever', 'How Deep Is Your Love', 'You Should Be Dancing', 'Jive Talkin''', 'More Than a Woman', 'Tragedy'], 300, NULL);
+        'Which Joni Mitchell song complains "They paved paradise and put up a parking lot"?', NULL,
+        'Big Yellow Taxi', ARRAY['Both Sides Now', 'Woodstock', 'A Case of You', 'Help Me', 'River', 'Free Man in Paris'], 300, 'Joni Mitchell wrote it after seeing a sprawling parking lot from her hotel window in Hawaii.');
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
+        'Which 1985 Dire Straits hit opens with Sting singing "I want my MTV"?', NULL,
+        'Money for Nothing', ARRAY['Sultans of Swing', 'Walk of Life', 'Brothers in Arms', 'Romeo and Juliet', 'So Far Away', 'Private Investigations'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
+        'Which Elton John song originally bid "Goodbye, Norma Jean"?', NULL,
+        'Candle in the Wind', ARRAY['Tiny Dancer', 'Your Song', 'Daniel', 'Sacrifice', 'Don''t Let the Sun Go Down on Me', 'Nikita'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
+        'Which Harry Chapin song ends with a father realizing "He''d grown up just like me"?', NULL,
+        'Cat''s in the Cradle', ARRAY['Taxi', 'W*O*L*D', 'Circle', 'Sniper', 'Sequel', 'Better Place to Be'], 300, NULL);
 
 -- 400 points
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
+        'Which Queen song declares "Jaws was never my scene, and I don''t like Star Wars"?', NULL,
+        '"Bicycle Race"', ARRAY['"Fat Bottomed Girls"', '"I''m in Love with My Car"', '"Don''t Stop Me Now"', '"Crazy Little Thing Called Love"', '"Good Old-Fashioned Lover Boy"', '"Play the Game"'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
+        'In "American Pie," what was the young Don McLean delivering when "February made me shiver"?', NULL,
+        'Newspapers', ARRAY['Milk', 'Groceries', 'Mail', 'Pizzas', 'Flowers', 'Telegrams'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
         'Which Fleetwood Mac song, from the "Rumours" album, repeats the line "players only love you when they''re playing"?', NULL,
@@ -274,12 +282,20 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         '"It''s the End of the World as We Know It (And I Feel Fine)"', ARRAY['"Losing My Religion"', '"Man on the Moon"', '"Stand"', '"The One I Love"', '"Shiny Happy People"', '"Everybody Hurts"'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
-        'Which Billy Joel song lists a rapid sequence of historical names and events from 1949 to 1989 in its chorus, titled after its own refrain?', NULL,
-        '"We Didn''t Start the Fire"', ARRAY['"Piano Man"', '"Uptown Girl"', '"Movin'' Out (Anthony''s Song)"', '"Only the Good Die Young"', '"My Life"', '"Allentown"'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
         'Which Don McLean song opens with "Starry, starry night, paint your palette blue and grey"?', NULL,
         '"Vincent"', ARRAY['"American Pie"', '"Castles in the Air"', '"And I Love You So"', '"Crying"', '"Wonderful Baby"', '"Dreidel"'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
+        'Which Prince song opens with the sermon "Dearly beloved, we are gathered here today"?', NULL,
+        'Let''s Go Crazy', ARRAY['Purple Rain', 'When Doves Cry', '1999', 'Kiss', 'Little Red Corvette', 'Raspberry Beret'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
+        'Which Simon & Garfunkel song tells its subject "Jesus loves you more than you will know"?', NULL,
+        'Mrs. Robinson', ARRAY['The Boxer', 'Cecilia', 'America', 'Scarborough Fair', 'Homeward Bound', 'Bridge over Troubled Water'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
+        'Which Bob Dylan song asks "How does it feel to be on your own"?', NULL,
+        'Like a Rolling Stone', ARRAY['Mr. Tambourine Man', 'Positively 4th Street', 'Subterranean Homesick Blues', 'It Ain''t Me Babe', 'Tangled Up in Blue', 'Just Like a Woman'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Beatles song features "a barber showing photographs of every head he''s had the pleasure to know"?', NULL,
@@ -288,10 +304,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'In Queen''s operatic 1975 epic, who is asked "will you do the fandango?"', NULL,
         'Scaramouche', ARRAY['Galileo', 'Figaro', 'Beelzebub', 'Bismillah', 'Mama', 'Pagliacci'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which Joni Mitchell song complains "They paved paradise and put up a parking lot"?', NULL,
-        'Big Yellow Taxi', ARRAY['Both Sides Now', 'Woodstock', 'A Case of You', 'Help Me', 'River', 'Free Man in Paris'], 400, 'Joni Mitchell wrote it after seeing a sprawling parking lot from her hotel window in Hawaii.');
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Kinks song watches as "Terry meets Julie" every Friday night?', NULL,
@@ -318,24 +330,12 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Feeling Good', ARRAY['Sinnerman', 'I Put a Spell on You', 'My Baby Just Cares for Me', 'Wild Is the Wind', 'Ain''t Got No, I Got Life', 'Here Comes the Sun'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which 1985 Dire Straits hit opens with Sting singing "I want my MTV"?', NULL,
-        'Money for Nothing', ARRAY['Sultans of Swing', 'Walk of Life', 'Brothers in Arms', 'Romeo and Juliet', 'So Far Away', 'Private Investigations'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Gordon Lightfoot song says "The lake, it is said, never gives up her dead"?', NULL,
         'The Wreck of the Edmund Fitzgerald', ARRAY['If You Could Read My Mind', 'Sundown', 'Carefree Highway', 'Early Morning Rain', 'Rainy Day People', 'Canadian Railroad Trilogy'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
-        'Which Elton John song originally bid "Goodbye, Norma Jean"?', NULL,
-        'Candle in the Wind', ARRAY['Tiny Dancer', 'Your Song', 'Daniel', 'Sacrifice', 'Don''t Let the Sun Go Down on Me', 'Nikita'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'LYRICS_BATCH_1', NULL,
         'Which Coldplay song begins its chorus "Nobody said it was easy"?', NULL,
         'The Scientist', ARRAY['Fix You', 'Yellow', 'Clocks', 'Viva la Vida', 'Speed of Sound', 'In My Place'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
-        'Which Harry Chapin song ends with a father realizing "He''d grown up just like me"?', NULL,
-        'Cat''s in the Cradle', ARRAY['Taxi', 'W*O*L*D', 'Circle', 'Sniper', 'Sequel', 'Better Place to Be'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'LYRICS', 'ORIGINAL', NULL,
         'Which Simon & Garfunkel song begins "I am just a poor boy"?', NULL,
