@@ -1383,6 +1383,19 @@ and forth until we both agree the idea is good **and** worth the effort. So:
 - **`on_the_spectrum_affirmative.sql` is live** (Randy ran it Nov 29).
   Randy kept the subject's average with a miss counting 0 ("Good call")
   and the winner's phone keeps its big avatar above the Champion card.
+- **Pinned (Randy, Dec 1 2026): back to 12 rounds.** "I was wrong about
+  16 being the perfect number... 12 is the right number" -- he wanted more
+  Pin Drop photos, and 16 made the quick modes feel "LOOONG". Do it with
+  the next engine change: Trivi-yeah! 3 per tier, Country Monkey 12, Flag
+  Me Down 4/4/4, Pin Drop world 12 (a landmark every third round), local
+  maps 3 per difficulty (a map needs 12 places), plus the how-to, /info
+  and byline copy. Profiler already plays 12.
+- **Paused indefinitely (Randy, Dec 1): the room-called bingo** (a shared
+  board on the TV, secret goals on phones, the room's most-picked square
+  is called). Bring it up if Randy is hankering for a new mode; test it
+  on paper first. **Next modes being designed:** Medium Rare (right and
+  rare: score more the fewer picked your right answer) and a betting
+  mode (working title "Put Your Money"; a shared pot on trivia answers).
 - **Pinned (Randy, Nov 30: "I'm going to think on it"): region/topic
   votes and bias.** The in-game vote (Country Monkey's region,
   Trivi-yeah!'s topic) felt like "a breath of fresh air" in a lineup
