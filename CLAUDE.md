@@ -1413,13 +1413,14 @@ and forth until we both agree the idea is good **and** worth the effort. So:
 - **`on_the_spectrum_affirmative.sql` is live** (Randy ran it Nov 29).
   Randy kept the subject's average with a miss counting 0 ("Good call")
   and the winner's phone keeps its big avatar above the Champion card.
-- **Medium Rare is built (Dec 1)**, with its first 20 questions for Randy
-  to check (tone, traps; ILLIT and Gorillaz are in). **Run in Neon
-  (Randy), once he's happy with them:** `content/sql/medium_rare.sql`
-  (makes the table; the lobby shows Medium Rare from then on). Then 80
-  more to reach 100 (a third pop culture, a third geography and history,
-  a third everything else), then Letter Rip phrases before it grows
-  further. Back to 12 rounds is done (same update).
+- **Medium Rare: 100 questions (Dec 1)** -- 35 easy, 38 medium, 27 hard;
+  Randy liked the tone of the first 20 ("Declaration of Independence,
+  Gorillaz, ILLIT... EXCELLENT"; the Beatles moved to easy: "too easy"),
+  and he'll judge the traps in play. **Run in Neon (Randy):**
+  `content/sql/medium_rare.sql` (makes the table and loads all 100; the
+  lobby shows Medium Rare from then on). Next content: Letter Rip phrases.
+  Randy is drawing the icon (`mode-medium-rare.svg`). Back to 12 rounds
+  is done.
 - **Paused indefinitely (Randy, Dec 1): the room-called bingo** (a shared
   board on the TV, secret goals on phones, the room's most-picked square
   is called). Bring it up if Randy is hankering for a new mode; test it
