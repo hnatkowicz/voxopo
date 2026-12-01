@@ -1405,9 +1405,8 @@ and forth until we both agree the idea is good **and** worth the effort. So:
   Clark's era) and coaches at the easy and middle tiers, and history with
   hooks at 300-400 (Gallaudet's huddle, Teddy Roosevelt and the forward
   pass, CCNY's double, Lafayette-Lehigh). Nothing that changes: no
-  conference membership, no current records. **Run in Neon (Randy):**
-  `content/sql/` college_athletics, famous_knights, just_in_time,
-  fictional_locations, lyrics (tested locally). Still to go: Wish You
+  conference membership, no current records. Their SQL is live (Randy
+  ran all five Dec 2, counts right). Still to go: Wish You
   Were Here (its difficulty lives in `landmarks_source.py` and is shared
   with Pin Drop and Country Monkey -- better judged from game stats once
   they've built up). Then more Letter Rip phrases.
@@ -1425,7 +1424,11 @@ and forth until we both agree the idea is good **and** worth the effort. So:
   Scoring first guesses: falloff 0.4 mi, close 0.15, places 0.1 mi apart.
   **No places yet:** Randy adds them (and photos, in
   `public/pin-drop/spring-grove/`) in the pin editor; the room's map vote
-  offers it from 12 places, once a code ticks it.
+  offers it from 12 places, once a code ticks it. Randy is adding places
+  (Dec 2). **The real point of local maps is educators** (Randy, Dec 2: "an
+  interactive map for learning and quizzing"); next idea under discussion:
+  a **floor plan as a Pin Drop map** (the Glatfelter Library in Spring
+  Grove as the showcase). Nothing built yet.
 - **Category depth: done** (Nov 22). Every general category is at 200
   and built to the benchmarks. Next content ideas are Randy's call (more
   Letter Rip phrases is the standing top need).
