@@ -1422,8 +1422,8 @@ and forth until we both agree the idea is good **and** worth the effort. So:
   and he'll judge the traps in play. **Run in Neon (Randy):**
   `content/sql/medium_rare.sql` (makes the table and loads all 100; the
   lobby shows Medium Rare from then on). Randy ran it Dec 1 (100).
-  **Letter Rip +360 (Dec 1, 12 new categories, 2,770 in all): Randy
-  runs `content/sql/letter_rip.sql` in Neon** (replaces every puzzle).
+  **Letter Rip +360 (Dec 1, 12 new categories, 2,770 in all) is live**
+  (Randy ran `content/sql/letter_rip.sql`, 2,770).
   Randy is drawing the icon (`mode-medium-rare.svg`). Back to 12 rounds
   is done.
 - **Paused indefinitely (Randy, Dec 1): the room-called bingo** (a shared
