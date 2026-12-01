@@ -1396,11 +1396,21 @@ and forth until we both agree the idea is good **and** worth the effort. So:
   Randy: "we're not good at identifying art... over time we might learn
   something"; most paintings already had one), Logo My Eggo (22) and
   The Great State of... (44; a capital sits at one tier as text or on
-  the map); their SQL is live (Randy ran it Dec 2, all five counts right). Still to
-  go: Wish You Were Here (its difficulty lives in `landmarks_source.py`
-  and is shared with Pin Drop and Country Monkey -- better judged from
-  game stats once they've built up) and the niche four. Then more Letter
-  Rip phrases.
+  the map); their SQL is live (Randy ran it Dec 2, all five counts right).
+  Then (Dec 2) the niche four (86 moves, 20 per tier kept) and **College
+  Athletics to 200** (+80, 50 per tier; Randy: "not a priority in our
+  house, but I expect this will be popular in pubs"): March Madness
+  basics, mascots and traditions (the Iowa Wave, Touchdown Jesus, the
+  Duke's Mayo Bowl), modern stars (Burrow, Mayfield, Angel Reese, Caitlin
+  Clark's era) and coaches at the easy and middle tiers, and history with
+  hooks at 300-400 (Gallaudet's huddle, Teddy Roosevelt and the forward
+  pass, CCNY's double, Lafayette-Lehigh). Nothing that changes: no
+  conference membership, no current records. **Run in Neon (Randy):**
+  `content/sql/` college_athletics, famous_knights, just_in_time,
+  fictional_locations, lyrics (tested locally). Still to go: Wish You
+  Were Here (its difficulty lives in `landmarks_source.py` and is shared
+  with Pin Drop and Country Monkey -- better judged from game stats once
+  they've built up). Then more Letter Rip phrases.
 - **Spring Grove Pin Drop map** (Randy, Dec 2: the family's been
   begging; a "guess where I was" photo game from their town, P. Joseph
   Raab Park in the south to the Thomasville flea market / Morning Sun
@@ -1797,7 +1807,7 @@ and forth until we both agree the idea is good **and** worth the effort. So:
   species, endemic, decomposers) and evolution -- with Science &
   Nature's questions left to it. World History's 13
   questions that duplicated Red, White & Who? and War & Pieces were
-  retired there. Sports and Food & Drink are at 200 now. Niche pun
+  retired there. Sports, Food & Drink and College Athletics (Dec 2) are at 200 now. Niche pun
   categories (Famous (K)nights, Fictional Locations, Just in Time,
   Lyrics) stay at 80 on purpose.
 - **Mode bylines** (the small gray line under each mode's name on the TV
