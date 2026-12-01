@@ -1396,8 +1396,7 @@ and forth until we both agree the idea is good **and** worth the effort. So:
   Randy: "we're not good at identifying art... over time we might learn
   something"; most paintings already had one), Logo My Eggo (22) and
   The Great State of... (44; a capital sits at one tier as text or on
-  the map). **Run in Neon (Randy):** `content/sql/` college_athletics,
-  spellbound, art_gallery, logos, great_state (tested locally). Still to
+  the map); Randy ran their SQL the morning of Dec 2. Still to
   go: Wish You Were Here (its difficulty lives in `landmarks_source.py`
   and is shared with Pin Drop and Country Monkey -- better judged from
   game stats once they've built up) and the niche four. Then more Letter
@@ -1405,10 +1404,18 @@ and forth until we both agree the idea is good **and** worth the effort. So:
 - **Spring Grove Pin Drop map** (Randy, Dec 2: the family's been
   begging; a "guess where I was" photo game from their town, P. Joseph
   Raab Park in the south to the Thomasville flea market / Morning Sun
-  Marketplace in the north): the Overpass query is
-  `content/maps/spring-grove-query.txt` (a generous box; it also pulls
-  both places by name so the 4:3 frame can be cropped from them).
-  Waiting on Randy's export.
+  Marketplace in the north): **drawn and in the game Dec 2**
+  (`public/maps/spring-grove-map.svg`, `public/pin-drop/spring-grove.webp`
+  and `-tv.webp`, key `SPRING_GROVE` in `localMaps.js`), from Randy's
+  export (`content/maps/spring-grove.geojson`; query in
+  `spring-grove-query.txt`), with street names. Frame: Raab Park's south
+  edge (39.840) and Thomasville on Route 30 (39.929; OSM doesn't have the
+  flea market by any name) with ~half a mile above and below, centered
+  left to right on Spring Grove, 10 miles across, ~482 px a mile.
+  Scoring first guesses: falloff 0.4 mi, close 0.15, places 0.1 mi apart.
+  **No places yet:** Randy adds them (and photos, in
+  `public/pin-drop/spring-grove/`) in the pin editor; the room's map vote
+  offers it from 12 places, once a code ticks it.
 - **Category depth: done** (Nov 22). Every general category is at 200
   and built to the benchmarks. Next content ideas are Randy's call (more
   Letter Rip phrases is the standing top need).
