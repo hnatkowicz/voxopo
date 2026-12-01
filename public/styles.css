@@ -567,6 +567,19 @@ body.tp-layout .tp-stage, body.tp-layout .panel-box { background: transparent; b
 .tp-big { font-family: var(--rm-font-display); font-weight: 800; font-size: calc(var(--u) * 5.2); line-height: 1.05; letter-spacing: -0.01em; color: var(--rm-text); text-wrap: balance; }
 .tp-mid { font-size: calc(var(--u) * 2.1); font-weight: 700; line-height: 1.2; color: var(--rm-text); max-width: 40ch; text-wrap: balance; }
 .tp-small { font-size: calc(var(--u) * 1.5); color: var(--rm-text-soft); line-height: 1.3; max-width: 46ch; }
+/* Medium Rare (Dec 2026): eight answers, two columns; one line each. */
+.mr-answers { gap: calc(var(--u) * 0.8) calc(var(--u) * 1.1); }
+.mr-ans { font-size: calc(var(--u) * 1.6); padding: calc(var(--u) * 0.75) calc(var(--u) * 1.3); min-height: calc(var(--u) * 3.2); box-sizing: border-box; }
+.mr-ans .mr-text, .mr-ans > span:only-child { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mr-who-row { display: flex; gap: calc(var(--u) * 0.2); flex-shrink: 0; font-size: calc(var(--u) * 1.5); }
+.mr-more { font-size: 0.7em; color: var(--rm-text-soft); align-self: center; }
+.mr-pts { flex-shrink: 0; font-weight: 800; font-variant-numeric: tabular-nums; }
+.mr-right { border-color: var(--rm-green); background: rgba(var(--rm-green-rgb), 0.10); }
+.mr-right .mr-pts { color: var(--rm-green); }
+.mr-wrong { opacity: 0.45; border-color: rgba(var(--rm-red-rgb), 0.6); }
+.mr-wrong .mr-pts { color: var(--rm-red-soft); }
+.mr-none.mr-right { opacity: 0.75; }
+.mr-lone { min-height: 1.3em; font-size: calc(var(--u) * 1.6); font-weight: 700; color: var(--rm-brand); }
 .tp-banner { display: flex; align-items: center; gap: calc(var(--u) * 1); font-size: calc(var(--u) * 1.35); font-weight: 700; color: var(--rm-brand); } /* gold: a trap is a twist, not a wrong answer */
 
 /* The board: 3 categories across, 4 values down. */

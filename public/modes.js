@@ -6,12 +6,15 @@
 // Icons: Randy's art at public/modes/<icon>.svg. Until a file exists, the
 // tile shows the emoji instead -- uploading the SVG needs no code change.
 window.RANDOMANIA_MODES = [
-    { key: 'TRIVI_YEAH',      name: 'Trivi-yeah!',     blurb: 'Pick a topic, 16 questions', tag: null,         color: 'var(--rm-brand)', emoji: '❓', icon: 'mode-trivi-yeah' },
+    { key: 'TRIVI_YEAH',      name: 'Trivi-yeah!',     blurb: 'Pick a topic, 12 questions', tag: null,         color: 'var(--rm-brand)', emoji: '❓', icon: 'mode-trivi-yeah' },
     // Byline says "trivia" so a stranger at a pub knows what it is; the
     // "Beta" tag came off once it became the flagship (Randy, Nov 2026).
     { key: 'TRIVI_YEAH_II',   name: 'Thinking Pants',  blurb: 'Board trivia, bet big',          tag: null,         color: 'var(--rm-cyan)', emoji: '👖', icon: 'mode-thinking-pants' },
     { key: 'COUNTRY_MONKEY',  name: 'Country Monkey',  blurb: 'Find it on the map',             tag: null,         color: 'var(--rm-orange)', emoji: '🐒', icon: 'mode-country-monkey' },
     { key: 'FLAG_ME_DOWN',    name: 'Flag Me Down',    blurb: 'Name it before the clues do',    tag: null,          color: 'var(--rm-yellow)', emoji: '🚩', icon: 'mode-flag-me-down' },
+    // Right and rare (Randy, Dec 2026). No icon yet: the emoji shows until
+    // public/modes/mode-medium-rare.svg exists.
+    { key: 'MEDIUM_RARE',     name: 'Medium Rare',     blurb: 'Right, and rare, pays most',     tag: 'New',        color: 'var(--rm-orange)', emoji: '🥩', icon: 'mode-medium-rare' },
     // The letter race (Randy, Nov 2026). "Letter Rip" is a working name.
     { key: 'LETTER_RIP',      name: 'Letter Rip',      blurb: 'Solve the phrase first',         tag: 'New',        color: 'var(--rm-periwinkle)', emoji: '🔤', icon: 'mode-letter-rip' },
     // Find it on the world map (Randy, Nov 2026; "Pin Drop" is a working

@@ -4,7 +4,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 import { WebSocketServer } from 'ws';
 import pool, { isDatabaseDownError } from './config/database.js';
-import { handleIncomingMessage, activeRooms, getCategoriesForMode, resolveRequestedQuestionCount, compareByRank, closeRoom, profilerStatusFor, profilerTvSnapshot, triviYeahIITrapInfo, emptyModeVotes, finalWagerWinShare, resolveDisguisedAsset, flagMeDownStatusFor, GAME_MODE_KEYS, allowedModesFor, finalWagerRevealFor, venueBrand, isHouseTopic, nightTallyMessage, nightTallyFor, teamsMessage, teamsStatusFor, endGameVoteFor, thinkingPantsCategoryOverview, setThinkingPantsCategorySetting, venueCategoryOverview, setVenueCategorySetting, tvMessagesSince, tvIsConnected , letterRipStatusFor, letterRipTvState, doubleTakeStatusFor, doubleTakeTvState, pinDropStatusFor, pinDropTvState, announcementMessage, refreshAnnouncementForCode, clearAllRoomTimers, lineupInfo, nightBoardFor, nightBoardVersion, lineupFinaleStatusFor, lineupFinaleSnapshot } from './services/gameEngine.js';
+import { handleIncomingMessage, activeRooms, getCategoriesForMode, resolveRequestedQuestionCount, compareByRank, closeRoom, profilerStatusFor, profilerTvSnapshot, triviYeahIITrapInfo, emptyModeVotes, finalWagerWinShare, resolveDisguisedAsset, flagMeDownStatusFor, GAME_MODE_KEYS, allowedModesFor, finalWagerRevealFor, venueBrand, isHouseTopic, nightTallyMessage, nightTallyFor, teamsMessage, teamsStatusFor, endGameVoteFor, thinkingPantsCategoryOverview, setThinkingPantsCategorySetting, venueCategoryOverview, setVenueCategorySetting, tvMessagesSince, tvIsConnected , letterRipStatusFor, letterRipTvState, doubleTakeStatusFor, doubleTakeTvState, pinDropStatusFor, pinDropTvState, announcementMessage, refreshAnnouncementForCode, clearAllRoomTimers, lineupInfo, nightBoardFor, nightBoardVersion, lineupFinaleStatusFor, lineupFinaleSnapshot, mediumRareStatusFor, mediumRareTvState } from './services/gameEngine.js';
 import {
     isHostAuthorized, grantHostSession, isAccessCodeActive,
     isAdminAuthorized, grantAdminSession,
@@ -767,6 +767,13 @@ app.post('/api/room-status', (req, res) => {
                 myScore, myCorrectAnswers, myLeft, myEmoji
             });
         }
+        if (targetRoom && targetRoom.gameState === 'MEDIUM_RARE_ROUND' && targetRoom.mediumRare && targetRoom.mediumRare.question) {
+            return res.json({
+                phase: 'MEDIUM_RARE_PHASE',
+                ...mediumRareStatusFor(targetRoom, playerName),
+                myScore, myCorrectAnswers, myLeft, myEmoji
+            });
+        }
         if (targetRoom && targetRoom.gameState === 'LETTER_RIP_ROUND' && targetRoom.letterRip) {
             return res.json({
                 phase: 'LETTER_RIP_PHASE',
@@ -917,6 +924,7 @@ function tvSnapshotMessages(room) {
         });
         // Letter Rip's board in full, so a reconnecting TV redraws it.
         if (room.gameState === 'LETTER_RIP_ROUND' && room.letterRip) messages.push(letterRipTvState(room));
+        if (room.gameState === 'MEDIUM_RARE_ROUND' && room.mediumRare && room.mediumRare.question) messages.push(mediumRareTvState(room));
         if (room.gameState === 'DOUBLE_TAKE_ROUND' && room.doubleTake) messages.push(doubleTakeTvState(room));
         if (room.gameState === 'PIN_DROP_ROUND' && room.pinDrop && room.pinDrop.place) messages.push(pinDropTvState(room));
     }
