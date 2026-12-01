@@ -39,6 +39,10 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Which country is most famous worldwide for its precision watchmaking industry?', NULL,
         'Switzerland', ARRAY['Germany', 'Japan', 'France', 'Italy', 'Austria', 'Belgium'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
+        'What is the name for the twice-yearly practice of setting clocks forward in spring and back in fall?', NULL,
+        'Daylight saving time', ARRAY['Standard time', 'Universal time', 'Leap time', 'Equinox adjustment', 'Solar time', 'Zone time'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'How many seconds are in an hour?', NULL,
         '3,600', ARRAY['360', '600', '1,200', '2,400', '6,000', '36,000'], 100, NULL);
@@ -54,10 +58,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'In which 1993 film does Bill Murray''s weatherman relive the same day over and over?', NULL,
         'Groundhog Day', ARRAY['Scrooged', 'Ghostbusters', 'Edge of Tomorrow', 'Palm Springs', 'Click', '50 First Dates'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
-        'How long is a fortnight?', NULL,
-        'Two weeks', ARRAY['Four nights', 'Ten days', 'Four weeks', 'One month', 'Fourteen hours', 'Forty days'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'In "Alice''s Adventures in Wonderland," which character is always late and checks a pocket watch?', NULL,
@@ -76,16 +76,12 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Hickory Dickory Dock', ARRAY['Three Blind Mice', 'Hey Diddle Diddle', 'Sing a Song of Sixpence', 'Pop Goes the Weasel', 'Ding Dong Bell', 'Little Miss Muffet'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
-        'Which 1954 Bill Haley & His Comets hit begins "One, two, three o''clock, four o''clock, rock"?', NULL,
-        '"Rock Around the Clock"', ARRAY['"Shake, Rattle and Roll"', '"See You Later, Alligator"', '"Johnny B. Goode"', '"Jailhouse Rock"', '"Great Balls of Fire"', '"Blue Suede Shoes"'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'By what time must Cinderella leave the royal ball?', NULL,
         'Midnight', ARRAY['9 p.m.', '10 p.m.', '11 p.m.', '1 a.m.', 'Sunset', 'Dawn'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
-        'The Black Forest, home of the cuckoo clock, is in which country?', NULL,
-        'Germany', ARRAY['Switzerland', 'Austria', 'France', 'Czech Republic', 'Poland', 'Belgium'], 100, NULL);
+        'What is one-thousandth of a second called?', NULL,
+        'A millisecond', ARRAY['A microsecond', 'A nanosecond', 'A centisecond', 'A picosecond', 'A decisecond', 'A kilosecond'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
         'In Disney''s "Beauty and the Beast," what has the Beast''s fussy head servant Cogsworth been turned into?', NULL,
@@ -98,6 +94,10 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
         'How many full weeks are in a year?', NULL,
         '52', ARRAY['48', '50', '51', '53', '54', '56'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
+        'A golden wedding anniversary celebrates how many years of marriage?', NULL,
+        '50', ARRAY['25', '30', '40', '60', '70', '75'], 100, NULL);
 
 -- 200 points
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -114,16 +114,28 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         '"Time After Time"', ARRAY['"Girls Just Want to Have Fun"', '"True Colors"', '"She Bop"', '"All Through the Night"', '"Money Changes Everything"', '"The Goonies ''R'' Good Enough"'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
-        'Which Green Day song, subtitled "(Time of Your Life)," became a graduation and prom staple?', NULL,
-        'Good Riddance', ARRAY['Basket Case', 'When I Come Around', 'Boulevard of Broken Dreams', 'Wake Me Up When September Ends', 'American Idiot', '21 Guns'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
-        'What is the name for the twice-yearly practice of setting clocks forward in spring and back in fall?', NULL,
-        'Daylight saving time', ARRAY['Standard time', 'Universal time', 'Leap time', 'Equinox adjustment', 'Solar time', 'Zone time'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
         'Which ancient monument in England, aligned with the solstices, is believed to have functioned partly as an astronomical calendar?', NULL,
         'Stonehenge', ARRAY['Avebury', 'The Ring of Brodgar', 'Newgrange', 'Callanish Stones', 'Carnac Stones', 'Silbury Hill'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
+        'What is the name of the London park and former royal observatory through which the Prime Meridian (0 degrees longitude) passes?', NULL,
+        'Greenwich', ARRAY['Hyde Park', 'Kew Gardens', 'Regent''s Park', 'Hampstead Heath', 'Richmond Park', 'Kensington Gardens'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
+        'What kind of clock is used to define the official length of a second?', NULL,
+        'An atomic clock', ARRAY['A quartz clock', 'A pendulum clock', 'A marine chronometer', 'A radio clock', 'A mechanical clock', 'A sidereal clock'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
+        'How long is a fortnight?', NULL,
+        'Two weeks', ARRAY['Four nights', 'Ten days', 'Four weeks', 'One month', 'Fourteen hours', 'Forty days'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
+        'Which 1954 Bill Haley & His Comets hit begins "One, two, three o''clock, four o''clock, rock"?', NULL,
+        '"Rock Around the Clock"', ARRAY['"Shake, Rattle and Roll"', '"See You Later, Alligator"', '"Johnny B. Goode"', '"Jailhouse Rock"', '"Great Balls of Fire"', '"Blue Suede Shoes"'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
+        'The Black Forest, home of the cuckoo clock, is in which country?', NULL,
+        'Germany', ARRAY['Switzerland', 'Austria', 'France', 'Czech Republic', 'Poland', 'Belgium'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'What is the name of the Doctor''s time-traveling police box in "Doctor Who"?', NULL,
@@ -138,20 +150,8 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         '525,600', ARRAY['525,000', '365,000', '8,760', '52,560', '5,256,000', '31,536,000'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
-        'What is the name of Salvador Dalí''s 1931 painting of melting clocks?', NULL,
-        'The Persistence of Memory', ARRAY['Time Transfixed', 'The Burning Giraffe', 'The Elephants', 'Metamorphosis of Narcissus', 'Swans Reflecting Elephants', 'The Son of Man'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
-        'What does Public Enemy''s Flavor Flav famously wear around his neck?', NULL,
-        'A giant clock', ARRAY['A giant gold chain', 'A giant whistle', 'A giant padlock', 'A giant dollar sign', 'A giant compass', 'A giant crucifix'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'How many minutes are in a day?', NULL,
         '1,440', ARRAY['1,044', '1,200', '1,240', '1,600', '2,400', '3,600'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
-        'What speed must Doc Brown''s DeLorean reach to travel through time?', NULL,
-        '88 mph', ARRAY['55 mph', '66 mph', '77 mph', '99 mph', '100 mph', '121 mph'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'How many hours are in a week?', NULL,
@@ -173,19 +173,19 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Who wrote the 1895 novel "The Time Machine"?', NULL,
         'H.G. Wells', ARRAY['Jules Verne', 'Mark Twain', 'Arthur Conan Doyle', 'Robert Louis Stevenson', 'Aldous Huxley', 'Edgar Rice Burroughs'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
+        'Which crystal keeps time in most modern battery-powered watches?', NULL,
+        'Quartz', ARRAY['Ruby', 'Sapphire', 'Diamond', 'Topaz', 'Amethyst', 'Garnet'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
         'Which singer had a 1989 hit with "If I Could Turn Back Time"?', NULL,
         'Cher', ARRAY['Tina Turner', 'Pat Benatar', 'Bonnie Tyler', 'Belinda Carlisle', 'Cyndi Lauper', 'Madonna'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
-        'A golden wedding anniversary celebrates how many years of marriage?', NULL,
-        '50', ARRAY['25', '30', '40', '60', '70', '75'], 200, NULL);
 
 -- 300 points
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
-        'What is the name of the London park and former royal observatory through which the Prime Meridian (0 degrees longitude) passes?', NULL,
-        'Greenwich', ARRAY['Hyde Park', 'Kew Gardens', 'Regent''s Park', 'Hampstead Heath', 'Richmond Park', 'Kensington Gardens'], 300, NULL);
+        'Which Green Day song, subtitled "(Time of Your Life)," became a graduation and prom staple?', NULL,
+        'Good Riddance', ARRAY['Basket Case', 'When I Come Around', 'Boulevard of Broken Dreams', 'Wake Me Up When September Ends', 'American Idiot', '21 Guns'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
         'Which 1973 Pink Floyd album includes "Time," the song that opens with a chorus of ringing alarm clocks?', NULL,
@@ -195,17 +195,21 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'What was the clepsydra, used to tell time in ancient Egypt and Greece?', NULL,
         'A water clock', ARRAY['A sundial', 'An hourglass', 'A candle clock', 'An astrolabe', 'An incense clock', 'A shadow clock'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
-        'What kind of clock is used to define the official length of a second?', NULL,
-        'An atomic clock', ARRAY['A quartz clock', 'A pendulum clock', 'A marine chronometer', 'A radio clock', 'A mechanical clock', 'A sidereal clock'], 300, NULL);
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
+        'What is the name of Salvador Dalí''s 1931 painting of melting clocks?', NULL,
+        'The Persistence of Memory', ARRAY['Time Transfixed', 'The Burning Giraffe', 'The Elephants', 'Metamorphosis of Narcissus', 'Swans Reflecting Elephants', 'The Son of Man'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
+        'What does Public Enemy''s Flavor Flav famously wear around his neck?', NULL,
+        'A giant clock', ARRAY['A giant gold chain', 'A giant whistle', 'A giant padlock', 'A giant dollar sign', 'A giant compass', 'A giant crucifix'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
+        'What speed must Doc Brown''s DeLorean reach to travel through time?', NULL,
+        '88 mph', ARRAY['55 mph', '66 mph', '77 mph', '99 mph', '100 mph', '121 mph'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'What do the letters "a.m." stand for?', NULL,
         'Ante meridiem', ARRAY['After midnight', 'Ante matutinum', 'Anno meridiem', 'Ad meridiem', 'Ante mane', 'Ab media'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
-        'On a sun clock, what is the name of the pointer that casts the shadow?', NULL,
-        'The gnomon', ARRAY['The obelisk', 'The dial plate', 'The meridian', 'The fulcrum', 'The arbor', 'The vane'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'London''s Great Clock of Westminster is housed in which tower, renamed in 2012 for the Diamond Jubilee?', NULL,
@@ -214,14 +218,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'The marine chronometer, perfected in the 1700s, solved which problem for sailors?', NULL,
         'Finding longitude at sea', ARRAY['Finding latitude at sea', 'Measuring water depth', 'Predicting the tides', 'Measuring a ship''s speed', 'Finding magnetic north', 'Forecasting storms'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
-        'Which crystal keeps time in most modern battery-powered watches?', NULL,
-        'Quartz', ARRAY['Ruby', 'Sapphire', 'Diamond', 'Topaz', 'Amethyst', 'Garnet'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
-        'At the Mad Hatter''s tea party in "Alice''s Adventures in Wonderland," what time is it always?', NULL,
-        'Six o''clock', ARRAY['Three o''clock', 'Four o''clock', 'Five o''clock', 'Seven o''clock', 'Noon', 'Teatime on Sunday'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'Which animal comes first in the 12-year cycle of the Chinese zodiac?', NULL,
@@ -236,12 +232,12 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         '20', ARRAY['10', '12', '25', '40', '50', '100'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
-        'What is one-thousandth of a second called?', NULL,
-        'A millisecond', ARRAY['A microsecond', 'A nanosecond', 'A centisecond', 'A picosecond', 'A decisecond', 'A kilosecond'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'How many official time zones does China use?', NULL,
         '1', ARRAY['2', '3', '4', '5', '6', '7'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
+        'What does the Latin phrase "tempus fugit" mean?', NULL,
+        'Time flies', ARRAY['Time heals', 'Time is money', 'Seize the day', 'Time will tell', 'Remember death', 'Time stands still'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
         'Which day of the week is named after Odin, the chief Norse god?', NULL,
@@ -262,6 +258,10 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
         'In 1883, which industry got the United States and Canada to adopt standard time zones?', NULL,
         'The railroads', ARRAY['The telegraph companies', 'The shipping lines', 'The banks', 'The newspapers', 'The postal service', 'The stock exchanges'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
+        'Before it was renamed for an emperor, which month did the Romans call Sextilis?', NULL,
+        'August', ARRAY['June', 'July', 'September', 'October', 'March', 'December'], 300, NULL);
 
 -- 400 points
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -284,6 +284,14 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
         'According to Albert Einstein''s theory of relativity, what is the term for time passing at different rates depending on relative velocity or gravity?', NULL,
         'Time dilation', ARRAY['Spacetime curvature', 'Length contraction', 'Redshift', 'Quantum tunneling', 'Gravitational lensing', 'Frame dragging'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
+        'On a sun clock, what is the name of the pointer that casts the shadow?', NULL,
+        'The gnomon', ARRAY['The obelisk', 'The dial plate', 'The meridian', 'The fulcrum', 'The arbor', 'The vane'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
+        'At the Mad Hatter''s tea party in "Alice''s Adventures in Wonderland," what time is it always?', NULL,
+        'Six o''clock', ARRAY['Three o''clock', 'Four o''clock', 'Five o''clock', 'Seven o''clock', 'Noon', 'Teatime on Sunday'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
         'Which 1960s band had a hit with "Time of the Season"?', NULL,
@@ -325,17 +333,9 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Which ancient civilization is credited with splitting the day into 24 hours?', NULL,
         'The Egyptians', ARRAY['The Babylonians', 'The Greeks', 'The Romans', 'The Sumerians', 'The Chinese', 'The Maya'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'JUST_IN_TIME_BATCH_1', NULL,
-        'What does the Latin phrase "tempus fugit" mean?', NULL,
-        'Time flies', ARRAY['Time heals', 'Time is money', 'Seize the day', 'Time will tell', 'Remember death', 'Time stands still'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
         'Which composer wrote the "Clock" Symphony, nicknamed for the tick-tock rhythm of its slow movement?', NULL,
         'Joseph Haydn', ARRAY['Wolfgang Amadeus Mozart', 'Ludwig van Beethoven', 'Franz Schubert', 'Felix Mendelssohn', 'Johannes Brahms', 'Antonín Dvořák'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
-        'Before it was renamed for an emperor, which month did the Romans call Sextilis?', NULL,
-        'August', ARRAY['June', 'July', 'September', 'October', 'March', 'December'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'JUST_IN_TIME', 'ORIGINAL', NULL,
         'Under the Gregorian calendar''s rules, which of these years was NOT a leap year?', NULL,

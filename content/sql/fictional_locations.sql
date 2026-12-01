@@ -35,6 +35,14 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'What is the name of the undersea city, home to SpongeBob SquarePants, located in the Pacific Ocean?', NULL,
         'Bikini Bottom', ARRAY['Atlantis', 'Coral City', 'Shell City', 'Kelp Harbor', 'Reef Town', 'Seaweed Springs'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
+        'What is the name of Superman''s home city, where he works as a reporter for the Daily Planet?', NULL,
+        'Metropolis', ARRAY['Gotham City', 'Central City', 'Smallville', 'Star City', 'Coast City', 'National City'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
+        'What is the name of the magical kingdom that Dorothy visits after a tornado in "The Wizard of Oz"?', NULL,
+        'Oz', ARRAY['Narnia', 'Wonderland', 'Neverland', 'Fantasia', 'Equestria', 'Candyland'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
         'Where do Winnie-the-Pooh and his friends live?', NULL,
         'The Hundred Acre Wood', ARRAY['Sherwood Forest', 'Mirkwood', 'The Wild Wood', 'Fangorn Forest', 'The Enchanted Forest', 'The Whispering Woods'], 100, NULL);
@@ -87,23 +95,11 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'From which rocky outcrop does Simba''s family rule in "The Lion King"?', NULL,
         'Pride Rock', ARRAY['The Elephant Graveyard', 'Skull Rock', 'Castle Rock', 'Thunder Rock', 'Lion''s Crest', 'Sunset Ridge'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
-        'In "Shrek 2," what is the name of the kingdom ruled by Fiona''s parents?', NULL,
-        'Far Far Away', ARRAY['Duloc', 'Arendelle', 'Corona', 'Agrabah', 'Neverland', 'Auradon'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
-        'In "Monsters, Inc.," what is the name of the monsters'' city?', NULL,
-        'Monstropolis', ARRAY['Monster Island', 'Scaretown', 'Zootopia', 'Halloween Town', 'Fearville', 'Ghoulsburg'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
         'In "The Wizard of Oz," what does Dorothy follow to find the Wizard?', NULL,
         'The Yellow Brick Road', ARRAY['The Rainbow Road', 'The Golden Highway', 'The Silver Path', 'The Ruby Trail', 'The Cobblestone Lane', 'The Poppy Path'], 100, NULL);
 
 -- 200 points
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
-        'What is the name of Superman''s home city, where he works as a reporter for the Daily Planet?', NULL,
-        'Metropolis', ARRAY['Gotham City', 'Central City', 'Smallville', 'Star City', 'Coast City', 'National City'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
         'What is the name of the fictional African nation, home to Black Panther, famous for its advanced technology made from vibranium?', NULL,
@@ -118,12 +114,32 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'The Shire', ARRAY['Rivendell', 'Rohan', 'Gondor', 'Mordor', 'Bree', 'Lothlorien'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
-        'What is the name of the magical kingdom that Dorothy visits after a tornado in "The Wizard of Oz"?', NULL,
-        'Oz', ARRAY['Narnia', 'Wonderland', 'Neverland', 'Fantasia', 'Equestria', 'Candyland'], 200, NULL);
+        'What is the continent on which most of HBO''s "Game of Thrones" takes place, home to the Seven Kingdoms?', NULL,
+        'Westeros', ARRAY['Essos', 'Narnia', 'Middle-earth', 'Azeroth', 'The Shire', 'Valyria'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
+        'What is the name of the lush alien moon, home to the Na''vi, in James Cameron''s "Avatar"?', NULL,
+        'Pandora', ARRAY['Arrakis', 'Endor', 'Vulcan', 'Krypton', 'Namek', 'LV-426'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
+        'What is Superman''s home planet, destroyed just before he was sent to Earth as an infant?', NULL,
+        'Krypton', ARRAY['Vulcan', 'Namek', 'Oa', 'Apokolips', 'New Genesis', 'Thanagar'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
+        'What is the name of the home planet of Mr. Spock in "Star Trek," known for its people''s logical, unemotional culture?', NULL,
+        'Vulcan', ARRAY['Bajor', 'Romulus', 'Andoria', 'Betazed', 'Risa', 'Qo''noS'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
+        'What is the name of the legendary medieval castle and court of King Arthur?', NULL,
+        'Camelot', ARRAY['Avalon', 'Tintagel', 'Winchester', 'Caerleon', 'Cadbury Castle', 'Glastonbury'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
         'What is the name of the fictional town where Homer, Marge, Bart, Lisa, and Maggie Simpson live, famously left unnamed as to which U.S. state it''s in?', NULL,
         'Springfield', ARRAY['Shelbyville', 'Ogdenville', 'North Haverbrook', 'Capital City', 'Quahog', 'Arlen'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
+        'In "Shrek 2," what is the name of the kingdom ruled by Fiona''s parents?', NULL,
+        'Far Far Away', ARRAY['Duloc', 'Arendelle', 'Corona', 'Agrabah', 'Neverland', 'Auradon'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
         'In Disney''s "Aladdin," what is the name of the desert city?', NULL,
@@ -136,10 +152,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
         'In Harry Potter, which hidden London street, reached through the Leaky Cauldron, sells wizarding supplies?', NULL,
         'Diagon Alley', ARRAY['Knockturn Alley', 'Hogsmeade', 'Grimmauld Place', 'Spinner''s End', 'Godric''s Hollow', 'Privet Drive'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
-        'In "Stranger Things," what is the name of the Indiana town where the strange events happen?', NULL,
-        'Hawkins', ARRAY['Hill Valley', 'Derry', 'Castle Rock', 'Twin Peaks', 'Sunnydale', 'Haddonfield'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
         'In "The Lord of the Rings," into which volcano must the One Ring be thrown?', NULL,
@@ -158,18 +170,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Privet Drive', ARRAY['Grimmauld Place', 'Spinner''s End', 'Wisteria Lane', 'Evergreen Terrace', 'Diagon Alley', 'Magnolia Crescent'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
-        'On which street do the "Desperate Housewives" live?', NULL,
-        'Wisteria Lane', ARRAY['Privet Drive', 'Elm Street', 'Evergreen Terrace', 'Melrose Place', 'Ramsay Street', 'Coronation Street'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
-        'On which uncharted island is King Kong found in the 1933 film?', NULL,
-        'Skull Island', ARRAY['Isla Nublar', 'Monster Island', 'Treasure Island', 'Craggy Island', 'Amity Island', 'Fantasy Island'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
-        'What is the name of the O''Hara family plantation in "Gone with the Wind"?', NULL,
-        'Tara', ARRAY['Twelve Oaks', 'Manderley', 'Pemberley', 'Belle Reve', 'Sutpen''s Hundred', 'Southfork'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
         'In Pixar''s "Cars," in which Route 66 town does Lightning McQueen get stranded?', NULL,
         'Radiator Springs', ARRAY['Thunder Hollow', 'Monstropolis', 'Tailpipe Town', 'Motor City', 'Hubcap Hill', 'Gasket Gulch'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -184,24 +184,36 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
 -- 300 points
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
-        'What is the continent on which most of HBO''s "Game of Thrones" takes place, home to the Seven Kingdoms?', NULL,
-        'Westeros', ARRAY['Essos', 'Narnia', 'Middle-earth', 'Azeroth', 'The Shire', 'Valyria'], 300, NULL);
+        'In "The Lord of the Rings," in what hidden Elvish valley, home to Elrond, is the Fellowship of the Ring formed?', NULL,
+        'Rivendell', ARRAY['Lothlorien', 'The Grey Havens', 'Mirkwood', 'Fangorn', 'Isengard', 'Dol Guldur'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
-        'What is the name of the lush alien moon, home to the Na''vi, in James Cameron''s "Avatar"?', NULL,
-        'Pandora', ARRAY['Arrakis', 'Endor', 'Vulcan', 'Krypton', 'Namek', 'LV-426'], 300, NULL);
+        'In James Hilton''s 1933 novel "Lost Horizon," what is the hidden Himalayan valley where people age incredibly slowly?', NULL,
+        'Shangri-La', ARRAY['Avalon', 'Eldorado', 'Atlantis', 'Xanadu', 'Lemuria', 'Agartha'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
-        'What is Superman''s home planet, destroyed just before he was sent to Earth as an infant?', NULL,
-        'Krypton', ARRAY['Vulcan', 'Namek', 'Oa', 'Apokolips', 'New Genesis', 'Thanagar'], 300, NULL);
+        'What is the name of the legendary lost city of gold that lured many Spanish conquistadors into the South American jungle?', NULL,
+        'El Dorado', ARRAY['Atlantis', 'Shangri-La', 'Cibola', 'Paititi', 'Zerzura', 'Lemuria'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
-        'What is the name of the home planet of Mr. Spock in "Star Trek," known for its people''s logical, unemotional culture?', NULL,
-        'Vulcan', ARRAY['Bajor', 'Romulus', 'Andoria', 'Betazed', 'Risa', 'Qo''noS'], 300, NULL);
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
+        'In "Monsters, Inc.," what is the name of the monsters'' city?', NULL,
+        'Monstropolis', ARRAY['Monster Island', 'Scaretown', 'Zootopia', 'Halloween Town', 'Fearville', 'Ghoulsburg'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
-        'What is the name of the legendary medieval castle and court of King Arthur?', NULL,
-        'Camelot', ARRAY['Avalon', 'Tintagel', 'Winchester', 'Caerleon', 'Cadbury Castle', 'Glastonbury'], 300, NULL);
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
+        'In "Stranger Things," what is the name of the Indiana town where the strange events happen?', NULL,
+        'Hawkins', ARRAY['Hill Valley', 'Derry', 'Castle Rock', 'Twin Peaks', 'Sunnydale', 'Haddonfield'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
+        'On which street do the "Desperate Housewives" live?', NULL,
+        'Wisteria Lane', ARRAY['Privet Drive', 'Elm Street', 'Evergreen Terrace', 'Melrose Place', 'Ramsay Street', 'Coronation Street'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
+        'On which uncharted island is King Kong found in the 1933 film?', NULL,
+        'Skull Island', ARRAY['Isla Nublar', 'Monster Island', 'Treasure Island', 'Craggy Island', 'Amity Island', 'Fantasy Island'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
+        'What is the name of the O''Hara family plantation in "Gone with the Wind"?', NULL,
+        'Tara', ARRAY['Twelve Oaks', 'Manderley', 'Pemberley', 'Belle Reve', 'Sutpen''s Hundred', 'Southfork'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
         'Which planet, Princess Leia''s home, is destroyed by the Death Star?', NULL,
@@ -224,24 +236,12 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Bedford Falls', ARRAY['Pottersville', 'Grover''s Corners', 'Mayberry', 'Hill Valley', 'Pleasantville', 'River City'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
-        'In "The Handmaid''s Tale," what is the name of the regime that replaced the United States?', NULL,
-        'Gilead', ARRAY['Panem', 'Oceania', 'Airstrip One', 'Eastasia', 'Mega-City One', 'Galt''s Gulch'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
-        'What is the name of the Doctor''s home planet in "Doctor Who"?', NULL,
-        'Gallifrey', ARRAY['Skaro', 'Mondas', 'Trenzalore', 'Telos', 'Krypton', 'Vulcan'], 300, NULL);
+        'Which 1516 book by Thomas More named an imaginary island with an ideal society, adding a word to English?', NULL,
+        'Utopia', ARRAY['Atlantis', 'Erewhon', 'Arcadia', 'Oceana', 'Elysium', 'Shangri-La'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
         'What is the Simpson family''s street address?', NULL,
         '742 Evergreen Terrace', ARRAY['31 Spooner Street', '1313 Mockingbird Lane', '0001 Cemetery Lane', '124 Conch Street', '4 Privet Drive', '12 Grimmauld Place'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
-        'In "Jaws," which island resort town is terrorized by a great white shark?', NULL,
-        'Amity Island', ARRAY['Craggy Island', 'Summerisle', 'Fantasy Island', 'Isla Sorna', 'Kirrin Island', 'Cabot Cove'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
-        'In "Pride and Prejudice," what is the name of Mr. Darcy''s grand estate?', NULL,
-        'Pemberley', ARRAY['Netherfield', 'Longbourn', 'Thornfield Hall', 'Manderley', 'Mansfield Park', 'Rosings Park'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
         'Which flat world, carried on four elephants on the back of a giant turtle, is the setting of dozens of Terry Pratchett novels?', NULL,
@@ -266,24 +266,24 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
 -- 400 points
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
-        'In "The Lord of the Rings," in what hidden Elvish valley, home to Elrond, is the Fellowship of the Ring formed?', NULL,
-        'Rivendell', ARRAY['Lothlorien', 'The Grey Havens', 'Mirkwood', 'Fangorn', 'Isengard', 'Dol Guldur'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
         'What is the name of the fictional Pacific island where the dinosaur theme park in "Jurassic Park" is located?', NULL,
         'Isla Nublar', ARRAY['Isla Sorna', 'Skull Island', 'Isla de Muerta', 'Monster Island', 'Isla Matanceros', 'Isla Pena'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
-        'In James Hilton''s 1933 novel "Lost Horizon," what is the hidden Himalayan valley where people age incredibly slowly?', NULL,
-        'Shangri-La', ARRAY['Avalon', 'Eldorado', 'Atlantis', 'Xanadu', 'Lemuria', 'Agartha'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'ORIGINAL', NULL,
-        'What is the name of the legendary lost city of gold that lured many Spanish conquistadors into the South American jungle?', NULL,
-        'El Dorado', ARRAY['Atlantis', 'Shangri-La', 'Cibola', 'Paititi', 'Zerzura', 'Lemuria'], 400, NULL);
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
+        'In "The Handmaid''s Tale," what is the name of the regime that replaced the United States?', NULL,
+        'Gilead', ARRAY['Panem', 'Oceania', 'Airstrip One', 'Eastasia', 'Mega-City One', 'Galt''s Gulch'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
-        'Which 1516 book by Thomas More named an imaginary island with an ideal society, adding a word to English?', NULL,
-        'Utopia', ARRAY['Atlantis', 'Erewhon', 'Arcadia', 'Oceana', 'Elysium', 'Shangri-La'], 400, NULL);
+        'What is the name of the Doctor''s home planet in "Doctor Who"?', NULL,
+        'Gallifrey', ARRAY['Skaro', 'Mondas', 'Trenzalore', 'Telos', 'Krypton', 'Vulcan'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
+        'In "Jaws," which island resort town is terrorized by a great white shark?', NULL,
+        'Amity Island', ARRAY['Craggy Island', 'Summerisle', 'Fantasy Island', 'Isla Sorna', 'Kirrin Island', 'Cabot Cove'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
+        'In "Pride and Prejudice," what is the name of Mr. Darcy''s grand estate?', NULL,
+        'Pemberley', ARRAY['Netherfield', 'Longbourn', 'Thornfield Hall', 'Manderley', 'Mansfield Park', 'Rosings Park'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'FICTIONAL_LOCATIONS', 'FICTIONAL_LOCATIONS_BATCH_1', NULL,
         'Which California town, built over a "Hellmouth," is home to Buffy the Vampire Slayer?', NULL,
