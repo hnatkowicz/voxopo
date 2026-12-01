@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/theme.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Stats</title>
+    <link rel="icon" type="image/x-icon" href="/R.ico" />
+    <link rel="icon" type="image/svg+xml" href="/r-icon.svg">
+    <style>
+        body { font-family: var(--rm-font-body); background: var(--rm-bg); color: var(--rm-text); margin: 0; padding: 24px 16px; letter-spacing: -0.01em; }
+        .wrap { max-width: 900px; margin: 0 auto; }
+        a { color: var(--rm-brand); }
+        h1 { font-family: var(--rm-font-display); color: var(--rm-white); font-size: 1.5rem; margin: 6px 0 4px; }
+        h2 { font-family: var(--rm-font-display); color: var(--rm-white); font-size: 1.1rem; margin: 0 0 4px; }
+        .muted { color: var(--rm-text-muted); font-size: 0.88rem; line-height: 1.45; }
+        .card { background: var(--rm-surface); border: 1px solid var(--rm-border); border-radius: 12px; padding: 16px; margin: 16px 0; }
+        .notice { background: rgba(var(--rm-yellow-rgb), 0.08); border: 1px solid rgba(var(--rm-yellow-rgb), 0.35); color: var(--rm-yellow); border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; margin: 12px 0; }
+        .scroll { overflow-x: auto; margin-top: 10px; }
+        table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+        th { text-align: left; color: var(--rm-text-soft); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--rm-border); white-space: nowrap; }
+        td { padding: 6px 8px; border-bottom: 1px solid var(--rm-border); vertical-align: top; }
+        td.n, th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .q { color: var(--rm-text-soft); font-size: 0.8rem; }
+        td.wide { min-width: 200px; }
+        .up { color: var(--rm-brand); font-weight: 700; }
+        .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--rm-brand); color: var(--rm-brand); text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+        .empty { color: var(--rm-text-muted); font-size: 0.86rem; margin-top: 8px; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <a href="/admin">&larr; Admin</a>
+    <h1>Game stats</h1>
+    <p class="muted">Counts about the questions and games, never who played: how often each question was asked and answered right, which answers got picked, how close pins landed. They grow as rooms play (saved once a minute).</p>
+    <div id="login-note" class="notice" style="display:none">Log in on <a href="/admin">/admin</a> first, then come back to this page.</div>
+    <div id="table-note" class="notice" style="display:none">Stats start counting once you run <strong>game_stats.sql</strong> in Neon.</div>
+    <div id="error-note" class="notice" style="display:none"></div>
+    <p><a class="btn" href="/api/admin/stats.csv">Download everything (CSV)</a></p>
+    <div id="sections"></div>
+</div>
+<script src="/modes.js"></script>
+<script>
+const MIN_ANSWERS = 8; // fewer and one lucky table swings the number
+// Rough right-answer rates with four choices to pick from (the benchmarks
+// in CLAUDE.md are without choices; choices lift them: a 400 lands about
+// 30-40% right).
+const EXPECTED = { 100: 90, 200: 75, 300: 55, 400: 35 };
+const OFF_BY = 30; // points of hit rate before a question is called out
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pct = (hits, of) => of ? Math.round(100 * hits / of) : 0;
+const modeName = key => ((window.RANDOMANIA_MODES || []).find(m => m.key === key) || {}).name || key;
+const titleCase = key => String(key || '').toLowerCase().replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+
+function section(title, blurb, head, rows, emptyText) {
+    const body = rows.length
+        ? `<div class="scroll"><table><thead><tr>${head.map(h => `<th class="${h.n ? 'n' : ''}">${h.t}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`
+        : `<div class="empty">${emptyText}</div>`;
+    return `<div class="card"><h2>${title}</h2><div class="muted">${blurb}</div>${body}</div>`;
+}
+
+function render(d) {
+    const out = [];
+
+    // Modes, by month.
+    out.push(section('Modes', 'Games started, played to the end, and ended early by the room\'s vote, by month.',
+        [{ t: 'Mode' }, { t: 'Month' }, { t: 'Started', n: 1 }, { t: 'Finished', n: 1 }, { t: 'Ended early', n: 1 }, { t: 'Avg minutes', n: 1 }],
+        d.modes.map(r => { const [mode, month] = r.item.split('|');
+            return `<tr><td>${esc(modeName(mode))}</td><td>${esc(month)}</td><td class="n">${r.plays}</td><td class="n">${r.hits}</td><td class="n">${r.answers}</td><td class="n">${r.hits ? (r.total / r.hits).toFixed(0) : ''}</td></tr>`; }),
+        'No games counted yet.'));
+
+    // Thinking Pants / Trivi-yeah! questions playing out of their tier.
+    const tp = d.questions.filter(q => q.game_mode === 'TRIVI_YEAH_II' && EXPECTED[q.points] && q.answers >= MIN_ANSWERS);
+    const off = tp.map(q => {
+        const rate = pct(q.hits, q.answers);
+        const suggest = Object.keys(EXPECTED).map(Number).sort((a, b) => Math.abs(EXPECTED[a] - rate) - Math.abs(EXPECTED[b] - rate))[0];
+        return { ...q, rate, suggest, gap: rate - EXPECTED[q.points] };
+    }).filter(q => Math.abs(q.gap) >= OFF_BY).sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap));
+    out.push(section('Questions playing out of their tier',
+        `Thinking Pants and Trivi-yeah! questions answered by at least ${MIN_ANSWERS} people whose right-answer rate is far from their tier (with four choices, roughly 100: 90%, 200: 75%, 300: 55%, 400: 35%). A Doubler or Hot Seat counts only its picker.`,
+        [{ t: 'Category' }, { t: 'Question' }, { t: 'Tier', n: 1 }, { t: 'Right', n: 1 }, { t: 'Plays like', n: 1 }],
+        off.slice(0, 150).map(q => `<tr><td>${esc(titleCase(q.category))}</td><td class="wide">${esc(q.question_text)}<div class="q">${esc(q.correct_answer)}</div></td><td class="n">${q.points}</td><td class="n">${q.rate}% of ${q.answers}</td><td class="n up">${q.suggest}</td></tr>`),
+        `Nothing yet: a question needs ${MIN_ANSWERS} answers before it's judged.`));
+
+    // Categories, by tier.
+    const cats = {};
+    tp.forEach(q => { const c = (cats[q.category] = cats[q.category] || {}); const t = (c[q.points] = c[q.points] || { a: 0, h: 0 }); t.a += q.answers; t.h += q.hits; });
+    const tierCell = t => t ? `${pct(t.h, t.a)}%<div class="q">${t.a}</div>` : '';
+    out.push(section('Categories by tier', 'Right-answer rate at each tier (answers under it). Each tier should be harder than the one before.',
+        [{ t: 'Category' }, { t: '100', n: 1 }, { t: '200', n: 1 }, { t: '300', n: 1 }, { t: '400', n: 1 }],
+        Object.keys(cats).sort().map(k => `<tr><td>${esc(titleCase(k))}</td>${[100, 200, 300, 400].map(p => `<td class="n">${tierCell(cats[k][p])}</td>`).join('')}</tr>`),
+        'Nothing yet.'));
+
+    // Country Monkey's maps, hardest first.
+    const cm = d.questions.filter(q => q.game_mode === 'COUNTRY_MONKEY' && q.answers >= MIN_ANSWERS).sort((a, b) => a.hits / a.answers - b.hits / b.answers);
+    out.push(section('Country Monkey, hardest first', 'Maps answered by at least ' + MIN_ANSWERS + ' people.',
+        [{ t: 'Answer' }, { t: 'Points', n: 1 }, { t: 'Right', n: 1 }],
+        cm.slice(0, 60).map(q => `<tr><td>${esc(q.correct_answer)}</td><td class="n">${q.points}</td><td class="n">${pct(q.hits, q.answers)}% of ${q.answers}</td></tr>`),
+        'Nothing yet.'));
+
+    // Medium Rare: each question's picks.
+    const picks = {};
+    d.mediumRarePicks.forEach(p => { const i = p.item.indexOf('|'); const id = p.item.slice(0, i);
+        (picks[id] = picks[id] || []).push({ text: p.item.slice(i + 1), right: p.label === 'right', n: p.answers }); });
+    out.push(section('Medium Rare', 'Each question\'s picks, most picked first. Right answers in gold. A trap nobody picks, or a right answer everyone piles onto, may want rewriting.',
+        [{ t: 'Question' }, { t: 'Played', n: 1 }, { t: 'Right', n: 1 }, { t: 'Picks' }],
+        d.mediumRare.map(q => {
+            const list = (picks[q.item] || []).sort((a, b) => b.n - a.n)
+                .map(p => `<span class="${p.right ? 'up' : ''}">${esc(p.text)} ${p.n}</span>`).join(' · ');
+            return `<tr><td class="wide">${esc(q.label)}</td><td class="n">${q.plays}</td><td class="n">${pct(q.hits, q.answers)}% of ${q.answers}</td><td class="q wide">${list}</td></tr>`;
+        }),
+        'No Medium Rare played yet.'));
+
+    // Letter Rip, by category.
+    const lrc = {};
+    d.letterRip.forEach(p => { const c = (lrc[p.label] = lrc[p.label] || { plays: 0, solved: 0, pot: 0 }); c.plays += p.plays; c.solved += p.hits; c.pot += p.total; });
+    out.push(section('Letter Rip categories', 'How often a puzzle in the category was solved, and the average pot when it was (the Spotlight counts as solved when anyone got it).',
+        [{ t: 'Category' }, { t: 'Puzzles', n: 1 }, { t: 'Solved', n: 1 }, { t: 'Avg pot', n: 1 }],
+        Object.entries(lrc).sort((a, b) => b[1].plays - a[1].plays).map(([k, c]) => `<tr><td>${esc(k)}</td><td class="n">${c.plays}</td><td class="n">${pct(c.solved, c.plays)}%</td><td class="n">${c.solved ? Math.round(c.pot / c.solved) : ''}</td></tr>`),
+        'No Letter Rip played yet.'));
+
+    // Pin Drop: farthest places first.
+    const pd = d.pinDrop.filter(p => p.answers >= 5).sort((a, b) => b.total / b.answers - a.total / a.answers);
+    out.push(section('Pin Drop, farthest first', 'Average miles off (final pins), and how many landed close or inside the circle. Places with at least 5 pins.',
+        [{ t: 'Place' }, { t: 'Pins', n: 1 }, { t: 'Avg miles', n: 1 }, { t: 'Close', n: 1 }],
+        pd.slice(0, 80).map(p => `<tr><td>${esc(p.label)}</td><td class="n">${p.answers}</td><td class="n">${(p.total / p.answers).toFixed(p.total / p.answers < 10 ? 1 : 0)}</td><td class="n">${pct(p.hits, p.answers)}%</td></tr>`),
+        'Nothing yet.'));
+
+    // Flag Me Down, hardest first.
+    const fmd = d.flagMeDown.filter(f => f.answers >= 5).sort((a, b) => a.hits / a.answers - b.hits / b.answers);
+    out.push(section('Flag Me Down, hardest first', 'Flags locked in by at least 5 people.',
+        [{ t: 'Flag' }, { t: 'Right', n: 1 }],
+        fmd.slice(0, 60).map(f => `<tr><td>${esc(f.item)}</td><td class="n">${pct(f.hits, f.answers)}% of ${f.answers}</td></tr>`),
+        'Nothing yet.'));
+
+    // Final Wagers.
+    out.push(section('Final Wagers', 'Typed answers: how many got it.',
+        [{ t: 'Game' }, { t: 'Answer' }, { t: 'Right', n: 1 }],
+        d.finalWagers.map(f => { const [game, answer] = f.item.split('|'); return `<tr><td>${esc(game)}</td><td>${esc(answer)}</td><td class="n">${pct(f.hits, f.answers)}% of ${f.answers}</td></tr>`; }),
+        'Nothing yet.'));
+
+    document.getElementById('sections').innerHTML = out.join('');
+}
+
+(async () => {
+    try {
+        const res = await fetch('/api/admin/stats');
+        if (res.status === 401) { document.getElementById('login-note').style.display = 'block'; return; }
+        const d = await res.json();
+        if (!d.success) throw new Error(d.error);
+        if (!d.installed) { document.getElementById('table-note').style.display = 'block'; return; }
+        render(d);
+    } catch (e) {
+        const note = document.getElementById('error-note');
+        note.textContent = (e && e.message) || "Couldn't reach the server. Try again.";
+        note.style.display = 'block';
+    }
+})();
+</script>
+</body>
+</html>

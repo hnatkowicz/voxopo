@@ -271,6 +271,23 @@ event, for a small fee. That's why hosting is gated behind access codes.
   need `venue_memory_more_kinds.sql`; until it's run they're skipped
   and the rest carries on. Groundwork for a possible league (Randy is
   weighing the privacy side: opt-in, nickname only, auto-deleted).
+- **Game stats** (Dec 1 2026; Randy: "Should we have any notes/data/stats
+  from games?"; `src/services/gameStats.js`, `game_stats.sql`): counts
+  about the content, **never who** -- no names, room codes or access
+  codes (the /info privacy paragraph says so). One table, a row per
+  (kind, item) added to in place: plays, answers, hits, total. Counted at
+  each reveal through `setPhoneRecap`'s `stat` field (a question asked,
+  how many answered, how many right), plus Medium Rare's picks per answer,
+  Pin Drop miles, Letter Rip solves and pot, Flag Me Down flags, Final
+  Wagers, and each mode per month (started, finished, ended early,
+  minutes). Batched once a minute like venue memory; does nothing until
+  the table exists. Read on **/admin "Game stats"** (`/admin/stats`):
+  questions playing out of their tier (8+ answers, 30 points off the
+  four-choice rates 90/75/55/35%), categories by tier, Medium Rare picks
+  (a trap nobody picks), Letter Rip categories, Pin Drop's farthest
+  places, the hardest flags and maps, and **Download everything (CSV)**,
+  which Randy can hand to Claude for a re-tier. A new reveal gets a
+  `stat` line in its recap. Not counted: the social modes, Double Take.
 - **`render.yaml`** is the voxopo service written down (Ohio, Node,
   `starter` plan, health check `/api/live-counts`, the two domains;
   secrets typed into Render). The running service wasn't made from it, so
@@ -1422,8 +1439,8 @@ and forth until we both agree the idea is good **and** worth the effort. So:
   and he'll judge the traps in play. **Run in Neon (Randy):**
   `content/sql/medium_rare.sql` (makes the table and loads all 100; the
   lobby shows Medium Rare from then on). Randy ran it Dec 1 (100).
-  **Letter Rip +360 (Dec 1, 12 new categories, 2,770 in all): Randy
-  runs `content/sql/letter_rip.sql` in Neon** (replaces every puzzle).
+  **Letter Rip +360 (Dec 1, 12 new categories, 2,770 in all) is live**
+  (Randy ran `content/sql/letter_rip.sql`, 2,770).
   Randy is drawing the icon (`mode-medium-rare.svg`). Back to 12 rounds
   is done.
 - **Paused indefinitely (Randy, Dec 1): the room-called bingo** (a shared
@@ -1448,9 +1465,8 @@ and forth until we both agree the idea is good **and** worth the effort. So:
 - **Pinned (Randy, Nov 28):** phone full screen (iPhones can't; Android
   could on Join) while Randy watches how it behaves. (The "pub night
   stream" became the lineup, built Nov 29.)
-- **Run in Neon (Randy): `access_codes_itinerary.sql`** (the night's
-  lineup; /admin hides the Lineup setting until it's run). No testing for
-  a few days (Nov 29: the debut slot fell through), so it's safe to merge.
+- **Run in Neon (Randy): `game_stats.sql`** (Dec 1; the stats start
+  counting once it's run). `access_codes_itinerary.sql` is live.
 - **Hanover's first family game (Nov 28): "WOW! The family loved it."**
   The line got used more at 25%. **Tomorrow's agenda (agreed Nov 28):**
   (1) **the Pin Drop pin editor** -- built Nov 28 (see Local Pin Drop

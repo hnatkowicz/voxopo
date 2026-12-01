@@ -7,6 +7,7 @@ import { loadPinDropPlaces, pinDropReadyCount, PIN_DROP_MIN_PLACES } from './pin
 import { loadMediumRareQuestions, mediumRareReady, MEDIUM_RARE_TIERS } from './mediumRare.js';
 import { milesBetween } from './pinMap.js';
 import { pinDropMap, PIN_DROP_MAPS } from './localMaps.js';
+import { recordStat, recordModeStat } from './gameStats.js';
 
 export const activeRooms = {};
 
@@ -432,7 +433,7 @@ export function getCategoriesForMode(winningGameMode, room = null) {
 // moment the TV reveals the answer, never before, so it can't spoil
 // anything; tagged with the game it belongs to so a new game starts clean.
 // Lists who answered and who was right -- the TV shows that already.
-function setPhoneRecap(room, recap) {
+function setPhoneRecap(room, { stat, ...recap }) {
     room.phoneRecapSeq = (room.phoneRecapSeq || 0) + 1;
     room.phoneRecap = {
         id: room.phoneRecapSeq,
@@ -440,6 +441,18 @@ function setPhoneRecap(room, recap) {
         playerCount: Object.values(room.players).filter(p => !p.left).length,
         ...recap
     };
+    // Game stats (gameStats.js): the reveal is when a question is done, so
+    // it's counted here -- asked once, how many answered, how many right.
+    // Counts only; the names in the recap never leave the room.
+    if (stat) {
+        recordStat(stat.kind, stat.item, {
+            label: stat.label || recap.answer || null,
+            plays: 1,
+            answers: (recap.answered || []).length,
+            hits: (recap.right || []).length,
+            total: stat.total || 0
+        });
+    }
 }
 
 function broadcastToRoom(roomCode, payload) {
@@ -679,6 +692,8 @@ function startGameForMode(roomCode, winningModule) {
     const room = activeRooms[roomCode];
     if (!room) return;
     room.winningGameMode = winningModule;
+    recordModeStat(winningModule, { plays: 1 });
+    room.statsGameStartedAt = Date.now();
     if (teamsActive(room)) {
         placeTeamlessPlayers(room);
         broadcastTeams(roomCode);
@@ -1404,6 +1419,11 @@ function endGame(roomCode) {
     const finalStandings = Object.values(room.players).filter(p => !p.left).sort(compareByRank);
     addToTeamTally(room, roomCode);
     addToNightTally(room, roomCode, finalStandings);
+    recordModeStat(room.winningGameMode, {
+        hits: 1,
+        total: room.statsGameStartedAt ? Math.round((Date.now() - room.statsGameStartedAt) / 6000) / 10 : 0
+    });
+    room.statsGameStartedAt = null;
 
     const roundsPlayedDescription = room.winningGameMode === 'EMPOSSDURR'
         ? `${room.empossdurr ? room.empossdurr.currentRound : 0} rounds`
@@ -2533,7 +2553,8 @@ function evaluateTriviYeahIIHotSeat(room, roomCode, cell, correctLetter, pickerN
         pickerCorrect,
         answered: pickerName in ty2.answers ? [pickerName] : [],
         right: pickerCorrect ? [pickerName] : [],
-        fact: factOf(cell.row)
+        fact: factOf(cell.row),
+        stat: { kind: 'q', item: cell.row.id }
     });
     finalizeTriviYeahIITileClear(room, roomCode, cell, {
         right: pickerCorrect ? [pickerName] : [],
@@ -2651,7 +2672,8 @@ function evaluateTriviYeahIIAnswers(roomCode) {
         answered: Object.keys(ty2.answers).filter(name => ty2.answers[name] !== 'PASS'),
         right: Object.keys(ty2.answers).filter(name => ty2.answers[name] === correctLetter),
         fastest: fastestCorrectName || null,
-        fact: factOf(cell.row)
+        fact: factOf(cell.row),
+        stat: { kind: 'q', item: cell.row.id }
     });
     finalizeTriviYeahIITileClear(room, roomCode, cell, {
         right: Object.keys(ty2.answers).filter(name => ty2.answers[name] === correctLetter)
@@ -2731,7 +2753,8 @@ function evaluateTriviYeahIIDoublerAnswer(room, roomCode, cell, correctLetter) {
         pickerCorrect,
         answered: pickerName in ty2.answers ? [pickerName] : [],
         right: pickerCorrect ? [pickerName] : [],
-        fact: factOf(cell.row)
+        fact: factOf(cell.row),
+        stat: { kind: 'q', item: cell.row.id }
     });
     // A winning side bet counts toward a column sweep, same as a right answer.
     finalizeTriviYeahIITileClear(room, roomCode, cell, {
@@ -3092,7 +3115,8 @@ function advanceTriviYeahIIFinalReveal(roomCode) {
             label: 'Final Wager',
             answer: fw.correctAnswer,
             answered: fw.revealSteps.filter(step => step.answerText).map(step => step.playerName),
-            right: fw.revealSteps.filter(step => step.correct).map(step => step.playerName)
+            right: fw.revealSteps.filter(step => step.correct).map(step => step.playerName),
+            stat: { kind: 'fw', item: `${fw.modeLabel || ''}|${fw.correctAnswer}` }
         });
         if (room.revealTimeout) clearTimeout(room.revealTimeout);
         room.revealTimeout = setTimeout(() => endGame(roomCode), TRIVI_YEAH_II_FINAL_GAME_OVER_DELAY_MS);
@@ -3443,7 +3467,8 @@ function finishLetterRipPuzzle(roomCode, solverName) {
         answer: lr.phrase,
         answered: lr.solver ? [lr.solver.name] : [],
         right: lr.solver ? [lr.solver.name] : [],
-        best: lr.solver ? { name: lr.solver.name, points: lr.solver.points } : null
+        best: lr.solver ? { name: lr.solver.name, points: lr.solver.points } : null,
+        stat: { kind: 'lr', item: lr.phrase, label: lr.category, total: lr.solver ? lr.solver.points : 0 }
     });
     broadcastLetterRipState(roomCode);
     broadcastToRoom(roomCode, { type: 'LEADERBOARD_UPDATE', players: Object.values(room.players).filter(p => !p.left) });
@@ -3720,7 +3745,8 @@ function revealSpotlight(roomCode) {
         answer: lr.phrase,
         answered: lr.spot.results.filter(r => r.answer).map(r => r.name),
         right: lr.spot.results.filter(r => r.right).map(r => r.name),
-        best: null
+        best: null,
+        stat: { kind: 'lr', item: lr.phrase, label: lr.category }
     });
     stepSpotlightResults(roomCode);
 }
@@ -4019,8 +4045,14 @@ function revealMediumRareRound(roomCode) {
         answer: mr.question.right.join(' · '),
         answered,
         right: answered.filter(name => mr.choices[mr.picks[name]].right),
-        best: loneFinds.length ? { name: loneFinds[0].name, points: MEDIUM_RARE_POT } : null
+        best: loneFinds.length ? { name: loneFinds[0].name, points: MEDIUM_RARE_POT } : null,
+        stat: { kind: 'mr', item: mr.question.id, label: mr.question.question }
     });
+    // Each of the 8 answers: how often it's picked, and whether it's right
+    // (a trap nobody falls for, or a right answer everyone finds, shows up).
+    mr.choices.forEach((c, i) => recordStat('mrpick', `${mr.question.id}|${c.text}`, {
+        label: c.right ? 'right' : 'wrong', plays: 1, answers: pickers[i].length, hits: c.right ? pickers[i].length : 0
+    }));
     broadcastMediumRareState(roomCode);
     broadcastToRoom(roomCode, { type: 'LEADERBOARD_UPDATE', players: Object.values(room.players).filter(p => !p.left) });
     room.revealTimeout = setTimeout(() => { room.revealTimeout = null; startMediumRareRound(roomCode); }, MEDIUM_RARE_REVEAL_MS);
@@ -4543,7 +4575,8 @@ function revealPinDrop(roomCode) {
         answer: pd.place.label,
         answered: pd.results.map(r => r.name),
         right: pd.results.filter(r => r.miles <= pd.map.closeMiles).map(r => r.name),
-        best: best ? { name: best.name, points: best.points } : null
+        best: best ? { name: best.name, points: best.points } : null,
+        stat: { kind: 'pd', item: pd.place.id, label: pd.place.label, total: pd.results.reduce((sum, r) => sum + r.miles, 0) }
     });
     broadcastPinDropState(roomCode);
     broadcastToRoom(roomCode, { type: 'LEADERBOARD_UPDATE', players: Object.values(room.players).filter(p => !p.left) });
@@ -4857,7 +4890,8 @@ function revealFlagMeDownRound(roomCode) {
         answered: results.filter(r => r.choice).map(r => r.name),
         right: results.filter(r => r.correct).map(r => r.name),
         // Earliest clue stage wins here, not raw speed; only a clear winner is named.
-        best: topScorers.length === 1 ? { name: topScorers[0].name, points: topPoints } : null
+        best: topScorers.length === 1 ? { name: topScorers[0].name, points: topPoints } : null,
+        stat: { kind: 'fmd', item: country.name }
     });
     broadcastToRoom(roomCode, {
         type: 'FLAG_ME_DOWN_REVEAL',
@@ -5812,6 +5846,8 @@ function castEndGameVote(roomCode, playerName, wantsEnd) {
     broadcastToRoom(roomCode, { type: 'END_VOTE_UPDATE', votes: tally.votes, total: tally.total, needed: tally.needed });
     if (tally.votes >= tally.needed) {
         console.log(`[Room Engine] Room ${roomCode}: ${tally.votes} of ${tally.total} voted to end the game -- back to the lobby.`);
+        recordModeStat(room.winningGameMode, { answers: 1 });
+        room.statsGameStartedAt = null;
         resetRoomToLobby(roomCode);
         return `The room voted to end the game. Back to the lobby!`;
     }
@@ -7447,7 +7483,8 @@ function evaluateRoundAndRevealAnswer(roomCode) {
             answered: Object.keys(answers),
             right: Object.keys(answers).filter(name => answers[name] === correctLetter),
             fastest: (room.answerOrder || []).find(name => answers[name] === correctLetter) || null,
-            fact: room.currentQuestionData.fact || null
+            fact: room.currentQuestionData.fact || null,
+            stat: { kind: 'q', item: room.currentQuestionData.questionId }
         });
     }
     broadcastToRoom(roomCode, {

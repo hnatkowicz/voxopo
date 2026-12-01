@@ -48,20 +48,12 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Stiff-arming a defender', ARRAY['Throwing a pass', 'Kicking a field goal', 'Spiking the ball', 'Catching a pass', 'Diving into the end zone', 'Raising his helmet'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
-        'In which city is the Heisman Trophy traditionally presented each December?', NULL,
-        'New York City', ARRAY['Chicago', 'Los Angeles', 'Atlanta', 'Dallas', 'Las Vegas', 'South Bend'], 100, 'The trophy is named for John Heisman, whose Georgia Tech team beat Cumberland 222-0 in 1916.');
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'Which coach won seven national football titles, six of them at Alabama, before retiring in 2024?', NULL,
         'Nick Saban', ARRAY['Bear Bryant', 'Urban Meyer', 'Kirby Smart', 'Dabo Swinney', 'Jimbo Fisher', 'Les Miles'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'Which legendary Alabama football coach was famous for his houndstooth hat?', NULL,
         'Bear Bryant', ARRAY['Nick Saban', 'Woody Hayes', 'Knute Rockne', 'Bobby Bowden', 'Vince Lombardi', 'Darrell Royal'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
-        '"Coach K," who won five national titles at Duke before retiring in 2022, is which coach?', NULL,
-        'Mike Krzyzewski', ARRAY['Roy Williams', 'Dean Smith', 'Bob Knight', 'John Calipari', 'Jim Calhoun', 'Tom Izzo'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'John Wooden won 10 NCAA basketball titles coaching which school?', NULL,
@@ -72,24 +64,12 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Notre Dame', ARRAY['Michigan', 'USC', 'Boston College', 'Penn State', 'Ohio State', 'Navy'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
-        'Which movie star was a defensive lineman on the University of Miami''s 1991 national championship football team?', NULL,
-        'Dwayne Johnson', ARRAY['Vin Diesel', 'John Cena', 'Terry Crews', 'Jason Momoa', 'Dave Bautista', 'Mark Wahlberg'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'In 2024, which Iowa star passed Pete Maravich to become the top scorer in NCAA Division I basketball history?', NULL,
         'Caitlin Clark', ARRAY['Paige Bueckers', 'Angel Reese', 'Sabrina Ionescu', 'Kelsey Plum', 'Breanna Stewart', 'A''ja Wilson'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
-        'Magic Johnson''s team beat which future NBA rival in the 1979 NCAA title game?', NULL,
-        'Larry Bird', ARRAY['Isiah Thomas', 'Kevin McHale', 'Julius Erving', 'Michael Jordan', 'James Worthy', 'Moses Malone'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'As a college freshman, which future NBA legend hit the winning shot in the 1982 NCAA title game?', NULL,
         'Michael Jordan', ARRAY['James Worthy', 'Patrick Ewing', 'Magic Johnson', 'Isiah Thomas', 'Hakeem Olajuwon', 'Sam Perkins'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
-        'Which Auburn running back won the 1985 Heisman Trophy and later became a Major League Baseball All-Star?', NULL,
-        'Bo Jackson', ARRAY['Deion Sanders', 'Herschel Walker', 'Brian Jordan', 'Barry Sanders', 'Tony Dorsett', 'Eric Dickerson'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'Which 1972 federal law opened the door for women''s college sports by banning sex discrimination at schools?', NULL,
@@ -138,8 +118,48 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'Unlike the pros, college baseball players hit with bats made of what?', NULL,
         'Metal', ARRAY['Maple', 'Ash', 'Bamboo', 'Hickory', 'Birch', 'Plastic'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
+        'Which future NBA legend was a three-time college champion under the name Lew Alcindor?', NULL,
+        'Kareem Abdul-Jabbar', ARRAY['Bill Walton', 'Wilt Chamberlain', 'Bill Russell', 'Hakeem Olajuwon', 'Moses Malone', 'Artis Gilmore'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
+        'Which university''s teams are the Hoosiers?', NULL,
+        'Indiana', ARRAY['Purdue', 'Iowa', 'Illinois', 'Kentucky', 'Indiana State', 'Ohio'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
+        'What are the U.S. Naval Academy''s sports teams called?', NULL,
+        'Midshipmen', ARRAY['Sailors', 'Admirals', 'Mariners', 'Black Knights', 'Seahawks', 'Commodores'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
+        'The Commander-in-Chief''s Trophy is fought for by Army, Navy and which other service academy?', NULL,
+        'Air Force', ARRAY['Coast Guard', 'Merchant Marine', 'The Citadel', 'VMI', 'Marine Corps', 'Space Force'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
+        'Before the College Football Playoff, what did "BCS" stand for?', NULL,
+        'Bowl Championship Series', ARRAY['Bowl Coalition System', 'Best College Standings', 'Bowl Computer Standings', 'Big Conference Schedule', 'Bowl Champions Selection', 'Ballot of College Sportswriters'], 100, NULL);
 
 -- 200 points
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
+        'In which city is the Heisman Trophy traditionally presented each December?', NULL,
+        'New York City', ARRAY['Chicago', 'Los Angeles', 'Atlanta', 'Dallas', 'Las Vegas', 'South Bend'], 200, 'The trophy is named for John Heisman, whose Georgia Tech team beat Cumberland 222-0 in 1916.');
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
+        '"Coach K," who won five national titles at Duke before retiring in 2022, is which coach?', NULL,
+        'Mike Krzyzewski', ARRAY['Roy Williams', 'Dean Smith', 'Bob Knight', 'John Calipari', 'Jim Calhoun', 'Tom Izzo'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
+        'Which movie star was a defensive lineman on the University of Miami''s 1991 national championship football team?', NULL,
+        'Dwayne Johnson', ARRAY['Vin Diesel', 'John Cena', 'Terry Crews', 'Jason Momoa', 'Dave Bautista', 'Mark Wahlberg'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
+        'Magic Johnson''s team beat which future NBA rival in the 1979 NCAA title game?', NULL,
+        'Larry Bird', ARRAY['Isiah Thomas', 'Kevin McHale', 'Julius Erving', 'Michael Jordan', 'James Worthy', 'Moses Malone'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
+        'Which Auburn running back won the 1985 Heisman Trophy and later became a Major League Baseball All-Star?', NULL,
+        'Bo Jackson', ARRAY['Deion Sanders', 'Herschel Walker', 'Brian Jordan', 'Barry Sanders', 'Tony Dorsett', 'Eric Dickerson'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'Which quarterback became the first sophomore to win the Heisman Trophy, in 2007?', NULL,
@@ -166,10 +186,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Geno Auriemma', ARRAY['Pat Summitt', 'Tara VanDerveer', 'Kim Mulkey', 'Dawn Staley', 'Muffet McGraw', 'Jim Calhoun'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
-        'Which future NBA legend was a three-time college champion under the name Lew Alcindor?', NULL,
-        'Kareem Abdul-Jabbar', ARRAY['Bill Walton', 'Wilt Chamberlain', 'Bill Russell', 'Hakeem Olajuwon', 'Moses Malone', 'Artis Gilmore'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'Which fiery coach famously threw a chair across the court during a 1985 game?', NULL,
         'Bob Knight', ARRAY['Bobby Bowden', 'Jim Valvano', 'John Thompson', 'Rick Pitino', 'John Calipari', 'Lefty Driesell'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -182,24 +198,8 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Boston College', ARRAY['Boston University', 'Notre Dame', 'Syracuse', 'Penn State', 'Holy Cross', 'Navy'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
-        'Which university''s teams are the Hoosiers?', NULL,
-        'Indiana', ARRAY['Purdue', 'Iowa', 'Illinois', 'Kentucky', 'Indiana State', 'Ohio'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
-        'What are the U.S. Naval Academy''s sports teams called?', NULL,
-        'Midshipmen', ARRAY['Sailors', 'Admirals', 'Mariners', 'Black Knights', 'Seahawks', 'Commodores'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
-        'The Commander-in-Chief''s Trophy is fought for by Army, Navy and which other service academy?', NULL,
-        'Air Force', ARRAY['Coast Guard', 'Merchant Marine', 'The Citadel', 'VMI', 'Marine Corps', 'Space Force'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'The oldest intercollegiate sporting event in the US, first held in 1852, is a race between Harvard and Yale in which sport?', NULL,
         'Rowing', ARRAY['Sailing', 'Swimming', 'Track', 'Cycling', 'Horse racing', 'Cross-country running'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
-        'The Boat Race, rowed every spring between Oxford and Cambridge, takes place on which river?', NULL,
-        'The Thames', ARRAY['The Cam', 'The Severn', 'The Avon', 'The Trent', 'The Mersey', 'The Cherwell'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'College hockey''s national semifinals and championship game are nicknamed what?', NULL,
@@ -254,14 +254,22 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Ole Miss', ARRAY['Southern Miss', 'Alabama', 'LSU', 'Jackson State', 'Memphis', 'Tulane'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
-        'Which UC campus''s teams are famously called the Banana Slugs?', NULL,
-        'UC Santa Cruz', ARRAY['UC Irvine', 'UC Davis', 'UC San Diego', 'UC Santa Barbara', 'UC Berkeley', 'UC Riverside'], 200, 'The banana slug is a bright yellow slug that lives in the redwood forests around the campus.');
+        'Which future president played George Gipp ("win one for the Gipper") in the 1940 film "Knute Rockne, All American"?', NULL,
+        'Ronald Reagan', ARRAY['Gerald Ford', 'John F. Kennedy', 'Dwight Eisenhower', 'Richard Nixon', 'Lyndon Johnson', 'Harry Truman'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
-        'Before the College Football Playoff, what did "BCS" stand for?', NULL,
-        'Bowl Championship Series', ARRAY['Bowl Coalition System', 'Best College Standings', 'Bowl Computer Standings', 'Big Conference Schedule', 'Bowl Champions Selection', 'Ballot of College Sportswriters'], 200, NULL);
+        'Oregon''s Duck mascot is based on which cartoon character, thanks to a handshake deal with Walt Disney?', NULL,
+        'Donald Duck', ARRAY['Daffy Duck', 'Daisy Duck', 'Scrooge McDuck', 'Darkwing Duck', 'Howard the Duck', 'Launchpad McQuack'], 200, NULL);
 
 -- 300 points
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
+        'The Boat Race, rowed every spring between Oxford and Cambridge, takes place on which river?', NULL,
+        'The Thames', ARRAY['The Cam', 'The Severn', 'The Avon', 'The Trent', 'The Mersey', 'The Cherwell'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
+        'Which UC campus''s teams are famously called the Banana Slugs?', NULL,
+        'UC Santa Cruz', ARRAY['UC Irvine', 'UC Davis', 'UC San Diego', 'UC Santa Barbara', 'UC Berkeley', 'UC Riverside'], 300, 'The banana slug is a bright yellow slug that lives in the redwood forests around the campus.');
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'The Little Brown Jug, college football''s oldest rivalry trophy, goes to the winner of the Wolverines'' game against which team?', NULL,
@@ -278,10 +286,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'In the 2013 "Kick Six," Auburn beat Alabama when Chris Davis ran back what for a touchdown?', NULL,
         'A missed field goal', ARRAY['A blocked punt', 'An interception', 'A fumble', 'A kickoff', 'An onside kick', 'A blocked extra point'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
-        'Which future president played George Gipp ("win one for the Gipper") in the 1940 film "Knute Rockne, All American"?', NULL,
-        'Ronald Reagan', ARRAY['Gerald Ford', 'John F. Kennedy', 'Dwight Eisenhower', 'Richard Nixon', 'Lyndon Johnson', 'Harry Truman'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'Which 1991 Heisman winner struck the Heisman pose in the end zone after a punt return, and later became a Super Bowl MVP?', NULL,
@@ -344,14 +348,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Claimed land before the official start of the land run', ARRAY['Arrived sooner than the railroad', 'Struck oil first', 'Founded the university', 'Fought in the Civil War', 'Settled after the Dust Bowl', 'Arrived by covered wagon'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
-        'Oregon''s Duck mascot is based on which cartoon character, thanks to a handshake deal with Walt Disney?', NULL,
-        'Donald Duck', ARRAY['Daffy Duck', 'Daisy Duck', 'Scrooge McDuck', 'Darkwing Duck', 'Howard the Duck', 'Launchpad McQuack'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
-        'Before breaking baseball''s color barrier, Jackie Robinson was the first athlete at his university to letter in how many sports?', NULL,
-        'Four sports', ARRAY['Two sports', 'Three sports', 'Five sports', 'Six sports', 'Seven sports'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'Which Nebraska football coach won three national titles in the 1990s and then served in Congress?', NULL,
         'Tom Osborne', ARRAY['Bob Devaney', 'Barry Switzer', 'Lou Holtz', 'Bobby Bowden', 'Steve Spurrier', 'Frank Solich'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -376,14 +372,26 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'The coxswain', ARRAY['The stroke', 'The bowman', 'The skipper', 'The helmsman', 'The pacer', 'The oarmaster'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
-        'In 1916, the Yellow Jackets beat tiny Cumberland College in college football''s most lopsided game. What was the score?', NULL,
-        '222-0', ARRAY['100-0', '128-0', '150-0', '177-0', '199-0', '256-0'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'Nike co-founder and Oregon track coach Bill Bowerman made an early running-shoe sole using what kitchen appliance?', NULL,
         'A waffle iron', ARRAY['A toaster', 'A pressure cooker', 'A cookie press', 'A blender', 'A frying pan', 'A muffin tin'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
+        'In "The Play" (1982), California''s last-second kickoff return ended with a Cal player running over whom in the end zone?', NULL,
+        'A trombone player in the band', ARRAY['The opposing coach', 'A cheerleader', 'The referee', 'The mascot', 'A TV cameraman', 'A fan who ran onto the field'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
+        'In 1924, sportswriter Grantland Rice nicknamed a famous college backfield after what?', NULL,
+        'The Four Horsemen', ARRAY['The Three Musketeers', 'The Seven Blocks of Granite', 'The Galloping Ghosts', 'The Iron Men', 'The Thundering Herd', 'The Four Kings'], 300, NULL);
 
 -- 400 points
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
+        'Before breaking baseball''s color barrier, Jackie Robinson was the first athlete at his university to letter in how many sports?', NULL,
+        'Four sports', ARRAY['Two sports', 'Three sports', 'Five sports', 'Six sports', 'Seven sports'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
+        'In 1916, the Yellow Jackets beat tiny Cumberland College in college football''s most lopsided game. What was the score?', NULL,
+        '222-0', ARRAY['100-0', '128-0', '150-0', '177-0', '199-0', '256-0'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'Paul Bunyan''s Axe goes to the winner of which Big Ten football rivalry?', NULL,
@@ -400,10 +408,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'After a 49-0 blowout in the first Tournament of Roses football game in 1902, what became the big event there until football returned in 1916?', NULL,
         'Chariot races', ARRAY['Bicycle races', 'Rodeos', 'Baseball games', 'Track meets', 'Boxing matches', 'Soccer matches'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
-        'In "The Play" (1982), California''s last-second kickoff return ended with a Cal player running over whom in the end zone?', NULL,
-        'A trombone player in the band', ARRAY['The opposing coach', 'A cheerleader', 'The referee', 'The mascot', 'A TV cameraman', 'A fan who ran onto the field'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'College football''s "Ten-Year War" (1969-78) was a coaching duel between Woody Hayes and whom?', NULL,
@@ -480,10 +484,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'Which USC women''s basketball legend later became a TV sideline reporter, and is the sister of NBA star Reggie Miller?', NULL,
         'Cheryl Miller', ARRAY['Lisa Leslie', 'Nancy Lieberman', 'Ann Meyers', 'Lynette Woodard', 'Rebecca Lobo', 'Sheryl Swoopes'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
-        'In 1924, sportswriter Grantland Rice nicknamed a famous college backfield after what?', NULL,
-        'The Four Horsemen', ARRAY['The Three Musketeers', 'The Seven Blocks of Granite', 'The Galloping Ghosts', 'The Iron Men', 'The Thundering Herd', 'The Four Kings'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'COLLEGE_ATHLETICS', 'COLLEGE_ATHLETICS_BATCH_1', NULL,
         'The first college football game, in 1869, was Rutgers against which school?', NULL,
