@@ -4,8 +4,8 @@
 -- Thinking Pants category GREAT_STATE. To change a question, change the
 -- spreadsheet and rebuild.
 --
--- Replaces the WHOLE category with the spreadsheet's 307 live questions
--- (100: 54, 200: 108, 300: 96, 400: 49), inside a transaction. Safe to re-run.
+-- Replaces the WHOLE category with the spreadsheet's 306 live questions
+-- (100: 54, 200: 111, 300: 102, 400: 39), inside a transaction. Safe to re-run.
 -- ============================================================================
 
 -- The facts column (shown on the TV after the answer) is added the first
@@ -24,18 +24,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Austin', ARRAY['Houston', 'Dallas', 'San Antonio', 'Fort Worth', 'El Paso'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'What is the capital of California?', NULL,
-        'Sacramento', ARRAY['Los Angeles', 'San Francisco', 'San Diego', 'San Jose', 'Fresno'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'What is the capital of Florida?', NULL,
-        'Tallahassee', ARRAY['Miami', 'Orlando', 'Tampa', 'Jacksonville', 'St. Petersburg'], 100, 'It was chosen in 1824 as a compromise, halfway between Pensacola and St. Augustine.');
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'What is the capital of Illinois?', NULL,
-        'Springfield', ARRAY['Chicago', 'Peoria', 'Rockford', 'Naperville', 'Champaign'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'What is the capital of Georgia?', NULL,
         'Atlanta', ARRAY['Savannah', 'Augusta', 'Macon', 'Athens', 'Columbus'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -46,14 +34,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'What is the capital of Colorado?', NULL,
         'Denver', ARRAY['Colorado Springs', 'Boulder', 'Aspen', 'Fort Collins', 'Pueblo'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'What is the capital of New York?', NULL,
-        'Albany', ARRAY['New York City', 'Buffalo', 'Rochester', 'Syracuse', 'Yonkers'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'What is the capital of Washington state?', NULL,
-        'Olympia', ARRAY['Seattle', 'Spokane', 'Tacoma', 'Vancouver', 'Bellevue'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'What is the capital of Arizona?', NULL,
@@ -148,6 +128,18 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Indianapolis', ARRAY['Columbus', 'Springfield', 'Lansing', 'Nashville', 'Des Moines'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which city is nicknamed Beantown?', NULL,
+        'Boston', ARRAY['New York City', 'Philadelphia', 'Baltimore', 'Providence', 'Hartford'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which city is nicknamed Space City, home of NASA''s Mission Control?', NULL,
+        'Houston', ARRAY['Dallas', 'Orlando', 'Huntsville', 'Phoenix', 'San Antonio'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which became the 50th state, in 1959?', NULL,
+        'Hawaii', ARRAY['Alaska', 'Arizona', 'New Mexico', 'Oklahoma', 'Utah'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which state is highlighted?', '/states/texas-map.webp',
         'Texas', ARRAY['Oklahoma', 'New Mexico', 'Louisiana', 'Arizona', 'Arkansas'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -234,8 +226,36 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which big, salty lake lies in the north of the highlighted state?', '/states/utah-map.webp',
         'The Great Salt Lake', ARRAY['Lake Tahoe', 'Lake Mead', 'Crater Lake', 'Mono Lake', 'Lake Michigan'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'The United States bought the highlighted state from which country in 1867?', '/states/alaska-map.webp',
+        'Russia', ARRAY['Canada', 'Britain', 'Spain', 'France', 'Japan'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which famous waterfalls sit on the highlighted state''s border with Canada?', '/states/new-york-map.webp',
+        'Niagara Falls', ARRAY['Snoqualmie Falls', 'Multnomah Falls', 'Yosemite Falls', 'Victoria Falls', 'Angel Falls'], 100, NULL);
 
 -- 200 points
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'What is the capital of California?', NULL,
+        'Sacramento', ARRAY['Los Angeles', 'San Francisco', 'San Diego', 'San Jose', 'Fresno'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'What is the capital of Florida?', NULL,
+        'Tallahassee', ARRAY['Miami', 'Orlando', 'Tampa', 'Jacksonville', 'St. Petersburg'], 200, 'It was chosen in 1824 as a compromise, halfway between Pensacola and St. Augustine.');
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'What is the capital of Illinois?', NULL,
+        'Springfield', ARRAY['Chicago', 'Peoria', 'Rockford', 'Naperville', 'Champaign'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'What is the capital of New York?', NULL,
+        'Albany', ARRAY['New York City', 'Buffalo', 'Rochester', 'Syracuse', 'Yonkers'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'What is the capital of Washington state?', NULL,
+        'Olympia', ARRAY['Seattle', 'Spokane', 'Tacoma', 'Vancouver', 'Bellevue'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'What is the capital of Pennsylvania?', NULL,
@@ -244,18 +264,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'What is the capital of Tennessee?', NULL,
         'Nashville', ARRAY['Memphis', 'Knoxville', 'Chattanooga', 'Murfreesboro', 'Jackson'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'What is the capital of Michigan?', NULL,
-        'Lansing', ARRAY['Detroit', 'Grand Rapids', 'Ann Arbor', 'Flint', 'Kalamazoo'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'What is the capital of Nevada?', NULL,
-        'Carson City', ARRAY['Las Vegas', 'Reno', 'Henderson', 'Elko', 'Sparks'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'What is the capital of Oregon?', NULL,
-        'Salem', ARRAY['Portland', 'Eugene', 'Bend', 'Medford', 'Corvallis'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'What is the capital of Louisiana?', NULL,
@@ -286,10 +294,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Raleigh', ARRAY['Charlotte', 'Durham', 'Greensboro', 'Asheville', 'Wilmington'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'What is the capital of Alaska?', NULL,
-        'Juneau', ARRAY['Anchorage', 'Fairbanks', 'Nome', 'Sitka', 'Ketchikan'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'What is the capital of Utah?', NULL,
         'Salt Lake City', ARRAY['Provo', 'Ogden', 'St. George', 'Park City', 'Moab'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -310,20 +314,12 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Santa Fe', ARRAY['Albuquerque', 'Las Cruces', 'Roswell', 'Taos', 'Rio Rancho'], 200, 'Founded around 1610, Santa Fe is the oldest state capital in the US.');
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which city is nicknamed Beantown?', NULL,
-        'Boston', ARRAY['New York City', 'Philadelphia', 'Baltimore', 'Providence', 'Hartford'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which city is nicknamed the Steel City?', NULL,
         'Pittsburgh', ARRAY['Cleveland', 'Gary', 'Birmingham', 'Detroit', 'Bethlehem'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which city is nicknamed the Emerald City?', NULL,
         'Seattle', ARRAY['Portland', 'San Francisco', 'Spokane', 'Boise', 'Tacoma'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which city is nicknamed Space City, home of NASA''s Mission Control?', NULL,
-        'Houston', ARRAY['Dallas', 'Orlando', 'Huntsville', 'Phoenix', 'San Antonio'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Minneapolis and which other city are known together as the Twin Cities?', NULL,
@@ -370,10 +366,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Delaware', ARRAY['Virginia', 'Massachusetts', 'Pennsylvania', 'New Jersey', 'Rhode Island'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which became the 50th state, in 1959?', NULL,
-        'Hawaii', ARRAY['Alaska', 'Arizona', 'New Mexico', 'Oklahoma', 'Utah'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which of these is NOT a state capital?', NULL,
         'Chicago', ARRAY['Springfield', 'Austin', 'Albany', 'Salem', 'Dover'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -386,20 +378,40 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Maine', ARRAY['Florida', 'Washington', 'Rhode Island', 'Delaware', 'Vermont'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which state''s flag is the only one that isn''t a rectangle?', NULL,
-        'Ohio', ARRAY['Texas', 'Alaska', 'Maryland', 'Colorado', 'Wyoming'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which state''s flag carries the British Union Jack in its corner?', NULL,
-        'Hawaii', ARRAY['Georgia', 'Massachusetts', 'Virginia', 'Maine', 'New Hampshire'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Salt Lake City hosted the Winter Olympics in which year?', NULL,
         '2002', ARRAY['1980', '1996', '1998', '2006', '2010'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Abraham Lincoln practiced law and is buried in which state capital?', NULL,
         'Springfield', ARRAY['Lincoln', 'Frankfort', 'Columbus', 'Indianapolis', 'Richmond'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which state is the Keystone State, where both the Declaration of Independence and the Constitution were signed?', NULL,
+        'Pennsylvania', ARRAY['Virginia', 'Massachusetts', 'New York', 'Maryland', 'New Jersey'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which state is the Volunteer State, home of the Grand Ole Opry?', NULL,
+        'Tennessee', ARRAY['Kentucky', 'Virginia', 'Texas', 'Alabama', 'Georgia'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which state is the Pelican State, home of Mardi Gras in the French Quarter?', NULL,
+        'Louisiana', ARRAY['Mississippi', 'Alabama', 'Florida', 'Texas', 'Georgia'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which state touches four of the five Great Lakes?', NULL,
+        'Michigan', ARRAY['Ohio', 'Wisconsin', 'New York', 'Pennsylvania', 'Minnesota'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which state has the longest coastline?', NULL,
+        'Alaska', ARRAY['Florida', 'California', 'Hawaii', 'Michigan', 'Maine'], 200, 'Alaska''s coastline is longer than all the other states'' coastlines put together.');
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'What is the only U.S. state capital with three words in its name?', NULL,
+        'Salt Lake City', ARRAY['Baton Rouge', 'Jefferson City', 'Carson City', 'Oklahoma City', 'Santa Fe'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which state became the 49th, in January 1959?', NULL,
+        'Alaska', ARRAY['Hawaii', 'Arizona', 'New Mexico', 'Oklahoma', 'Utah'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which state is highlighted?', '/states/louisiana-map.webp',
@@ -554,18 +566,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Montgomery', ARRAY['Birmingham', 'Mobile', 'Huntsville', 'Tuscaloosa', 'Selma'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'The star marks a state capital. Which city is it?', '/states/michigan-capital.webp',
-        'Lansing', ARRAY['Detroit', 'Grand Rapids', 'Ann Arbor', 'Flint', 'Kalamazoo'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'The star marks a state capital. Which city is it?', '/states/nevada-capital.webp',
-        'Carson City', ARRAY['Las Vegas', 'Reno', 'Henderson', 'Elko', 'Sparks'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'The star marks a state capital. Which city is it?', '/states/oregon-capital.webp',
-        'Salem', ARRAY['Portland', 'Eugene', 'Bend', 'Medford', 'Corvallis'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'The star marks a state capital. Which city is it?', '/states/new-jersey-capital.webp',
         'Trenton', ARRAY['Newark', 'Jersey City', 'Atlantic City', 'Princeton', 'Camden'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -622,6 +622,10 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Maryland', ARRAY['Delaware', 'Virginia', 'West Virginia', 'Pennsylvania', 'New Jersey'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which state is this? The star marks its capital.', '/states/colorado-capital.webp',
+        'Colorado', ARRAY['Wyoming', 'Utah', 'Kansas', 'New Mexico', 'Nebraska'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'The highlighted state holds most of the world''s first national park. What is it?', '/states/wyoming-map.webp',
         'Yellowstone', ARRAY['Yosemite', 'Glacier', 'Zion', 'Rocky Mountain', 'Grand Canyon'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -646,16 +650,8 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Chesapeake Bay', ARRAY['Delaware Bay', 'Narragansett Bay', 'Cape Cod Bay', 'Tampa Bay', 'Puget Sound'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'The United States bought the highlighted state from which country in 1867?', '/states/alaska-map.webp',
-        'Russia', ARRAY['Canada', 'Britain', 'Spain', 'France', 'Japan'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which famous wetland national park covers the southern tip of the highlighted state?', '/states/florida-map.webp',
         'The Everglades', ARRAY['Okefenokee', 'The Great Dismal Swamp', 'The Atchafalaya Basin', 'Shenandoah', 'Congaree'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which famous waterfalls sit on the highlighted state''s border with Canada?', '/states/new-york-map.webp',
-        'Niagara Falls', ARRAY['Snoqualmie Falls', 'Multnomah Falls', 'Yosemite Falls', 'Victoria Falls', 'Angel Falls'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which settlement, the first permanent English colony in America, was founded in the highlighted state in 1607?', '/states/virginia-map.webp',
@@ -668,20 +664,48 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which city with a giant Gateway Arch sits on the highlighted state''s eastern edge?', '/states/missouri-map.webp',
         'St. Louis', ARRAY['Kansas City', 'Chicago', 'Memphis', 'Omaha', 'Cincinnati'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which great river begins as a small stream flowing out of Lake Itasca in the highlighted state?', '/states/minnesota-map.webp',
+        'The Mississippi River', ARRAY['The Missouri River', 'The Ohio River', 'The Red River', 'The Colorado River', 'The Hudson River'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which famous highway, the "Mother Road," began in Chicago in the highlighted state?', '/states/illinois-map.webp',
+        'Route 66', ARRAY['Route 1', 'Interstate 95', 'The Pacific Coast Highway', 'Route 50', 'The Natchez Trace'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which giant dam on the Colorado River sits on the highlighted state''s border with Nevada?', '/states/arizona-map.webp',
+        'Hoover Dam', ARRAY['Grand Coulee Dam', 'Shasta Dam', 'Bonneville Dam', 'Fort Peck Dam', 'Oroville Dam'], 200, 'It was built during the Great Depression and finished in 1936, two years early.');
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which state is highlighted?', '/states/colorado-map.webp',
+        'Colorado', ARRAY['Wyoming', 'Utah', 'Kansas', 'New Mexico', 'Nebraska'], 200, NULL);
 
 -- 300 points
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'What is the capital of Kentucky?', NULL,
-        'Frankfort', ARRAY['Louisville', 'Lexington', 'Bowling Green', 'Covington', 'Owensboro'], 300, NULL);
+        'What is the capital of Michigan?', NULL,
+        'Lansing', ARRAY['Detroit', 'Grand Rapids', 'Ann Arbor', 'Flint', 'Kalamazoo'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'What is the capital of Vermont?', NULL,
-        'Montpelier', ARRAY['Burlington', 'Rutland', 'Bennington', 'Stowe', 'Brattleboro'], 300, NULL);
+        'What is the capital of Nevada?', NULL,
+        'Carson City', ARRAY['Las Vegas', 'Reno', 'Henderson', 'Elko', 'Sparks'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'What is the capital of South Dakota?', NULL,
-        'Pierre', ARRAY['Sioux Falls', 'Rapid City', 'Aberdeen', 'Brookings', 'Deadwood'], 300, NULL);
+        'What is the capital of Oregon?', NULL,
+        'Salem', ARRAY['Portland', 'Eugene', 'Bend', 'Medford', 'Corvallis'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'What is the capital of Alaska?', NULL,
+        'Juneau', ARRAY['Anchorage', 'Fairbanks', 'Nome', 'Sitka', 'Ketchikan'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which state''s flag is the only one that isn''t a rectangle?', NULL,
+        'Ohio', ARRAY['Texas', 'Alaska', 'Maryland', 'Colorado', 'Wyoming'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which state''s flag carries the British Union Jack in its corner?', NULL,
+        'Hawaii', ARRAY['Georgia', 'Massachusetts', 'Virginia', 'Maine', 'New Hampshire'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'What is the capital of North Dakota?', NULL,
@@ -690,10 +714,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'What is the capital of Delaware?', NULL,
         'Dover', ARRAY['Wilmington', 'Newark', 'Rehoboth Beach', 'Smyrna', 'Milford'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'What is the capital of Maine?', NULL,
-        'Augusta', ARRAY['Portland', 'Bangor', 'Bar Harbor', 'Lewiston', 'Kennebunkport'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'What is the capital of Maryland?', NULL,
@@ -760,14 +780,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Iowa', ARRAY['Nebraska', 'Kansas', 'Illinois', 'Indiana', 'Minnesota'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which state is the Keystone State, where both the Declaration of Independence and the Constitution were signed?', NULL,
-        'Pennsylvania', ARRAY['Virginia', 'Massachusetts', 'New York', 'Maryland', 'New Jersey'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which state is the Volunteer State, home of the Grand Ole Opry?', NULL,
-        'Tennessee', ARRAY['Kentucky', 'Virginia', 'Texas', 'Alabama', 'Georgia'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which state is the Sooner State, named for settlers who jumped the gun in the land runs of 1889?', NULL,
         'Oklahoma', ARRAY['Kansas', 'Nebraska', 'Texas', 'Arkansas', 'Missouri'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -786,10 +798,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which state is the Silver State, after the Comstock Lode was struck near Virginia City in 1859?', NULL,
         'Nevada', ARRAY['Colorado', 'Montana', 'Idaho', 'Arizona', 'Utah'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which state is the Pelican State, home of Mardi Gras in the French Quarter?', NULL,
-        'Louisiana', ARRAY['Mississippi', 'Alabama', 'Florida', 'Texas', 'Georgia'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which state''s name comes from an island paradise in a Spanish novel from the 1500s?', NULL,
@@ -848,8 +856,32 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Maryland', ARRAY['Virginia', 'Delaware', 'West Virginia', 'Ohio', 'New Jersey'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which state touches four of the five Great Lakes?', NULL,
-        'Michigan', ARRAY['Ohio', 'Wisconsin', 'New York', 'Pennsylvania', 'Minnesota'], 300, NULL);
+        'Which state is the Old Dominion, birthplace of eight presidents?', NULL,
+        'Virginia', ARRAY['Massachusetts', 'Ohio', 'New York', 'Pennsylvania', 'Maryland'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which state is the Ocean State, home to the Gilded Age mansions of Newport?', NULL,
+        'Rhode Island', ARRAY['Maine', 'Delaware', 'New Jersey', 'Massachusetts', 'Hawaii'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which state capital''s name is French for "red stick"?', NULL,
+        'Baton Rouge', ARRAY['Des Moines', 'Boise', 'Pierre', 'Montpelier', 'Detroit'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which is the only state whose name has just one syllable?', NULL,
+        'Maine', ARRAY['Utah', 'Iowa', 'Ohio', 'Texas', 'Idaho'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which state is home to the Pro Football Hall of Fame and the Rock and Roll Hall of Fame?', NULL,
+        'Ohio', ARRAY['Pennsylvania', 'New York', 'Illinois', 'Indiana', 'Michigan'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which state is the Show-Me State?', NULL,
+        'Missouri', ARRAY['Kansas', 'Arkansas', 'Iowa', 'Kentucky', 'Oklahoma'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Atlanta hosted the Summer Olympics in which year?', NULL,
+        '1996', ARRAY['1984', '1988', '1992', '2000', '2004'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which state is highlighted?', '/states/alabama-map.webp',
@@ -906,6 +938,18 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which state is highlighted?', '/states/indiana-map.webp',
         'Indiana', ARRAY['Illinois', 'Ohio', 'Kentucky', 'Michigan', 'Iowa'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'The star marks a state capital. Which city is it?', '/states/michigan-capital.webp',
+        'Lansing', ARRAY['Detroit', 'Grand Rapids', 'Ann Arbor', 'Flint', 'Kalamazoo'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'The star marks a state capital. Which city is it?', '/states/nevada-capital.webp',
+        'Carson City', ARRAY['Las Vegas', 'Reno', 'Henderson', 'Elko', 'Sparks'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'The star marks a state capital. Which city is it?', '/states/oregon-capital.webp',
+        'Salem', ARRAY['Portland', 'Eugene', 'Bend', 'Medford', 'Corvallis'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'The star marks a state capital. Which city is it?', '/states/nebraska-capital.webp',
@@ -1000,6 +1044,14 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'South Carolina', ARRAY['North Carolina', 'Georgia', 'Virginia', 'Alabama', 'Tennessee'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which state is this? The star marks its capital.', '/states/wyoming-capital.webp',
+        'Wyoming', ARRAY['Colorado', 'Montana', 'Utah', 'South Dakota', 'Nebraska'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'Which state is this? The star marks its capital.', '/states/kansas-capital.webp',
+        'Kansas', ARRAY['Nebraska', 'Oklahoma', 'Colorado', 'Missouri', 'Iowa'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'The highlighted state touches four of the five Great Lakes. Which one doesn''t it touch?', '/states/michigan-map.webp',
         'Lake Ontario', ARRAY['Lake Erie', 'Lake Huron', 'Lake Superior', 'Lake Michigan'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -1038,24 +1090,24 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'In 1787 the highlighted state became the first to approve what?', '/states/delaware-map.webp',
         'The U.S. Constitution', ARRAY['The Declaration of Independence', 'The Bill of Rights', 'The Articles of Confederation', 'The Treaty of Paris', 'The Mayflower Compact'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which great river begins as a small stream flowing out of Lake Itasca in the highlighted state?', '/states/minnesota-map.webp',
-        'The Mississippi River', ARRAY['The Missouri River', 'The Ohio River', 'The Red River', 'The Colorado River', 'The Hudson River'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which famous highway, the "Mother Road," began in Chicago in the highlighted state?', '/states/illinois-map.webp',
-        'Route 66', ARRAY['Route 1', 'Interstate 95', 'The Pacific Coast Highway', 'Route 50', 'The Natchez Trace'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which giant dam on the Colorado River sits on the highlighted state''s border with Nevada?', '/states/arizona-map.webp',
-        'Hoover Dam', ARRAY['Grand Coulee Dam', 'Shasta Dam', 'Bonneville Dam', 'Fort Peck Dam', 'Oroville Dam'], 300, 'It was built during the Great Depression and finished in 1936, two years early.');
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which state is highlighted?', '/states/colorado-map.webp',
-        'Colorado', ARRAY['Wyoming', 'Utah', 'Kansas', 'New Mexico', 'Nebraska'], 300, NULL);
 
 -- 400 points
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'What is the capital of Kentucky?', NULL,
+        'Frankfort', ARRAY['Louisville', 'Lexington', 'Bowling Green', 'Covington', 'Owensboro'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'What is the capital of Vermont?', NULL,
+        'Montpelier', ARRAY['Burlington', 'Rutland', 'Bennington', 'Stowe', 'Brattleboro'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'What is the capital of South Dakota?', NULL,
+        'Pierre', ARRAY['Sioux Falls', 'Rapid City', 'Aberdeen', 'Brookings', 'Deadwood'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
+        'What is the capital of Maine?', NULL,
+        'Augusta', ARRAY['Portland', 'Bangor', 'Bar Harbor', 'Lewiston', 'Kennebunkport'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which state is the Gopher State -- the one whose capital and largest city sit across the Mississippi from each other?', NULL,
@@ -1066,10 +1118,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Montana', ARRAY['Colorado', 'Nevada', 'Idaho', 'Wyoming', 'South Dakota'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which state is the Old Dominion, birthplace of eight presidents?', NULL,
-        'Virginia', ARRAY['Massachusetts', 'Ohio', 'New York', 'Pennsylvania', 'Maryland'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which state is the Nutmeg State, where peddlers were said to sell fake wooden nutmegs -- and home to Yale?', NULL,
         'Connecticut', ARRAY['Massachusetts', 'Rhode Island', 'New Hampshire', 'New Jersey', 'Vermont'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -1078,20 +1126,12 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Wyoming', ARRAY['Utah', 'Colorado', 'Idaho', 'Montana', 'Washington'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which state is the Ocean State, home to the Gilded Age mansions of Newport?', NULL,
-        'Rhode Island', ARRAY['Maine', 'Delaware', 'New Jersey', 'Massachusetts', 'Hawaii'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which state capital was named for a German chancellor, to attract German money to the Northern Pacific Railway?', NULL,
         'Bismarck', ARRAY['Pierre', 'Helena', 'Topeka', 'Lincoln', 'Cheyenne'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which state capital''s name comes from the French for "wooded," a welcome sight to trappers crossing a dry plain?', NULL,
         'Boise', ARRAY['Des Moines', 'Pierre', 'Baton Rouge', 'Montpelier', 'Olympia'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which state capital''s name is French for "red stick"?', NULL,
-        'Baton Rouge', ARRAY['Des Moines', 'Boise', 'Pierre', 'Montpelier', 'Detroit'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which state capital was chosen in 1824 as a halfway point between St. Augustine and Pensacola?', NULL,
@@ -1122,32 +1162,12 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'New Mexico', ARRAY['Arizona', 'Colorado', 'Texas', 'Utah', 'Oklahoma'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which state has the longest coastline?', NULL,
-        'Alaska', ARRAY['Florida', 'California', 'Hawaii', 'Michigan', 'Maine'], 400, 'Alaska''s coastline is longer than all the other states'' coastlines put together.');
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which is the only state whose name has just one syllable?', NULL,
-        'Maine', ARRAY['Utah', 'Iowa', 'Ohio', 'Texas', 'Idaho'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which state is home to the Pro Football Hall of Fame and the Rock and Roll Hall of Fame?', NULL,
-        'Ohio', ARRAY['Pennsylvania', 'New York', 'Illinois', 'Indiana', 'Michigan'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which state is the Cornhusker State?', NULL,
         'Nebraska', ARRAY['Iowa', 'Kansas', 'Illinois', 'Indiana', 'South Dakota'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'What is the only U.S. state capital with three words in its name?', NULL,
-        'Salt Lake City', ARRAY['Baton Rouge', 'Jefferson City', 'Carson City', 'Oklahoma City', 'Santa Fe'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which state is the Evergreen State?', NULL,
         'Washington', ARRAY['Oregon', 'Vermont', 'Maine', 'Idaho', 'Michigan'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which state is the Show-Me State?', NULL,
-        'Missouri', ARRAY['Kansas', 'Arkansas', 'Iowa', 'Kentucky', 'Oklahoma'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which state is the Magnolia State?', NULL,
@@ -1156,14 +1176,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which state is the Mountain State, the only one entirely within the Appalachians?', NULL,
         'West Virginia', ARRAY['Vermont', 'Colorado', 'Kentucky', 'Tennessee', 'New Hampshire'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which state became the 49th, in January 1959?', NULL,
-        'Alaska', ARRAY['Hawaii', 'Arizona', 'New Mexico', 'Oklahoma', 'Utah'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Atlanta hosted the Summer Olympics in which year?', NULL,
-        '1996', ARRAY['1984', '1988', '1992', '2000', '2004'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which state is highlighted?', '/states/vermont-map.webp',
@@ -1210,14 +1222,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'South Dakota', ARRAY['North Dakota', 'Nebraska', 'Wyoming', 'Montana', 'Minnesota'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which state is this? The star marks its capital.', '/states/wyoming-capital.webp',
-        'Wyoming', ARRAY['Colorado', 'Montana', 'Utah', 'South Dakota', 'Nebraska'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which state is this? The star marks its capital.', '/states/kansas-capital.webp',
-        'Kansas', ARRAY['Nebraska', 'Oklahoma', 'Colorado', 'Missouri', 'Iowa'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'Which state is this? The star marks its capital.', '/states/vermont-capital.webp',
         'Vermont', ARRAY['New Hampshire', 'Maine', 'Massachusetts', 'Connecticut', 'New York'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -1234,14 +1238,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Mississippi', ARRAY['Alabama', 'Louisiana', 'Arkansas', 'Tennessee', 'Georgia'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'Which state is this? The star marks its capital.', '/states/colorado-capital.webp',
-        'Colorado', ARRAY['Wyoming', 'Utah', 'Kansas', 'New Mexico', 'Nebraska'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
-        'How many other states border the highlighted state?', '/states/tennessee-map.webp',
-        'Eight', ARRAY['Six', 'Seven', 'Five', 'Nine', 'Ten'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'GREAT_STATE', 'ORIGINAL', NULL,
         'The highlighted state is divided into parishes instead of what?', '/states/louisiana-map.webp',
         'Counties', ARRAY['Boroughs', 'Townships', 'Districts', 'Cantons', 'Provinces'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -1255,5 +1251,5 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
 
 COMMIT;
 
--- Check: should return 307.
+-- Check: should return 306.
 SELECT COUNT(*) FROM questions WHERE game_mode = 'TRIVI_YEAH_II' AND category = 'GREAT_STATE';
