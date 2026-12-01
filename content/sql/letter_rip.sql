@@ -3,8 +3,8 @@
 -- Made by content/build.mjs from content/letter_rip.csv, the master copy of Letter
 -- Rip's puzzles. To change a puzzle, change the spreadsheet and rebuild.
 --
--- Replaces EVERY Letter Rip puzzle with the spreadsheet's 2410 live ones
--- (67 categories), inside a transaction. Creates the table if needed.
+-- Replaces EVERY Letter Rip puzzle with the spreadsheet's 2770 live ones
+-- (79 categories), inside a transaction. Creates the table if needed.
 -- Safe to re-run. Touches nothing else.
 -- ============================================================================
 
@@ -2573,7 +2573,393 @@ INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Arts and Crafts', 'SK
 INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Arts and Crafts', 'KNITTING LOOM');
 INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Arts and Crafts', 'STAMP PAD');
 
+-- Coffee Break (30)
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'CUP OF JOE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'DOUBLE ESPRESSO');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'CARAMEL MACCHIATO');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'PUMPKIN SPICE LATTE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'FRENCH PRESS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'DARK ROAST');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'DECAF PLEASE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'COLD BREW');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'FRESHLY GROUND BEANS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'CREAM AND SUGAR');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'OAT MILK');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'WHIPPED CREAM ON TOP');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'MORNING PICK-ME-UP');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'CAFE AU LAIT');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'CAPPUCCINO FOAM');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'ICED AMERICANO');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'TO-GO CUP');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'BLUEBERRY SCONE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'MOCHA FRAPPE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'CHAI LATTE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'BOTTOMLESS CUP');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'FLAT WHITE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'POUR-OVER');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'HAZELNUT SYRUP');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'DOUBLE SHOT');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'STIRRING STICK');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'CORNER CAFE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'LATTE ART');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'BARISTA');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Coffee Break', 'PAPER SLEEVE');
+
+-- Spa Day (30)
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'HOT STONE MASSAGE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'CUCUMBER SLICES');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'FLUFFY ROBE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'FACIAL MASK');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'MUD BATH');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'STEAM ROOM');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'SAUNA');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'MANICURE AND PEDICURE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'AROMATHERAPY');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'DEEP TISSUE MASSAGE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'SCENTED CANDLES');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'RELAXING MUSIC');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'HOT TUB');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'EUCALYPTUS TOWEL');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'BODY SCRUB');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'NAIL POLISH');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'HERBAL TEA');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'ZEN GARDEN');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'MINT FOOT SOAK');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'LAVENDER OIL');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'SEAWEED WRAP');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'PAMPER YOURSELF');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'TREAT YOURSELF');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'GIFT CERTIFICATE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'MASSAGE TABLE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'WHIRLPOOL');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'EYEBROW WAX');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'QUIET PLEASE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'COMPLETE RELAXATION');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spa Day', 'PLUSH SLIPPERS');
+
+-- Fire Up the Grill (30)
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'HAMBURGERS AND HOT DOGS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'BABY BACK RIBS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'CHARCOAL BRIQUETTES');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'LIGHTER FLUID');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'SPATULA');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'BARBECUE SAUCE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'KABOBS ON SKEWERS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'MEDIUM RARE STEAK');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'FLIP THE BURGERS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'SMOKED SAUSAGE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'PROPANE TANK');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'KISS THE COOK APRON');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'BACKYARD COOKOUT');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'POTATO SALAD');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'COLESLAW');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'BAKED BEANS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'WATERMELON SLICES');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'TONGS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'MARINADE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'DRY RUB');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'PORTOBELLO MUSHROOM');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'CITRONELLA CANDLE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'PATIO TABLE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'LEMONADE PITCHER');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'PIT MASTER');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'HICKORY SMOKE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'BRATWURST');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'VEGGIE BURGERS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'SLIDERS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fire Up the Grill', 'FOIL PACKETS');
+
+-- Signs of the Times (30)
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'KEEP OFF THE GRASS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'NO PARKING');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'WET PAINT');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'EXIT ONLY');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'YIELD TO PEDESTRIANS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'BEWARE OF DOG');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'NO SHIRT NO SHOES NO SERVICE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'CLOSED FOR RENOVATION');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'PLEASE WAIT TO BE SEATED');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'FREE REFILLS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'NOW HIRING');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'GOING OUT OF BUSINESS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'DO NOT DISTURB');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'ONE WAY');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'DEAD END');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'SPEED LIMIT');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'WATCH FOR FALLING ROCKS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'CAUTION WET FLOOR');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'NO TRESPASSING');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'AUTHORIZED PERSONNEL ONLY');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'STOP AHEAD');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'ROAD WORK AHEAD');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'PARKING LOT FULL');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'TAKE A NUMBER');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'NO LIFEGUARD ON DUTY');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'PLEASE DO NOT FEED');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'KEEP RIGHT');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'SCHOOL ZONE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'BACK IN FIVE MINUTES');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Signs of the Times', 'PRIVATE PROPERTY');
+
+-- Tech Support (30)
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'HAVE YOU TRIED RESTARTING');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'FORGOT MY PASSWORD');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'BLUE SCREEN');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'WI-FI PASSWORD');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'SPINNING WHEEL');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'LOW BATTERY');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'SOFTWARE UPDATE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'CLEAR YOUR CACHE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'FROZEN SCREEN');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'CHARGING CABLE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'BLUETOOTH SPEAKER');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'PAPER JAM');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'OUT OF STORAGE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'SPAM FOLDER');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'UNPLUG IT AND PLUG IT BACK');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'COMPUTER VIRUS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'WIRELESS MOUSE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'SCREEN PROTECTOR');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'CRACKED SCREEN');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'AUTOCORRECT');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'ERROR MESSAGE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'HELP DESK');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'LOADING PLEASE WAIT');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'SMART SPEAKER');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'ROUTER');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'SEARCH ENGINE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'ATTACHMENT TOO LARGE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'BACK UP YOUR FILES');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'TURN IT OFF AND ON AGAIN');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Tech Support', 'DEAD PIXEL');
+
+-- All Aboard (30)
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'CHOO CHOO');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'CABOOSE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'STEAM ENGINE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'CONDUCTOR');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'ROUND-TRIP TICKET');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'SLEEPER CAR');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'DINING CAR');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'BULLET TRAIN');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'ORIENT EXPRESS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'MODEL RAILROAD');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'TRAIN STATION');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'MIND THE GAP');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'NEXT STOP');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'SUBWAY MAP');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'LOCOMOTIVE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'BOXCAR');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'RAILROAD CROSSING');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'TRAIN TRACKS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'WHISTLE STOP');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'FREIGHT TRAIN');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'COMMUTER RAIL');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'TICKET PUNCH');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'MONORAIL');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'CABLE CAR');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'PASSENGER CAR');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'UNION STATION');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'GRAND CENTRAL');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'RUNAWAY TRAIN');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'COAL TENDER');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('All Aboard', 'SIGNAL LIGHTS');
+
+-- Fall Harvest (30)
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'APPLE CIDER');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'CORN MAZE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'LEAF PILE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'CRISP AUTUMN AIR');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'FLANNEL SHIRT');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'CARAMEL APPLES');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'GOURDS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'BONFIRE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'CORNUCOPIA');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'APPLE PICKING');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'CHANGING COLORS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'SWEATER WEATHER');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'WILD TURKEY');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'FARMERS MARKET');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'ACORNS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'PUMPKIN CARVING');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'SUNFLOWERS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'MUMS ON THE PORCH');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'BUTTERNUT SQUASH');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'PIE CRUST');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'BUSHEL OF APPLES');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'FOOTBALL FRIDAYS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'HOMECOMING GAME');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'APPLE BUTTER');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'MAPLE LEAVES');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'STRAW BALES');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'CIDER DONUTS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'GOLDEN LEAVES');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'CANNING JARS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Fall Harvest', 'SQUASH SOUP');
+
+-- Pizza Night (30)
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'EXTRA CHEESE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'PEPPERONI');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'THIN CRUST');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'DEEP DISH');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'STUFFED CRUST');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'GARLIC KNOTS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'PINEAPPLE ON TOP');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'DELIVERY DRIVER');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'CRUSHED RED PEPPER');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'GRATED PARMESAN');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'BRICK OVEN');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'MARGHERITA');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'CALZONE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'BREADSTICKS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'MUSHROOMS AND ONIONS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'BLACK OLIVES');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'MEAT LOVERS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'VEGGIE SUPREME');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'FAMILY SIZE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'NEW YORK STYLE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'CHICAGO STYLE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'TOSS THE DOUGH');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'CHEESE PULL');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'TOPPINGS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'ROLLING CUTTER');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'TOMATO SAUCE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'LEFTOVERS FOR BREAKFAST');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'ANCHOVIES');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'HALF AND HALF');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Pizza Night', 'WOOD-FIRED OVEN');
+
+-- Gym Rats (30)
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'TREADMILL');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'DUMBBELLS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'BENCH PRESS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'PUSH-UPS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'JUMPING JACKS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'YOGA MAT');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'SPIN CLASS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'PERSONAL TRAINER');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'PROTEIN SHAKE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'SIX-PACK ABS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'LEG DAY');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'STAIR CLIMBER');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'KETTLEBELL');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'ROWING MACHINE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'LOCKER ROOM');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'SWEATBAND');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'BURPEES');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'PLANK');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'PULL-UP BAR');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'RESISTANCE BAND');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'STRETCH IT OUT');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'CARDIO');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'HEART RATE MONITOR');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'FEEL THE BURN');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'MEMBERSHIP CARD');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'SPOTTER');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'SQUAT RACK');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'PUMPING IRON');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'ONE MORE REP');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Gym Rats', 'CHALK BAG');
+
+-- Spooky Season (30)
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'WITCH''S BREW');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'BLACK CAT');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'GHOST STORY');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'VAMPIRE FANGS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'BROOMSTICK');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'COBWEBS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'CREAKY DOOR');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'GRAVEYARD');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'COSTUME PARTY');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'MUMMY WRAP');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'WEREWOLF');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'SKELETON KEY');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'FOG MACHINE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'CAULDRON');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'HEADLESS HORSEMAN');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'BAT WINGS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'SCARY MOVIE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'MONSTER MASH');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'ZOMBIE WALK');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'TOMBSTONE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'CANDY BAG');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'FLICKERING CANDLE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'THINGS THAT GO BUMP');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'HOWLING WIND');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'CREEPY MANSION');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'SPELL BOOK');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'CRYSTAL BALL');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'POTION BOTTLE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'DRACULA''S CASTLE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spooky Season', 'THE BOOGEYMAN');
+
+-- Spring Fling (30)
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'APRIL SHOWERS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'MAY FLOWERS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'TULIPS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'DAFFODILS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'BABY CHICKS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'CHERRY BLOSSOMS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'MUD PUDDLES');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'FRESH CUT GRASS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'POLLEN COUNT');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'ALLERGY SEASON');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'BUTTERFLIES');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'JELLY BEANS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'BIRDS CHIRPING');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'OPEN THE WINDOWS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'BUDDING TREES');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'PASTEL COLORS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'PROM NIGHT');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'DAYLIGHT SAVING');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'OPENING DAY');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'SAINT PATRICK''S DAY');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'SHAMROCK');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'MOTHER''S DAY BRUNCH');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'LILACS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'BABY BUNNIES');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'GARDEN PARTY');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'PLANTING SEEDS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'BABY DUCKS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'PICNIC IN THE PARK');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'WINDY AFTERNOON');
+
+-- Sleepover (30)
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'TRUTH OR DARE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'POPCORN AND MOVIES');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'PRANK CALL');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'MIDNIGHT SNACK');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'STAYING UP LATE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'PANCAKES IN THE MORNING');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'FRIENDSHIP BRACELETS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'GIGGLING');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'SECRET HANDSHAKE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'AIR MATTRESS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'BEST FRIENDS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'KARAOKE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'MAKEOVER');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'DANCE PARTY');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'SLUMBER PARTY');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'FACE MASKS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'INSIDE JOKES');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'HEART TO HEART');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'WHISPERING AFTER DARK');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'SPOOKY STORIES');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'SLEEPY HEADS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'PILLOW TALK');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'OVERNIGHT BAG');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'PILLOW PILE');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'CEREAL FOR BREAKFAST');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'CAMPING IN THE LIVING ROOM');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'FUZZY SOCKS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'NAIL ART');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'TELLING SECRETS');
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Sleepover', 'LATE-NIGHT GAMES');
+
+-- Spring Fling (30)
+INSERT INTO letter_rip_puzzles (category, phrase) VALUES ('Spring Fling', 'GREEN SPROUTS');
+
 COMMIT;
 
--- Check: should return 2410.
+-- Check: should return 2770.
 SELECT COUNT(*) FROM letter_rip_puzzles;

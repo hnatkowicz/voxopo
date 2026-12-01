@@ -944,8 +944,8 @@ Mode keys are used in room votes and in `gameEngine.js`:
   board + phrase is that show's format) and a **shrinking pot** replaced
   it. 6 puzzles a game, one per category. Puzzles live in a spreadsheet,
   `content/letter_rip.csv` (Randy: "This one has legs"). `build.mjs` checks
-  it and writes `content/sql/letter_rip.sql` (its own table): 2,410 puzzles
-  in 67 categories (Nov 2026: 102, then 600, then 1,200 after the family
+  it and writes `content/sql/letter_rip.sql` (its own table): 2,770 puzzles
+  in 79 categories (Nov 2026: 102, then 600, then 1,200 after the family
   played four games in a row, then +300 in 10 new categories -- Deep Blue
   Sea, Wild West, Under the Hood, Toolbox, Getting Dressed, Science Lab,
   Strike Up the Band, Pirate's Life, Farm Fresh, Prime Time; "Easily a
@@ -957,7 +957,10 @@ Mode keys are used in room votes and in `gameEngine.js`:
   Bundle of Joy, Wedding Bells, Grandma's House, Rainy Day, Hometown
   Diner, Lost and Found, Mail Call, Junk Drawer, Garage Sale, Gone
   Fishing, Going for Gold, Arts and Crafts -- "a favorite, and we can't
-  have too many"). New categories freshen games most, since a game draws 7 different
+  have too many"); then, Dec 1, 12 more at 30 (2,770 in 79): Coffee Break,
+  Spa Day, Fire Up the Grill, Signs of the Times, Tech Support, All
+  Aboard, Fall Harvest, Pizza Night, Gym Rats, Spooky Season, Spring
+  Fling, Sleepover). New categories freshen games most, since a game draws 7 different
   ones. 2,000 was the aim; more is always welcome. Play Again avoids
   puzzles this room has played (`room.letterRipPlayed`). Each round,
   everyone secretly picks one letter on their phone at once, and **can
@@ -1418,7 +1421,9 @@ and forth until we both agree the idea is good **and** worth the effort. So:
   Gorillaz, ILLIT... EXCELLENT"; the Beatles moved to easy: "too easy"),
   and he'll judge the traps in play. **Run in Neon (Randy):**
   `content/sql/medium_rare.sql` (makes the table and loads all 100; the
-  lobby shows Medium Rare from then on). Next content: Letter Rip phrases.
+  lobby shows Medium Rare from then on). Randy ran it Dec 1 (100).
+  **Letter Rip +360 (Dec 1, 12 new categories, 2,770 in all): Randy
+  runs `content/sql/letter_rip.sql` in Neon** (replaces every puzzle).
   Randy is drawing the icon (`mode-medium-rare.svg`). Back to 12 rounds
   is done.
 - **Paused indefinitely (Randy, Dec 1): the room-called bingo** (a shared
