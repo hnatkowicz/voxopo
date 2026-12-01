@@ -78,6 +78,27 @@ export const PIN_DROP_MAPS = {
         closeMiles: 0.1,
         minApartMiles: 0.06,
         local: true
+    },
+    // Spring Grove (Dec 2 2026; Randy: "My family has been begging for
+    // this" -- a "guess where I was?!" photo game from their town). Drawn
+    // from OpenStreetMap data like Hanover, with street names (towns get
+    // street names): P. Joseph Raab Park near the bottom, Thomasville and
+    // Route 30 (the Morning Sun Marketplace flea market) near the top,
+    // centered left to right on Spring Grove, 10 miles across. Scoring sits
+    // between Hanover's and Central PA's, scaled to the wider map: first
+    // guesses, to tune in play.
+    SPRING_GROVE: {
+        key: 'SPRING_GROVE',
+        name: 'Spring Grove',
+        imageUrl: '/pin-drop/spring-grove.webp',
+        tvImageUrl: '/pin-drop/spring-grove-tv.webp',
+        w: 4800, h: 3600,
+        ...mercatorMap({ A: 25578.17329212488, B: 1968494.4260898004, C: -1465521.377292998, D: 1116057.8230736868 }),
+        unitsPerMile: 481.9,
+        falloffMiles: 0.4,
+        closeMiles: 0.15,
+        minApartMiles: 0.1,
+        local: true
     }
 };
 
