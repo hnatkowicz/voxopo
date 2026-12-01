@@ -1426,9 +1426,13 @@ and forth until we both agree the idea is good **and** worth the effort. So:
   `public/pin-drop/spring-grove/`) in the pin editor; the room's map vote
   offers it from 12 places, once a code ticks it. Randy is adding places
   (Dec 2). **The real point of local maps is educators** (Randy, Dec 2: "an
-  interactive map for learning and quizzing"); next idea under discussion:
-  a **floor plan as a Pin Drop map** (the Glatfelter Library in Spring
-  Grove as the showcase). Nothing built yet.
+  interactive map for learning and quizzing"). **Pin Drop is paused for
+  good (Randy, Dec 2):** the family doesn't like it, even on their
+  hometown map; it stays in the lobby as a legacy game "until something
+  pushes it off." **No more effort into Pin Drop**, including the floor
+  plan / house-map idea (designed, not built: floors as aligned 4:3 maps,
+  phone floor tabs, wrong floor scores 0, feet instead of miles). Randy
+  may upload CSVs of his Pin Drop edits later; just commit them.
 - **Category depth: done** (Nov 22). Every general category is at 200
   and built to the benchmarks. Next content ideas are Randy's call (more
   Letter Rip phrases is the standing top need).
@@ -1477,7 +1481,11 @@ and forth until we both agree the idea is good **and** worth the effort. So:
   **Letter Rip +360 (Dec 1, 12 new categories, 2,770 in all) is live**
   (Randy ran `content/sql/letter_rip.sql`, 2,770).
   Randy is drawing the icon (`mode-medium-rare.svg`). Back to 12 rounds
-  is done.
+  is done. **First family verdict (Dec 2): "they LOVE Medium Rare."**
+  Keep it as is: the 5 right answers are the easy-to-hard gradient, so
+  "easy" questions still caught people out early. Next test: a 20-40
+  person room (worked "swimmingly" at 5). Watch there: a crowd sharing a
+  trap loses little each, and lone finds get rare.
 - **Paused indefinitely (Randy, Dec 1): the room-called bingo** (a shared
   board on the TV, secret goals on phones, the room's most-picked square
   is called). Bring it up if Randy is hankering for a new mode; test it
