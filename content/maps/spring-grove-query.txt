@@ -1,0 +1,22 @@
+Overpass Turbo query for the Spring Grove, PA Pin Drop map (Dec 2 2026).
+Paste everything below the line into https://overpass-turbo.eu, Run, then
+Export > GeoJSON and upload the file as content/maps/spring-grove.geojson.
+
+The box is deliberately generous (about 14 x 10 miles around Spring Grove,
+from below P. Joseph Raab Park to above the Thomasville flea market / Morning
+Sun Marketplace). The last line also brings in those two places by name, so
+the 4:3 frame can be cropped exactly from where OpenStreetMap puts them.
+----------------------------------------------------------------------------
+[out:json][timeout:180];
+(
+  way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link|living_street)$"](39.80,-77.00,39.95,-76.73);
+  way["waterway"~"^(river|stream|canal)$"](39.80,-77.00,39.95,-76.73);
+  way["natural"="water"](39.80,-77.00,39.95,-76.73);
+  relation["natural"="water"](39.80,-77.00,39.95,-76.73);
+  way["railway"="rail"](39.80,-77.00,39.95,-76.73);
+  way["leisure"~"^(park|golf_course|nature_reserve)$"](39.80,-77.00,39.95,-76.73);
+  relation["leisure"~"^(park|golf_course|nature_reserve)$"](39.80,-77.00,39.95,-76.73);
+  way["landuse"~"^(forest|cemetery)$"](39.80,-77.00,39.95,-76.73);
+  nwr["name"~"Raab|Morning Sun|Thomasville|Flea",i](39.80,-77.00,39.95,-76.73);
+);
+out geom;

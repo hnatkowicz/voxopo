@@ -4,8 +4,8 @@
 -- Thinking Pants category ART_GALLERY. To change a question, change the
 -- spreadsheet and rebuild.
 --
--- Replaces the WHOLE category with the spreadsheet's 171 live questions
--- (100: 23, 200: 28, 300: 73, 400: 47), inside a transaction. Safe to re-run.
+-- Replaces the WHOLE category with the spreadsheet's 173 live questions
+-- (100: 23, 200: 29, 300: 73, 400: 48), inside a transaction. Safe to re-run.
 -- ============================================================================
 
 -- The facts column (shown on the TV after the answer) is added the first
@@ -20,20 +20,8 @@ DELETE FROM questions WHERE game_mode = 'TRIVI_YEAH_II' AND category = 'ART_GALL
 -- 100 points
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
-        'Who painted this?', '/art/girl-pearl-earring.webp',
-        'Johannes Vermeer', ARRAY['Rembrandt', 'Frans Hals', 'Jan Steen', 'Pieter de Hooch', 'Peter Paul Rubens', 'Gerard ter Borch'], 100, 'Fewer than 40 paintings are known to be by Vermeer, one reason each one is so prized.');
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'What''s the name of this painting?', '/art/girl-pearl-earring.webp',
         'Girl with a Pearl Earring', ARRAY['The Lacemaker', 'The Milkmaid', 'Girl with a Red Hat', 'Woman Holding a Balance', 'The Love Letter', 'The Art of Painting'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
-        'What''s the famous nickname of this painting?', '/art/night-watch.webp',
-        'The Night Watch', ARRAY['The Anatomy Lesson of Dr. Tulp', 'The Syndics of the Drapers'' Guild', 'The Jewish Bride', 'The Return of the Prodigal Son', 'The Storm on the Sea of Galilee', 'Belshazzar''s Feast'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
-        'Who painted this?', '/art/woman-parasol.webp',
-        'Claude Monet', ARRAY['Pierre-Auguste Renoir', 'Edgar Degas', 'Édouard Manet', 'Camille Pissarro', 'Alfred Sisley', 'Berthe Morisot'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'Who painted this?', '/art/irises.webp',
@@ -46,10 +34,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'This artist painted himself in a straw hat. Who is he?', '/art/portrait-straw-hat.webp',
         'Vincent van Gogh', ARRAY['Paul Gauguin', 'Paul Cézanne', 'Claude Monet', 'Georges Seurat', 'Henri de Toulouse-Lautrec', 'Pierre-Auguste Renoir'], 100, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
-        'Who painted this?', '/art/four-dancers.webp',
-        'Edgar Degas', ARRAY['Pierre-Auguste Renoir', 'Claude Monet', 'Henri de Toulouse-Lautrec', 'Édouard Manet', 'Mary Cassatt', 'Georges Seurat'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'This is which city''s street?', '/art/paris-street-rainy-day.webp',
@@ -104,14 +88,46 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Joan of Arc', ARRAY['Marie Antoinette', 'Catherine de'' Medici', 'Eleanor of Aquitaine', 'Saint Geneviève', 'Charlotte Corday', 'Marianne'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
+        'This scene is set in which famous Paris nightclub?', '/art/at-moulin-rouge.webp',
+        'The Moulin Rouge', ARRAY['The Folies Bergère', 'Le Chat Noir', 'The Lapin Agile', 'The Lido', 'The Crazy Horse', 'Bal Tabarin'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
+        'Which painting is this?', '/art/card-players.webp',
+        'The Card Players', ARRAY['The Basket of Apples', 'The Large Bathers', 'The Cardsharps', 'The Cheat with the Ace of Diamonds', 'Boy in a Red Waistcoat', 'The Smoker'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'Which painting is this?', '/art/irises.webp',
         'Irises', ARRAY['Sunflowers', 'Almond Blossoms', 'Wheatfield with Crows', 'Café Terrace at Night', 'The Starry Night', 'The Potato Eaters'], 100, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
+        'Which painting is this?', '/art/little-girl-blue-armchair.webp',
+        'Little Girl in a Blue Armchair', ARRAY['The Boating Party', 'The Child''s Bath', 'The Cup of Tea', 'In the Loge', 'Breakfast in Bed', 'The Letter'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'Which painting is this?', '/art/milkmaid.webp',
         'The Milkmaid', ARRAY['The Lacemaker', 'Girl with a Pearl Earring', 'Woman Holding a Balance', 'The Love Letter', 'The Little Street', 'The Art of Painting'], 100, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
+        'Which painting is this?', '/art/watson-and-shark.webp',
+        'Watson and the Shark', ARRAY['Paul Revere', 'The Death of Major Peirson', 'The Copley Family', 'The Gulf Stream', 'The Raft of the Medusa', 'The Death of General Wolfe'], 100, NULL);
 
 -- 200 points
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
+        'Who painted this?', '/art/girl-pearl-earring.webp',
+        'Johannes Vermeer', ARRAY['Rembrandt', 'Frans Hals', 'Jan Steen', 'Pieter de Hooch', 'Peter Paul Rubens', 'Gerard ter Borch'], 200, 'Fewer than 40 paintings are known to be by Vermeer, one reason each one is so prized.');
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
+        'What''s the famous nickname of this painting?', '/art/night-watch.webp',
+        'The Night Watch', ARRAY['The Anatomy Lesson of Dr. Tulp', 'The Syndics of the Drapers'' Guild', 'The Jewish Bride', 'The Return of the Prodigal Son', 'The Storm on the Sea of Galilee', 'Belshazzar''s Feast'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
+        'Who painted this?', '/art/woman-parasol.webp',
+        'Claude Monet', ARRAY['Pierre-Auguste Renoir', 'Edgar Degas', 'Édouard Manet', 'Camille Pissarro', 'Alfred Sisley', 'Berthe Morisot'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
+        'Who painted this?', '/art/four-dancers.webp',
+        'Edgar Degas', ARRAY['Pierre-Auguste Renoir', 'Claude Monet', 'Henri de Toulouse-Lautrec', 'Édouard Manet', 'Mary Cassatt', 'Georges Seurat'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'Who painted this?', '/art/milkmaid.webp',
@@ -150,22 +166,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Tahiti', ARRAY['Hawaii', 'Fiji', 'Samoa', 'Bali', 'Tonga', 'New Caledonia'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
-        'Who painted this?', '/art/two-sisters-terrace.webp',
-        'Pierre-Auguste Renoir', ARRAY['Claude Monet', 'Edgar Degas', 'Mary Cassatt', 'Édouard Manet', 'Berthe Morisot', 'Camille Pissarro'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
-        'Who painted this?', '/art/childs-bath.webp',
-        'Mary Cassatt', ARRAY['Berthe Morisot', 'Pierre-Auguste Renoir', 'Edgar Degas', 'Édouard Manet', 'Eva Gonzalès', 'Claude Monet'], 200, 'Cassatt, from Pennsylvania, was the only American invited to show with the French Impressionists.');
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
-        'Who painted this?', '/art/at-moulin-rouge.webp',
-        'Henri de Toulouse-Lautrec', ARRAY['Edgar Degas', 'Édouard Manet', 'Pierre-Auguste Renoir', 'Georges Seurat', 'Vincent van Gogh', 'Paul Gauguin'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
-        'This scene is set in which famous Paris nightclub?', '/art/at-moulin-rouge.webp',
-        'The Moulin Rouge', ARRAY['The Folies Bergère', 'Le Chat Noir', 'The Lapin Agile', 'The Lido', 'The Crazy Horse', 'Bal Tabarin'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'Who painted this?', '/art/great-wave.webp',
         'Katsushika Hokusai', ARRAY['Utagawa Hiroshige', 'Kitagawa Utamaro', 'Tōshūsai Sharaku', 'Utagawa Kuniyoshi', 'Suzuki Harunobu', 'Kawase Hasui'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -186,16 +186,20 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'The Andes', ARRAY['The Rockies', 'The Alps', 'The Himalayas', 'The Sierra Nevada', 'The Appalachians', 'The Pyrenees'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
-        'Who painted this?', '/art/view-of-toledo.webp',
-        'El Greco', ARRAY['Diego Velázquez', 'Francisco Goya', 'Francisco de Zurbarán', 'Bartolomé Esteban Murillo', 'Titian', 'Tintoretto'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'This comes from which country''s 17th-century ''Golden Age'' of painting?', '/art/winter-landscape-skaters.webp',
         'The Netherlands', ARRAY['Spain', 'Italy', 'France', 'England', 'Germany', 'Denmark'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
-        'Which painting is this?', '/art/card-players.webp',
-        'The Card Players', ARRAY['The Basket of Apples', 'The Large Bathers', 'The Cardsharps', 'The Cheat with the Ace of Diamonds', 'Boy in a Red Waistcoat', 'The Smoker'], 200, NULL);
+        'Which angel brings Mary the news here?', '/art/annunciation-eyck.webp',
+        'Gabriel', ARRAY['Michael', 'Raphael', 'Uriel', 'Azrael', 'Metatron', 'Ariel'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
+        'While his fortune is told, what''s happening to the young man?', '/art/fortune-teller.webp',
+        'He''s being pickpocketed', ARRAY['He''s being knighted', 'He''s proposing marriage', 'He''s paying the bill', 'He''s being arrested', 'He''s being measured for a coat', 'He''s reading a letter'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
+        'The trains are hidden in the steam. What is this painting called?', '/art/railway-manet.webp',
+        'The Railway', ARRAY['Olympia', 'The Luncheon on the Grass', 'A Bar at the Folies-Bergère', 'The Fifer', 'The Balcony', 'Boating'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'Which painting is this?', '/art/girl-with-red-hat.webp',
@@ -206,10 +210,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'The Horse Fair', ARRAY['Plowing in the Nivernais', 'Whistlejacket', 'The Derby at Epsom', 'The Charging Chasseur', 'Napoleon Crossing the Alps', 'The Hay Wain'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
-        'Which painting is this?', '/art/little-girl-blue-armchair.webp',
-        'Little Girl in a Blue Armchair', ARRAY['The Boating Party', 'The Child''s Bath', 'The Cup of Tea', 'In the Loge', 'Breakfast in Bed', 'The Letter'], 200, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'Which painting is this?', '/art/napoleon-study.webp',
         'Napoleon in His Study', ARRAY['Napoleon Crossing the Alps', 'The Death of Marat', 'Oath of the Horatii', 'The Death of Socrates', 'The Coronation of Napoleon', 'Madame Récamier'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -218,14 +218,34 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Paris Street; Rainy Day', ARRAY['The Floor Scrapers', 'Le Pont de l''Europe', 'Young Man at His Window', 'A Sunday on La Grande Jatte', 'Boulevard Montmartre at Night', 'The Absinthe Drinker'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
+        'Which painting is this?', '/art/repast-lion.webp',
+        'The Repast of the Lion', ARRAY['The Sleeping Gypsy', 'The Dream', 'Tiger in a Tropical Storm (Surprised!)', 'The Snake Charmer', 'The Football Players', 'Carnival Evening'], 200, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'Which painting is this?', '/art/the-bedroom.webp',
         'The Bedroom', ARRAY['The Night Café', 'The Yellow House', 'Café Terrace at Night', 'Sunflowers', 'The Potato Eaters', 'Wheatfield with Cypresses'], 200, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
-        'Which painting is this?', '/art/watson-and-shark.webp',
-        'Watson and the Shark', ARRAY['Paul Revere', 'The Death of Major Peirson', 'The Copley Family', 'The Gulf Stream', 'The Raft of the Medusa', 'The Death of General Wolfe'], 200, NULL);
+        'Which painting is this?', '/art/washington-crossing-delaware.webp',
+        'Washington Crossing the Delaware', ARRAY['The Spirit of ''76', 'Declaration of Independence', 'The Death of General Wolfe', 'The Midnight Ride of Paul Revere'], 200, NULL);
 
 -- 300 points
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
+        'Who painted this?', '/art/two-sisters-terrace.webp',
+        'Pierre-Auguste Renoir', ARRAY['Claude Monet', 'Edgar Degas', 'Mary Cassatt', 'Édouard Manet', 'Berthe Morisot', 'Camille Pissarro'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
+        'Who painted this?', '/art/childs-bath.webp',
+        'Mary Cassatt', ARRAY['Berthe Morisot', 'Pierre-Auguste Renoir', 'Edgar Degas', 'Édouard Manet', 'Eva Gonzalès', 'Claude Monet'], 300, 'Cassatt, from Pennsylvania, was the only American invited to show with the French Impressionists.');
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
+        'Who painted this?', '/art/at-moulin-rouge.webp',
+        'Henri de Toulouse-Lautrec', ARRAY['Edgar Degas', 'Édouard Manet', 'Pierre-Auguste Renoir', 'Georges Seurat', 'Vincent van Gogh', 'Paul Gauguin'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
+        'Who painted this?', '/art/view-of-toledo.webp',
+        'El Greco', ARRAY['Diego Velázquez', 'Francisco Goya', 'Francisco de Zurbarán', 'Bartolomé Esteban Murillo', 'Titian', 'Tintoretto'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'Who painted this?', '/art/woman-holding-balance.webp',
@@ -360,10 +380,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Pieter Bruegel the Elder', ARRAY['Hieronymus Bosch', 'Jan van Eyck', 'Peter Paul Rubens', 'Albrecht Dürer', 'Hans Holbein the Younger', 'Hans Memling'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
-        'Which angel brings Mary the news here?', '/art/annunciation-eyck.webp',
-        'Gabriel', ARRAY['Michael', 'Raphael', 'Uriel', 'Azrael', 'Metatron', 'Ariel'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'This stormy view shows which Spanish city?', '/art/view-of-toledo.webp',
         'Toledo', ARRAY['Madrid', 'Seville', 'Granada', 'Segovia', 'Ávila', 'Córdoba'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -374,14 +390,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'Who painted this?', '/art/musicians-caravaggio.webp',
         'Caravaggio', ARRAY['Titian', 'Raphael', 'Peter Paul Rubens', 'Artemisia Gentileschi', 'Diego Velázquez', 'Annibale Carracci'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
-        'While his fortune is told, what''s happening to the young man?', '/art/fortune-teller.webp',
-        'He''s being pickpocketed', ARRAY['He''s being knighted', 'He''s proposing marriage', 'He''s paying the bill', 'He''s being arrested', 'He''s being measured for a coat', 'He''s reading a letter'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
-        'Who painted this?', '/art/burning-house-commons.webp',
-        'J. M. W. Turner', ARRAY['John Constable', 'Eugène Delacroix', 'Claude Monet', 'Thomas Gainsborough', 'Caspar David Friedrich', 'Thomas Cole'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'One of the most famous women painters of the 1800s made this. Who?', '/art/horse-fair.webp',
@@ -406,10 +414,6 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'What''s this painting called?', '/art/gulf-stream.webp',
         'The Gulf Stream', ARRAY['The Life Line', 'Eight Bells', 'The Fox Hunt', 'Snap the Whip', 'Northeaster', 'The Veteran in a New Field'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
-        'The trains are hidden in the steam. What is this painting called?', '/art/railway-manet.webp',
-        'The Railway', ARRAY['Olympia', 'The Luncheon on the Grass', 'A Bar at the Folies-Bergère', 'The Fifer', 'The Balcony', 'Boating'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'What''s this painting called?', '/art/fortune-teller.webp',
@@ -450,6 +454,10 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'Fill in the blank: "Two Sisters (On the _____)"', '/art/two-sisters-terrace.webp',
         'Terrace', ARRAY['Balcony', 'Beach', 'Riverbank', 'Boat', 'Lawn', 'Porch'], 300, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
+        'Fill in the blank: "Under the Wave off _____"', '/art/great-wave.webp',
+        'Kanagawa', ARRAY['Edo', 'Kyoto', 'Osaka', 'Nagasaki', 'Yokohama', 'Kamakura'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'Which painting is this?', '/art/abduction-europa.webp',
@@ -496,10 +504,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'The Musicians', ARRAY['The Cardsharps', 'Bacchus', 'Boy Bitten by a Lizard', 'Medusa', 'Basket of Fruit', 'The Calling of Saint Matthew'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
-        'Which painting is this?', '/art/repast-lion.webp',
-        'The Repast of the Lion', ARRAY['The Sleeping Gypsy', 'The Dream', 'Tiger in a Tropical Storm (Surprised!)', 'The Snake Charmer', 'The Football Players', 'Carnival Evening'], 300, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'Which painting is this?', '/art/stacks-wheat.webp',
         'Stacks of Wheat', ARRAY['Impression, Sunrise', 'Rouen Cathedral', 'Poplars on the Epte', 'Water Lilies', 'The Houses of Parliament, Sunset', 'Woman with a Parasol'], 300, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -520,6 +524,10 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Young Woman with a Water Pitcher', ARRAY['The Milkmaid', 'Woman Holding a Balance', 'The Lacemaker', 'Woman in Blue Reading a Letter', 'The Glass of Wine', 'The Concert'], 300, NULL);
 
 -- 400 points
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
+        'Who painted this?', '/art/burning-house-commons.webp',
+        'J. M. W. Turner', ARRAY['John Constable', 'Eugène Delacroix', 'Claude Monet', 'Thomas Gainsborough', 'Caspar David Friedrich', 'Thomas Cole'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'This street is in its painter''s hometown. Which Dutch city?', '/art/little-street.webp',
@@ -646,10 +654,6 @@ VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YE
         'Arrival', ARRAY['Departure', 'Return', 'Delay', 'Approach', 'Passing', 'Coming'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
-        'Fill in the blank: "Under the Wave off _____"', '/art/great-wave.webp',
-        'Kanagawa', ARRAY['Edo', 'Kyoto', 'Osaka', 'Nagasaki', 'Yokohama', 'Kamakura'], 400, NULL);
-INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
-VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'Its nickname is "Red Fuji." Fill in its real title: "Fine Wind, Clear _____"', '/art/red-fuji.webp',
         'Morning', ARRAY['Evening', 'Night', 'Sky', 'Water', 'Day', 'Autumn'], 400, NULL);
 INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
@@ -708,8 +712,12 @@ INSERT INTO questions (question_number, game_mode, category, subcategory, factio
 VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
         'Which painting is this?', '/art/winter-landscape-skaters.webp',
         'Winter Landscape with Skaters', ARRAY['The Hunters in the Snow', 'The Census at Bethlehem', 'Children''s Games', 'The Skating Minister', 'The Skater', 'Netherlandish Proverbs'], 400, NULL);
+INSERT INTO questions (question_number, game_mode, category, subcategory, faction, question_text, visual_asset, correct_answer, wrong_answers, points, facts)
+VALUES ((SELECT COALESCE(MAX(question_number), 0) + 1 FROM questions), 'TRIVI_YEAH_II', 'ART_GALLERY', 'ORIGINAL', NULL,
+        'Which painting is this?', '/art/the-skater.webp',
+        'The Skater', ARRAY['The Skating Minister', 'The Blue Boy', 'Pinkie', 'The Athenaeum'], 400, 'Legend says the sitter told Stuart the day was better for skating than posing, so they went skating, and he painted that.');
 
 COMMIT;
 
--- Check: should return 171.
+-- Check: should return 173.
 SELECT COUNT(*) FROM questions WHERE game_mode = 'TRIVI_YEAH_II' AND category = 'ART_GALLERY';
