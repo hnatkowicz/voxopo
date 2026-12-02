@@ -232,13 +232,6 @@ export function emptyModeVotes(room) {
     return Object.fromEntries(allowedModesFor(room).map(key => [key, 0]));
 }
 
-// Recognized subcategory values for TRIVI_YEAH specifically; the per-group
-// depth check below (MIN_GROUP_SIZE_FOR_DISTRACTORS) is what actually excludes
-// any specific category+subcategory+faction combo that's too thin to supply
-// distractors -- this list is just which values are queried for at all. Other
-// game modes (Country Monkey, etc.) define their own subcategory vocabulary
-// and aren't filtered against this list -- see loadQuestionBank.
-const ELIGIBLE_SUBCATEGORIES = ['PERSON', 'PLACE', 'THING', 'EVENT', 'DATE'];
 const MIN_GROUP_SIZE_FOR_DISTRACTORS = 4; // correct answer + 3 distractors
 const MIN_OWN_WRONG_ANSWERS = 3; // a question with its own pool needs at least 3 to draw from
 const MAX_QUESTIONS_PER_GAME = 30;
@@ -359,26 +352,6 @@ function shuffleArray(items) {
     return copy;
 }
 
-// The real trivia main categories -- their keys double as the `category`
-// column value in the questions table, so loadQuestionBank can filter
-// directly on room.activeCategoryKey with no separate mapping step.
-const TRIVIA_CATEGORIES = [
-    { key: 'WWII_HISTORY', label: 'WWII History' },
-    { key: 'PRIMARY_SCHOOL', label: 'Primary School' },
-    { key: 'POP_CULTURE', label: 'Pop Culture' },
-    { key: 'SCIENCE', label: 'Science' },
-    { key: 'CAPITALS', label: 'Capitals' },
-    { key: 'GEOGRAPHY', label: 'Geography' }
-];
-// The questions table's game_mode column predates the room-state vote keys
-// (TRIVI_YEAH, COUNTRY_MONKEY, ...) and TRIVI_YEAH's rows were already seeded
-// under 'TRIVIA' -- kept as a one-off exception rather than renamed. Every
-// mode added since just uses its own vote key as the DB value directly, so
-// no mapping entry is needed for them.
-function gameModeToDbValue(winningGameMode) {
-    return winningGameMode === 'TRIVI_YEAH' ? 'TRIVIA' : winningGameMode;
-}
-
 // Country Monkey's explicit "pull from every region" option -- unlike the
 // per-region keys (AFRICA, EUROPE, ...) this deliberately matches no real
 // `category` value, so loadQuestionBank's filter is skipped and it draws
@@ -424,9 +397,9 @@ export function getCategoriesForMode(winningGameMode, room = null) {
     // both. ON_THE_SPECTRUM has one unified statement pool with no theme to
     // pick between; EmpossDurr's word pool was already unified the same way,
     // with nothing behind its old CAT_1/2/3 vote screen to actually filter.
-    // TRIVI_YEAH also bypasses the vote now (see executeLobbyPhaseExpiration)
-    // but still picks a real category -- just automatically instead of by vote.
-    return TRIVIA_CATEGORIES;
+    // The old general Trivi-yeah! decks (game_mode 'TRIVIA') are gone
+    // (cleanup, Dec 2 2026): Trivi-yeah! plays Thinking Pants categories.
+    return [];
 }
 
 // The phones' Info page "last question" recap (play.html). Set at the same
@@ -1017,19 +990,11 @@ async function loadQuestionBank(room) {
     // Trivi-yeah!'s topics are Thinking Pants categories (and a venue's house
     // set, stored the same way as HOUSE_<NAME>, all four tiers).
     const houseSet = isHouseTopic(room);
-    const dbGameMode = room.winningGameMode === 'TRIVI_YEAH' ? 'TRIVI_YEAH_II' : gameModeToDbValue(room.winningGameMode);
+    // Trivi-yeah! draws on the Thinking Pants categories; every other mode's
+    // game_mode value is its own vote key.
+    const dbGameMode = room.winningGameMode === 'TRIVI_YEAH' ? 'TRIVI_YEAH_II' : room.winningGameMode;
     const params = [dbGameMode];
     let filters = '';
-
-    // TRIVI_YEAH's subcategory vocabulary (PERSON/PLACE/THING/EVENT/DATE) is
-    // specific to it -- other modes define their own and aren't gated by it.
-    // A question carrying its own wrong_answers pool is exempt: it doesn't
-    // need a subcategory at all since it never draws distractors from peers,
-    // so requiring one here would just make it invisible for no reason.
-    if (dbGameMode === 'TRIVIA') {
-        params.push(ELIGIBLE_SUBCATEGORIES);
-        filters += ` AND (subcategory = ANY($${params.length}::text[]) OR wrong_answers IS NOT NULL)`;
-    }
 
     if (isRealCategoryKey(room.activeCategoryKey)) {
         params.push(room.activeCategoryKey);

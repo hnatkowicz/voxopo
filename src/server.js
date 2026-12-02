@@ -916,7 +916,7 @@ function tvSnapshotMessages(room) {
     const messages = [
         // Pub look and which mode tiles to show -- sent first so the
         // TV draws the right lobby.
-        { type: 'ROOM_VENUE', venue: room.venue || null, allowedModes: allowedModesFor(room) },
+        { type: 'ROOM_VENUE', venue: room.venue || null, allowedModes: allowedModesFor(room), lineup: lineupInfo(room) || null },
         ...(room.nightTally ? [nightTallyMessage(room)] : []),
         { type: 'LEADERBOARD_UPDATE', players: Object.values(room.players) },
         ...(room.teamsMode === 'ROOM' || room.teamsMode === 'ALWAYS' ? [teamsMessage(room)] : []),

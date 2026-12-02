@@ -1,6 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
     document.body.setAttribute('data-view', 'gateway');
-    document.getElementById('active-content-stage').innerHTML = window.renderModeElectionTiles();
+    // No tiles until the room says which modes it plays (ROOM_VENUE): drawing
+    // every mode first made the ones a code doesn't play flash and vanish
+    // (Randy, Nov 22 2026; fixed Dec 2).
+    document.getElementById('active-content-stage').innerHTML = '';
 
     ['countdown-music', 'category-music', 'win-music', 'declare-music', 'final-wager-timer-sound', 'answer-warning-sound', 'doubler-reveal-sound', 'doubler-correct-sound', 'doubler-wrong-sound', 'break-return-sound'].forEach(id => {
         const audio = document.getElementById(id);
@@ -100,6 +103,7 @@ if (btnSubmitSpectate) {
         // the modes it offers appear in the lobby. null = home, every mode.
         let roomVenue = null;
         let roomAllowedModes = null;
+        let roomVenueKnown = false; // ROOM_VENUE has arrived for this room
         // A night's lineup (Nov 29 2026): { modes, index, playing, next, done }.
         let roomLineup = null;
         let mediumRareKey = null;
@@ -362,6 +366,9 @@ if (btnSubmitSpectate) {
                 // Bounce back to the gateway screen and drop this connection;
                 // there's nothing left on the other end to stay wired to.
                 if (data.type === 'ROOM_CLOSED') {
+                    roomVenueKnown = false;
+                    roomAllowedModes = null;
+                    roomLineup = null;
                     document.body.setAttribute('data-view', 'gateway');
                     tvClosed = true;
                     stopTvFallback();
@@ -421,6 +428,9 @@ if (btnSubmitSpectate) {
                     }
                 }
                 if (data.type === 'ROOM_VENUE') {
+                    // The snapshot carries the lineup here too, so a lineup
+                    // room never flashes the tiles before LINEUP arrives.
+                    if ('lineup' in data) roomLineup = data.lineup || null;
                     applyRoomVenue(data.venue, data.allowedModes);
                 }
                 if (data.type === 'LINEUP') {
@@ -2730,6 +2740,7 @@ function applyRoomVenue(venue, allowedModes) {
     roomVenue = venue || null;
     window.RANDOMANIA_VENUE = roomVenue;
     roomAllowedModes = allowedModes || null;
+    roomVenueKnown = true;
     // A code with a venue name or logo gets the banner, the name in the top
     // bar and the medium QR during play (it used to take the PUB profile).
     const hasVenue = !!(roomVenue && (roomVenue.name || roomVenue.logoUrl));
@@ -2747,6 +2758,13 @@ function applyRoomVenue(venue, allowedModes) {
 }
 
 function switchToLobbyVoteUI() {
+    if (!roomVenueKnown) {
+        // Still waiting for the room's own mode list: an empty stage beats
+        // a flash of modes this code doesn't play.
+        document.getElementById('active-content-stage').innerHTML = '';
+        currentGamePhase = 'LOBBY';
+        return;
+    }
     const lineupNext = roomLineup && !roomLineup.done && !roomLineup.playing && roomLineup.next;
     document.getElementById('active-content-stage').innerHTML = lineupNext
         ? lineupLobbyHtml(roomLineup)

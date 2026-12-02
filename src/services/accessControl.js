@@ -152,7 +152,6 @@ export async function isAccessCodeActive(pool, rawCode) {
 // (Postgres error 42703) just means "no venue profiles yet", so every code
 // behaves as HOME with all modes, and /admin says the SQL is needed.
 const UNDEFINED_COLUMN = '42703';
-export const VENUE_PROFILES = ['HOME', 'PUB'];
 // House column (access_codes_house_column.sql): the code's own questions as
 // the left column of the Thinking Pants board, in rounds 1 & 3 or all 3.
 export const HOUSE_ROUNDS = ['OFF', 'ROUNDS_1_3', 'ALL'];
@@ -233,18 +232,16 @@ export function announcementForRoom(raw) {
 const HOUSE_CATEGORY_PATTERN = /^HOUSE_[A-Z0-9_]{1,40}$/;
 const VENUE_LOGO_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]*\.(svg|png|webp|jpg|jpeg)$/;
 
-// Cleans what /admin sends (never trusted as-is): a known profile, short
+// Cleans what /admin sends (never trusted as-is): short
 // text, a plain file name in public/venues/, and only real mode keys.
 export function sanitizeVenue(input, knownModes) {
     const v = input || {};
-    const profile = VENUE_PROFILES.includes(v.profile) ? v.profile : 'HOME';
     const text = (value, max) => ((value || '').toString().trim().slice(0, max)) || null;
     const logo = text(v.logo, 80);
     const modes = Array.isArray(v.allowedModes) ? v.allowedModes.filter(m => knownModes.includes(m)) : [];
     const houseCategory = (text(v.houseCategory, 46) || '').toUpperCase();
     const houseValid = HOUSE_CATEGORY_PATTERN.test(houseCategory);
     return {
-        profile,
         name: text(v.name, 40),
         tagline: text(v.tagline, 80),
         logo: logo && VENUE_LOGO_PATTERN.test(logo) ? logo : null,
@@ -442,7 +439,7 @@ export async function houseColumnInstalled(pool) {
 
 export async function venueProfilesInstalled(pool) {
     try {
-        await pool.query('SELECT profile FROM access_codes LIMIT 1');
+        await pool.query('SELECT venue_name FROM access_codes LIMIT 1');
         return true;
     } catch (e) {
         if (e.code === UNDEFINED_COLUMN) return false;
@@ -455,7 +452,7 @@ export async function venueProfilesInstalled(pool) {
 export async function getAccessCodeVenue(pool, rawCode) {
     const code = normalizeCode(rawCode);
     if (!code) return null;
-    const base = 'profile, venue_name, venue_tagline, venue_logo, allowed_modes';
+    const base = 'venue_name, venue_tagline, venue_logo, allowed_modes';
     // Newest columns first; fall back step by step for whichever SQL files
     // haven't been run yet.
     const houseCols = 'house_category, house_label, house_rounds';
@@ -501,7 +498,7 @@ export async function getAccessCodeVenue(pool, rawCode) {
 
 export async function listAccessCodes(pool) {
     const base = 'code, label, active, created_at';
-    const venue = 'profile, venue_name, venue_tagline, venue_logo, allowed_modes';
+    const venue = 'venue_name, venue_tagline, venue_logo, allowed_modes';
     const houseCols = 'house_category, house_label, house_rounds';
     for (const columns of [`${base}, ${venue}, ${houseCols}, board_rules`, `${base}, ${venue}, ${houseCols}`, `${base}, ${venue}, board_rules`, `${base}, ${venue}`, base]) {
         try {
@@ -563,11 +560,14 @@ export async function addAccessCode(pool, rawCode, label) {
 // The house settings are only written once their columns exist.
 export async function updateAccessCodeVenue(pool, rawCode, venue, withHouse, withRules, withBreaks, withAnnouncement, withTeams = false, withPinDropMaps = false, withItinerary = false) {
     const code = normalizeCode(rawCode);
-    const params = [code, venue.profile, venue.name, venue.tagline, venue.logo, venue.allowedModes.length ? venue.allowedModes : null];
-    let sql = 'UPDATE access_codes SET profile = $2, venue_name = $3, venue_tagline = $4, venue_logo = $5, allowed_modes = $6';
+    // The old profile column (HOME/PUB) is no longer written: nothing read it
+    // after the HOME/PUB split ended (Nov 2026); cleanup_dec_2026.sql drops it.
+    const params = [code, venue.name, venue.tagline, venue.logo, venue.allowedModes.length ? venue.allowedModes : null];
+    let sql = 'UPDATE access_codes SET venue_name = $2, venue_tagline = $3, venue_logo = $4, allowed_modes = $5';
     if (withHouse) {
-        sql += ', house_category = $7, house_label = $8, house_rounds = $9';
         params.push(venue.houseCategory, venue.houseLabel, venue.houseRounds);
+        const n = params.length;
+        sql += `, house_category = $${n - 2}, house_label = $${n - 1}, house_rounds = $${n}`;
     }
     if (withRules) {
         params.push(venue.boardRules);
