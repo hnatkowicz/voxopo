@@ -70,8 +70,8 @@ event, for a small fee. That's why hosting is gated behind access codes.
   venue name, tagline, logo (`public/venues/`, 2:1, see its README), the
   list of modes it plays, house set, breaks, board rules, category dial
   and announcement, all set on `/admin` (`access_codes_venue_profiles.sql` added
-  the columns; the old `profile` column is still filled, HOME/PUB by
-  whether there's a venue name or logo, but nothing reads it). A room copies
+  the columns; the old `profile` column stopped being written Dec 2 2026 and
+  `cleanup_dec_2026.sql` drops it). A room copies
   its code's settings when it opens, and the host's session remembers
   which code it used. **A code with a venue name or logo** gets the venue
   banner in the lobby, the venue in the top bar and a medium QR code during
@@ -907,7 +907,8 @@ Mode keys are used in room votes and in `gameEngine.js`:
   BIGFOOT had BACKPACK's clues by mistake. The words are re-read at each
   game start (like On the Spectrum's), so Neon changes need no restart.
   The removed words and their clues are listed in the file's header.
-  **Ideas after Thanksgiving (Claude, Nov 25; Randy hasn't decided):** a typed
+  **Ideas after Thanksgiving (Claude, Nov 25; pinned Dec 2 -- Randy: "I
+  think not, but I don't want to forget previous notes"):** a typed
   declare the server checks (typo-forgiving, like the Final Wager) in
   place of the room's yes/no vote on it -- "the server decides" -- with
   the guess and the word big on the TV; the clue order on the TV; the deck
@@ -1277,8 +1278,9 @@ Mode keys are used in room votes and in `gameEngine.js`:
   column** (the build reads only yes/y/true/x/1; a date there leaves the
   row live -- Nov 22 slip) and the date and reason in `notes`. Every
   text category lives there now (Oct 2026);
-  the old SQL that built them is in `retired_sql/`, never to be re-run
-  (`trivi_yeah_ii_prototype.sql` deletes every Thinking Pants question).
+  the old SQL that built them was removed Dec 2 2026 (git history only;
+  never to be re-run -- `trivi_yeah_ii_prototype.sql` deleted every
+  Thinking Pants question).
   Picture categories, the Final Wager and house sets still have their own
   root `.sql` files. Movies & TV, Music and Literature folded in Pop
   Culture's questions on their subject, Word Nerd grew from Primary
@@ -1460,15 +1462,11 @@ and forth until we both agree the idea is good **and** worth the effort. So:
   copyrighted material.
 - **Teams: built and live Nov 27** (Randy ran `access_codes_teams.sql`).
   See Teams under How it fits together.
-- **Pinned (Randy, Nov 27): a second Pin Drop hint.** Claude suggested a
-  distance hint ("about 1,800 miles off", one hint per round, line or
-  distance); Randy has an idea or two of his own. Come back to it.
 - **Pop Quiz at 250 is live** (Randy ran `content/sql/pop_quiz.sql`, Nov 28).
 - **Pinned (Randy, Nov 29):** trouble leaving one team and joining another
-  (his hunch: button-mashing, not the logic; review in future tests); the
-  easter-egg title (AnnoMania!, it happened Nov 28 and "was totally worth
-  it") draws a little smaller than the RandoMania! wordmark -- Randy: fair
-  for an easter egg, come back to it.
+  (his hunch: button-mashing, not the logic; review in future tests). The
+  easter-egg title (AnnoMania!) drawing a little smaller than the
+  RandoMania! wordmark stays as is (Randy, Dec 2: "Leave it").
 - **`on_the_spectrum_affirmative.sql` is live** (Randy ran it Nov 29).
   Randy kept the subject's average with a miss counting 0 ("Good call")
   and the winner's phone keeps its big avatar above the Champion card.
@@ -1502,7 +1500,8 @@ and forth until we both agree the idea is good **and** worth the effort. So:
   repeats tonight** (a region/topic once played is dimmed for the rest of
   the night, the list resets when all are used, World Wide always
   available), about an hour; open question whether it resets at the
-  finale. Considered and not suggested: a weighted draw, the venue picking
+  finale. Still undecided (Randy, Dec 2: "still mulling it over and
+  watching people experience it"). Considered and not suggested: a weighted draw, the venue picking
   the region in the lineup, one vote per team. Pin Drop's map vote stays
   as is (local maps favor locals on purpose).
 - **Pinned (Randy, Nov 28):** phone full screen (iPhones can't; Android
@@ -1548,10 +1547,18 @@ and forth until we both agree the idea is good **and** worth the effort. So:
   the repo. Only local maps (the world's places come from
   `content/pin_drop_source.py`). Randy adds places (60 for 12 rounds) and
   his photos. `teams` SQL ran Nov 27.
-- **Pinned (Randy, Nov 22: "No bother. Pin it for later."):** the lobby
-  draws every mode for a moment before the room's own list arrives, so a
-  mode the code doesn't play flashes and vanishes. Fix: wait for the
-  room's list before drawing the tiles.
+- **Fixed Dec 2: the lobby flash** (Randy, Nov 22). The TV drew every
+  mode before the room's own list arrived; now the stage stays empty until
+  ROOM_VENUE comes, and the snapshot's ROOM_VENUE carries the lineup too,
+  so a lineup room never flashes the tiles (checked: a 2-mode code never
+  drew more than 2 tiles).
+- **Cleanup (Randy, Dec 2: "Yes once more!"):** the dead TRIVIA-deck code
+  is gone (Trivi-yeah! plays Thinking Pants categories), the site no
+  longer writes `access_codes.profile`, and `retired_sql/` was removed.
+  **Run in Neon (Randy), after the Dec 2 update is live:**
+  `cleanup_dec_2026.sql` (copies the old TRIVIA decks into
+  `questions_trivia_archive`, then removes them from `questions`, and
+  drops the profile and theme columns; one transaction, safe to re-run).
 - **Double Take, first real test (Nov 22):** the mode was hidden by the
   test code's ticked mode list (new modes start unticked on any code
   with a list; Randy cleared the ticks). Verdict: pinch "natural", no
@@ -1564,16 +1571,13 @@ and forth until we both agree the idea is good **and** worth the effort. So:
   full opacity (people hunt on phones and look up to see who found
   what). Randy is learning which photos and edits show best on TV and
   phone.
-- **Decisions open:** a **league** (Randy weighing it, Nov 22: a
+- **Shelved (Randy, Dec 2: "until we get the ask"): a league** (a
   multi-week standings table per code needs the server to keep opt-in
   nicknames and points, auto-deleted after the season -- a change to the
   privacy promise; friction is a lost phone losing your league card;
-  Claude suggested best-3-of-4 nights and individuals, not teams), a
-  code cleanup pass (old TRIVIA decks, the unread profile and theme
-  columns, `retired_sql/`), an educator pilot with one teacher (Randy, Nov 22: "on the back
-  burner... but not too far back"). Next up: talk through venue memory and
-  leagues, then re-tier the categories written before the benchmarks,
-  then more Letter Rip phrases ("my family loves Letter Rip").
+  Claude suggested best-3-of-4 nights and individuals, not teams). The
+  educator pilot went with Pin Drop (paused). Next content: more Letter
+  Rip phrases ("my family loves Letter Rip").
 
 ## Ideas in the works
 
@@ -1835,7 +1839,7 @@ and forth until we both agree the idea is good **and** worth the effort. So:
   TV's fixed parts (Christmas, Autumn, Mardi Gras, Fourth of July) went
   from campy to gaudy, then to four understated slots, and still didn't
   earn their place; the code, /admin setting and art were removed. The
-  `theme` columns (`access_codes_theme.sql`) stay in the database, unread.
+  `theme` columns go with `cleanup_dec_2026.sql`.
   The scheduled announcement is the venue feature to invest in instead.
 - **Double Take** (the name, Randy Nov 22: "Picture Imperfect is
   actually the better name, but Double Take rolls off the tongue better
@@ -1925,8 +1929,9 @@ and forth until we both agree the idea is good **and** worth the effort. So:
     and a session for zoom. Reuses picture preloading/disguised addresses,
     the TV layout, scores, venue memory and the smoke test (a bot taps
     known spots). Content is Randy's: ~40 pairs for real depth.
-  - **Open:** the leftover split, pot size and speed, points per find and
-    per miss (first guess: +100 / -25), round length.
+  - **Open:** pot size and speed, points per find and per miss (first
+    guess: +100 / -25), round length. **The leftover split stays even**
+    (Randy, Dec 2).
 - **Other modes inside Thinking Pants** (the family's ask, Nov 24 2026;
   Randy "not convinced", talking it over with family and friends). Claude's
   suggestion if it happens: a guest round between board rounds (one Pin

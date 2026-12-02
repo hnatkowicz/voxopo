@@ -671,8 +671,6 @@
         async function saveVenue(code) {
             const feedback = document.getElementById('venue-feedback');
             const body = {
-                // The old profile column, kept filled for anyone reading the database.
-                profile: (document.getElementById('venue-name').value.trim() || document.getElementById('venue-logo').value.trim()) ? 'PUB' : 'HOME',
                 name: document.getElementById('venue-name').value,
                 tagline: document.getElementById('venue-tagline').value,
                 logo: document.getElementById('venue-logo').value,

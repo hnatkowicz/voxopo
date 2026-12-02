@@ -104,6 +104,7 @@ Not here (yet): the other picture categories (Country Monkey, Flag Me Down,
 Wet Pants), the Final Wager and the venues' house sets. They still come from
 their own SQL files at the repo root.
 
-The SQL files that used to build the text categories are in
-`retired_sql/`. **Never run them**: they'd put old, unfixed questions back,
-and one of them deletes every Thinking Pants question first.
+The SQL files that used to build the text categories were removed on
+Dec 2 2026 (they're still in git history). Don't dig them out and run them:
+they'd put old, unfixed questions back, and one of them deleted every
+Thinking Pants question first.
